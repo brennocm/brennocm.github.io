@@ -31,11 +31,11 @@
       </header>
       <section class="article-body">
          <p>
-            Tenho uma TV box genérica, dessas vendidas como TX10 Pro, com um Allwinner H616. Uso um app só nela, e a
-            ideia era tirar o resto para ela ficar mais leve. Antes de desativar qualquer coisa, quis saber o que
-            estava rodando. Encontrei 17 pacotes com a mesma assinatura que vinham se instalando uns aos outros
-            desde o primeiro dia de uso, um serviço com conexões abertas para servidores em Singapura, um proxy e um
-            minerador de Monero prontos para rodar.
+            Tenho uma TV box genérica, vendida como TX10 Pro, com um Allwinner H616, e uso um app só nela. Queria
+            desativar o resto para ver se ela ficava menos lenta, mas antes de mexer resolvi olhar o que estava
+            rodando. Tinha um processo usando 91% da CPU, 17 pacotes assinados com a mesma chave que instalavam uns
+            aos outros, um serviço com dez conexões abertas para Singapura e, guardados em <i>/data/local/tmp</i> e
+            <i>/data/adb</i>, um proxy e um XMRig.
          </p>
 
          <h2>Conceitos</h2>
@@ -43,10 +43,10 @@
          <p>
             <b>BadBox</b>
             <br>
-            <br> É o nome dado pelos pesquisadores a uma família de malware que vem de fábrica em aparelhos Android
-            baratos: TV boxes, tablets, projetores. O aparelho sai da loja com apps de sistema que baixam outros apps,
-            fazem fraude de anúncio, viram proxy residencial para terceiros ou mineram criptomoeda. Como o ponto de
-            entrada está na imagem do sistema, a desinstalação comum não resolve.
+            <br> Nome que os pesquisadores dão a uma família de malware que já vem de fábrica em aparelhos Android
+            baratos, principalmente TV boxes. Os apps de sistema baixam outros apps, e a box acaba fazendo fraude de
+            anúncio, servindo de proxy residencial para terceiros ou minerando criptomoeda. Como o ponto de entrada
+            está na imagem do sistema, desinstalar pelo menu não resolve.
             <br>
             <br>
          </p>
@@ -54,10 +54,10 @@
          <p>
             <b>userdebug e test-keys</b>
             <br>
-            <br> Um Android de consumo sai como build <i>user</i>, assinado com chaves privadas do fabricante. Um
-            build <i>userdebug</i> é de engenharia: aceita <i>adb root</i> e deixa <i>ro.debuggable=1</i>. As
-            <i>test-keys</i> são as chaves públicas de teste do AOSP. Se o sistema foi assinado com elas, qualquer
-            pessoa consegue assinar um APK que o Android trata como app de sistema.
+            <br> Android de consumo sai como build <i>user</i>, assinado com as chaves privadas do fabricante. Um
+            build <i>userdebug</i> é de engenharia: aceita <i>adb root</i> e vem com <i>ro.debuggable=1</i>. As
+            <i>test-keys</i> são as chaves de teste públicas do AOSP, e um sistema assinado com elas aceita como app
+            de sistema qualquer APK assinado com as mesmas chaves.
             <br>
             <br>
          </p>
@@ -65,92 +65,87 @@
          <p>
             <b>disable-user</b>
             <br>
-            <br> <i>pm disable-user --user 0 &lt;pacote&gt;</i> congela o app sem apagar nada. O estado fica gravado
-            em <i>/data/system/users/0/package-restrictions.xml</i>, sobrevive a reboots e se desfaz com
-            <i>pm enable</i>. Para app de sistema é o caminho seguro: desinstalar pode quebrar o boot e não tem volta
-            sem reflash.
+            <br> <i>pm disable-user --user 0 &lt;pacote&gt;</i> congela o app sem apagar nada. O estado vai para
+            <i>/data/system/users/0/package-restrictions.xml</i>, sobrevive a reboots e se desfaz com
+            <i>pm enable</i>. Desinstalar app de sistema pode impedir o boot, e aí só um reflash resolve.
          </p>
 
          <br>
          <h2>Recon</h2>
 
          <p>
-            Um scan da rede local mostrou a box com três portas abertas: a 5555 (ADB), uma 14035 que respondia com um
-            prompt <i>&gt;&gt;&gt;</i> e uma 12101 que aceitava TLS por alguns minutos e depois sumia. Pelo ADB, o
-            perfil do sistema era este:
+            Um scan da rede mostrou três portas abertas na box: a 5555, do ADB; a 14035, que respondia com um prompt
+            <i>&gt;&gt;&gt;</i>; e a 12101, que aceitava TLS por alguns minutos e depois sumia. O USB dela não
+            funciona como porta de dados, então o ADB por rede era o único caminho. Por ele, o sistema se mostrou
+            assim:
          </p>
          <ol>
-            <li>ADB por TCP escutando em <i>0.0.0.0:5555</i>. É o único jeito de administrar essa box, porque o USB
-               dela não funciona como porta de dados;</li>
-            <li>build <i>userdebug</i> com <i>test-keys</i> e <i>ro.debuggable=1</i>;</li>
-            <li><i>ro.crypto.state=unsupported</i>: o armazenamento não tem criptografia;</li>
-            <li>o firmware diz ser "Android 11.1", mas o SDK é 29, que é Android 10. O kernel é 4.9 e a imagem é de
-               agosto de 2022;</li>
-            <li><i>/proc/meminfo</i> anuncia 64 GB de RAM. A box tem 970 MB; o valor falso existe para a tela de
-               informações mostrar um número bonito;</li>
-            <li>um processo usando 91% da CPU, menos de 100 MB de RAM livre e o <i>/data</i> com 83% de uso.</li>
+            <li>build <i>userdebug</i>, <i>test-keys</i> e <i>ro.debuggable=1</i>;</li>
+            <li><i>ro.crypto.state=unsupported</i>, ou seja, armazenamento sem criptografia;</li>
+            <li>firmware se dizendo "Android 11.1" com SDK 29, que é Android 10, kernel 4.9 e imagem de agosto de
+               2022;</li>
+            <li><i>/proc/meminfo</i> anunciando 64 GB de RAM numa box que tem 970 MB, um truque comum nesse tipo de
+               aparelho para a tela de informações impressionar;</li>
+            <li>menos de 100 MB de RAM livre e o <i>/data</i> com 83% ocupado.</li>
          </ol>
 
          <br>
          <h2>O cluster b4addb29</h2>
 
          <p>
-            O processo dos 91% era o <i>com.androidsub.processes</i>, sem interface, com três receivers
-            (<i>BootReceiver</i>, <i>HeartbeatCheckReceiver</i> e <i>DauHeartbeatReceiver</i>) e dono das portas
-            12101 e 10121. Agrupando todos os pacotes pelo certificado de assinatura, ele apareceu junto com outros 16
-            assinados pela mesma chave (<i>b4addb29…</i>), vários com permissões de sistema como
-            <i>INSTALL_PACKAGES</i>, <i>DELETE_PACKAGES</i>, <i>WRITE_SECURE_SETTINGS</i>, <i>READ_LOGS</i> e
-            <i>REBOOT</i>.
+            O processo dos 91% era o <i>com.androidsub.processes</i>. Ele não tem tela, sobe no boot, manda sinal
+            de vida (os receivers se chamam <i>BootReceiver</i>, <i>HeartbeatCheckReceiver</i> e
+            <i>DauHeartbeatReceiver</i>) e era quem abria a 12101 e a 10121. Quando agrupei os pacotes pelo
+            certificado de assinatura, ele veio acompanhado de outros 16 com a mesma chave, <i>b4addb29…</i>. Vários
+            tinham permissões que app comum não recebe: <i>INSTALL_PACKAGES</i>, <i>DELETE_PACKAGES</i>,
+            <i>WRITE_SECURE_SETTINGS</i>, <i>READ_LOGS</i>, <i>REBOOT</i>.
             <br><br>
-            O <i>dumpsys package</i> guarda, para cada app, quem o instalou (<i>installerPackageName</i>) e quando.
-            Com esses campos dá para montar a cadeia:
+            O Android guarda quem instalou cada app (<i>installerPackageName</i>) e quando. Com isso deu para montar
+            a ordem de chegada, contando a partir do dia em que a box foi configurada:
          </p>
-         <pre class="code-block"><code>2022-08-02  imagem de fábrica: mboxlauncher (/system/app), assisttools
-2024-11-19  com.android.netservice           sem instalador registrado
-2024-11-19  com.systemguard.android          ← com.longtv.mxqlauncher
-2025-09-12  com.android.domain               ← netservice
-2026-05-07  com.hopper.rsshub.stb            ← com.android.assistant.setting.pro
-2026-05-22  com.lssa.service                 ← netservice
-2026-06-29  com.core.rss                     ← com.android.assistant.setting.iknew
-2026-07-07  com.androidsub.processes         (atualizado em 2026-12-07)
-2026-07-30  com.device.config.provider       ← netservice
-2026-09-07  com.google.android.providers.securelog ← io.android.mirrorreceiver.tv
-2026-11-11  com.soft.backup                  ← netservice
-2026-11-30  com.google.android.platform.telemetry
-2026-12-06  com.mm.droid.livetv.otvstb       ← netservice</code></pre>
+         <pre class="code-block"><code>fábrica  mboxlauncher (/system/app), assisttools
+mês 0    com.android.netservice           sem instalador registrado
+mês 0    com.systemguard.android          ← com.longtv.mxqlauncher
+mês 10   com.android.domain               ← netservice
+mês 17   com.hopper.rsshub.stb            ← com.android.assistant.setting.pro
+mês 18   com.lssa.service                 ← netservice
+mês 19   com.core.rss                     ← com.android.assistant.setting.iknew
+mês 19   com.androidsub.processes         (atualizado no dia da análise)
+mês 20   com.device.config.provider       ← netservice
+mês 21   com.google.android.providers.securelog ← io.android.mirrorreceiver.tv
+mês 23   com.soft.backup                  ← netservice
+mês 24   com.google.android.platform.telemetry
+mês 24   com.mm.droid.livetv.otvstb       ← netservice (véspera da análise)</code></pre>
          <p>
-            O <i>netservice</i> chegou no dia em que configurei a box pela primeira vez, seis minutos antes do app que
-            eu uso. Daí em diante o grupo cresceu sozinho por dois anos, com um app novo a cada poucos meses e
-            atualizações frequentes. O <i>androidsub.processes</i> foi atualizado no próprio dia da análise, e um
-            app de TV tinha sido instalado na véspera. Os papéis que deu para identificar:
+            O <i>netservice</i> chegou no primeiro dia e não tem instalador registrado, então veio com o firmware ou
+            foi baixado assim que a box viu a internet pela primeira vez. A partir dele o grupo foi crescendo, com um
+            app novo a cada poucos meses e atualizações constantes. Alguns papéis ficaram claros:
          </p>
          <ol>
-            <li><i>com.android.netservice</i> e <i>com.lssa.service</i>: instaladores do grupo, com permissão para
-               instalar e remover pacotes e reiniciar a box;</li>
-            <li><i>com.soft.backup</i>: com nome de backup, tem as mesmas permissões de instalação e funciona como
-               dropper;</li>
-            <li><i>com.google.android.platform.telemetry</i> e <i>com.google.android.providers.securelog</i>: nomes
-               de Google, assinados pela chave do cluster;</li>
-            <li>o launcher de fábrica, <i>com.droidlogic.mboxlauncher</i> (SNFLauncher), que fica em
-               <i>/system/app</i> mas recebeu uma atualização instalada pelo <i>netservice</i>. Ele vem empacotado
-               com o 360 Jiagu, roda um <i>com.ik.mboxlauncher.SystemService</i> com uid 1000 (system) e tem
-               serviços de anúncio e telemetria (<i>AdService</i>, <i>BakService</i>, <i>SensorsData</i>);</li>
-            <li><i>com.core.rss</i>: o C2, descrito abaixo.</li>
+            <li><i>com.android.netservice</i> e <i>com.lssa.service</i> instalam, removem pacotes e reiniciam a
+               box;</li>
+            <li><i>com.soft.backup</i> tem nome de backup e as mesmas permissões de instalação;</li>
+            <li><i>com.google.android.platform.telemetry</i> e <i>com.google.android.providers.securelog</i> usam
+               nome de Google e a chave do cluster;</li>
+            <li>o launcher de fábrica, <i>com.droidlogic.mboxlauncher</i> (SNFLauncher), fica em <i>/system/app</i>,
+               mas recebeu uma atualização instalada pelo <i>netservice</i>. Vem protegido com o packer 360 Jiagu,
+               roda um <i>com.ik.mboxlauncher.SystemService</i> como uid 1000 (system) e tem <i>AdService</i>,
+               <i>BakService</i> e <i>SensorsData</i>;</li>
+            <li><i>com.core.rss</i> é o C2, e merece uma seção própria.</li>
          </ol>
          <p>
-            Nem tudo que o <i>netservice</i> instalou tem a assinatura do cluster. O
-            <i>com.device.config.provider</i> é assinado com outra chave (<i>cf77222b…</i>), e os dois apps de TV
-            instalados por ele também não têm a <i>b4addb29</i>. Pela forma como chegaram, tratei todos como parte da
-            infecção.
+            Nem tudo que o <i>netservice</i> instalou tem a assinatura do cluster: o
+            <i>com.device.config.provider</i> usa outra chave (<i>cf77222b…</i>), e os dois apps de TV também não
+            são <i>b4addb29</i>. Como chegaram pelo mesmo instalador, entraram no mesmo saco.
          </p>
 
          <br>
          <h2>O C2: com.core.rss</h2>
 
          <p>
-            O <i>com.core.rss</i> roda como serviço em primeiro plano. A classe principal é
-            <i>com.example.szbxsdk.base.MyApp</i>, e o serviço se chama <i>SystemEmsService</i>. No momento da
-            análise ele tinha dez conexões abertas, todas para portas baixas e incomuns:
+            Pelo nome, seria um leitor de RSS. Por dentro, a classe principal é
+            <i>com.example.szbxsdk.base.MyApp</i> e o serviço em primeiro plano se chama <i>SystemEmsService</i>.
+            Quando olhei, ele mantinha dez conexões abertas, cada uma para uma porta entre 110 e 184:
          </p>
          <pre class="code-block"><code>$ ss -tnp | grep com.core.rss
 43.102.25.78:119     43.116.106.94:116    43.117.144.155:110
@@ -158,17 +153,17 @@
 43.102.3.201:171     43.102.226.193:179   101.47.171.59:184
 142.86.2.158:121</code></pre>
          <p>
-            As faixas 43.x são de nuvem em Singapura (blocos usados por Tencent e Alibaba Cloud), e o 101.47.171.59 é
-            da BytePlus, também em Singapura. Um pool fixo de conexões longas para várias VPS, cada uma numa porta
-            diferente, tem cara de relay ou de canal de comando. Para um leitor de RSS, que é o que o nome sugere,
-            não faz sentido. Não capturei o conteúdo do tráfego.
+            Os blocos 43.x são de nuvem em Singapura, usados por Tencent e Alibaba Cloud, e o 101.47.171.59 é da
+            BytePlus, também em Singapura. Não capturei o tráfego, então não sei o que passava ali. Conexões longas
+            e fixas para várias VPS, em portas que nenhum serviço conhecido usa, costumam ser relay ou canal de
+            comando.
          </p>
 
          <br>
          <h2>Os arquivos em /data/local/tmp e /data/adb</h2>
 
          <p>
-            Fora dos apps, havia arquivos de root gravados em novembro de 2025:
+            Fora dos apps, havia arquivos de root gravados perto de um ano depois da configuração:
          </p>
          <pre class="code-block"><code>/data/local/tmp/aifd, meow19     398 KB  ELF estático com UPX (mesmo md5, b89ee130…)
 /data/local/tmp/installer{,2}    764 B   ELF ARM mínimo, string "krebsforeheadindustries"
@@ -177,23 +172,22 @@
 /data/adb/lolz28                         XMRig completo (RandomX, Monero)
 /data/adb/lolxdhaha                      helper de pty (/dev/ptmx)</code></pre>
          <p>
-            O <i>gg.apk</i> se apresenta como "SystemService", tem targetSdk 34 e 36 e pede internet, inicialização
-            no boot, localização e sobreposição de tela. Os <i>installer</i> têm só 764 bytes e, pelo tamanho,
-            devem servir apenas para carregar o próximo estágio. O conjunto bate com o que se publicou sobre o
-            BadBox: proxy residencial para terceiros e mineração. Não sei dizer se o proxy ou o minerador chegaram a
-            rodar.
+            O <i>gg.apk</i> se chama "SystemService", mira o SDK 34 e 36 e pede internet, início no boot,
+            localização e sobreposição de tela. Os <i>installer</i> têm 764 bytes, então devem só puxar o próximo
+            estágio. Proxy residencial e mineração são exatamente o que se publicou sobre o BadBox. Não sei se o
+            proxy ou o minerador chegaram a rodar.
          </p>
 
          <br>
          <h2>A porta 14035</h2>
 
          <p>
-            A 14035 parecia o achado mais grave: um prompt <i>&gt;&gt;&gt;</i> aberto para a rede, servido pelo
-            processo do HAL de áudio. O código vinha de <i>/vendor/lib/hw/sound_trigger.primary.cupid.so</i>, que tem
-            as strings <i>"Zero models exist."</i> e <i>"Bad command received: %s"</i>. Buscando essas strings no
-            GitHub, elas aparecem no AOSP, em
+            Quando vi um prompt <i>&gt;&gt;&gt;</i> aberto para a rede, servido pelo processo do HAL de áudio,
+            achei que era o backdoor. O código estava em <i>/vendor/lib/hw/sound_trigger.primary.cupid.so</i>, com
+            as strings <i>"Zero models exist."</i> e <i>"Bad command received: %s"</i>. Procurei essas strings no
+            GitHub e elas estão no próprio AOSP, em
             <i>hardware/libhardware/modules/soundtrigger/sound_trigger_hw.c</i>. É o stub de sound trigger, um HAL
-            falso que simula eventos de comando de voz para teste:
+            de mentira que simula comandos de voz para teste:
          </p>
          <pre class="code-block"><code>/* adb forward tcp:14035 tcp:14035
  * telnet localhost 14035
@@ -202,19 +196,19 @@
 self_info.sin_addr.s_addr = htonl(INADDR_ANY);
 self_info.sin_port = htons(14035);</code></pre>
          <p>
-            O comentário supõe acesso por <i>adb forward</i>, mas o código faz bind em <i>INADDR_ANY</i>, e num
-            build de engenharia que foi parar na loja isso fica exposto para a rede inteira. Os comandos (<i>ls</i>,
-            <i>trig</i>, <i>update</i>, <i>clear</i>, <i>close</i>) só mexem no estado do próprio stub, então
-            ninguém controla a box por ali. O arquivo tem a mesma data do resto do firmware e fica em
-            <i>/vendor</i>, que é somente leitura.
+            O comentário imagina alguém usando <i>adb forward</i>, mas o bind é em <i>INADDR_ANY</i>, e o build de
+            engenharia que foi parar na loja deixou isso aberto para a rede toda. Os comandos (<i>ls</i>,
+            <i>trig</i>, <i>update</i>, <i>clear</i>, <i>close</i>) só mexem no estado do próprio stub e não dão
+            acesso nenhum à box. O arquivo tem a mesma data do resto do firmware e está em <i>/vendor</i>, que é
+            somente leitura.
          </p>
 
          <br>
          <h2>Contenção</h2>
 
          <p>
-            A ordem foi congelar primeiro e apagar depois. Com os instaladores ainda vivos, apagar os arquivos só os
-            faria baixar tudo de novo.
+            Congelei primeiro e apaguei depois. Com os instaladores vivos, apagar os arquivos só faria a box baixar
+            tudo de novo.
          </p>
          <pre class="code-block"><code># 1. congelar o cluster, o que ele instalou e os falsos Google
 pm disable-user --user 0 com.androidsub.processes
@@ -229,31 +223,30 @@ top -n 1 | head; ss -tlnp; ss -tnp state established
 rm -f /data/local/tmp/{aifd,meow19,ppsdk1,gg.apk,meow19.apk,installer,installer2}
 rm -f /data/adb/{lolz28,lolxdhaha}</code></pre>
          <p>
-            Depois do passo 1, o <i>com.androidsub.processes</i> foi de 91% para 0% de CPU, as portas 12101 e
-            10121 fecharam e as conexões para Singapura zeraram. A box passou por três ciclos de liga e desliga e
-            nada voltou, nem os apps, nem os arquivos.
+            Depois do primeiro passo, o <i>com.androidsub.processes</i> caiu de 91% para 0% de CPU, a 12101 e a
+            10121 fecharam e as conexões para Singapura sumiram. Liguei e desliguei a box três vezes e nada voltou.
             <br><br>
-            Na rede, duas regras de iptables: uma bloqueia a 14035 vinda de fora (o loopback continua) e outra
-            bloqueia toda saída do uid do <i>com.core.rss</i>, para o caso de algo reativá-lo:
+            Também coloquei duas regras de iptables, uma barrando a 14035 de fora (o loopback continua) e outra
+            barrando qualquer saída do uid do <i>com.core.rss</i>, caso algo o reative:
          </p>
          <pre class="code-block"><code>iptables -I INPUT ! -i lo -p tcp --dport 14035 -j DROP
 iptables -I OUTPUT -m owner --uid-owner &lt;uid do core.rss&gt; -j DROP</code></pre>
          <p>
-            As regras não sobrevivem ao reboot, porque não há onde colocar um script de init sem remontar o sistema.
-            Com o app congelado, a segunda é redundante, e a primeira fecha uma porta que não dá controle de nada.
+            Elas somem no reboot, porque não tem onde pendurar um script de init sem remontar o sistema. Com o app
+            congelado, a segunda sobra, e a primeira fecha uma porta inofensiva, então não me preocupei.
          </p>
 
          <br>
          <h2>Troca do launcher</h2>
 
          <p>
-            O launcher de fábrica fazia parte do problema, com um serviço rodando como system e serviços de anúncio.
-            O substituto é o TV Launcher do F-Droid, em Java puro e com 1,1 MB. Antes de instalar, conferi as
-            assinaturas v1, v2 e v3 com o <i>apksigner</i> e comparei o hash do APK baixado com o do instalado.
+            O launcher de fábrica rodava serviço como system e trazia anúncio, então tinha que sair. Coloquei o TV
+            Launcher do F-Droid, que é Java puro e tem 1,1 MB. Antes de instalar, conferi as assinaturas v1, v2 e v3
+            com o <i>apksigner</i> e comparei o hash do APK baixado com o do instalado.
             <br><br>
-            A troca seguiu uma ordem fixa: definir o novo como Home, confirmar que ele aparece na tela e só então
-            desativar o antigo. Se o launcher antigo sair antes, a box pode ficar sem tela inicial, e como o único
-            acesso a ela é pela rede, recuperar daria muito mais trabalho.
+            A ordem importa: primeiro o novo vira Home, depois confirmo que ele está na tela e só então desativo o
+            antigo. Se o antigo sai antes, a box pode ficar sem tela inicial, e consertar isso só pela rede é bem
+            mais chato.
          </p>
          <pre class="code-block"><code>cmd package set-home-activity com.tvlauncher/.MainActivity
 dumpsys window | grep mCurrentFocus      # o novo launcher está na tela?
@@ -263,33 +256,30 @@ pm disable-user --user 0 com.droidlogic.mboxlauncher</code></pre>
          <h2>Debloat</h2>
 
          <p>
-            Com o malware contido, sobrou o debloat que eu queria no começo. No fim, 34 pacotes ficaram desativados:
-            o cluster e o que ele instalou, os launchers alternativos que vinham na imagem
-            (<i>com.longtv.mxqlauncher</i>, <i>com.cy.tv.launcher</i>, <i>com.magina.desktop</i>), apps de streaming
-            pré-instalados que eu não uso e o <i>com.android.traceur</i>. O app que eu uso, os utilitários do sistema
-            (arquivos, galeria, música, atualização) e o Google Play Services ficaram.
+            Com o malware parado, voltei ao plano original. Ficaram 34 pacotes desativados: o cluster e o que ele
+            instalou, os launchers extras que vinham na imagem (<i>com.longtv.mxqlauncher</i>,
+            <i>com.cy.tv.launcher</i>, <i>com.magina.desktop</i>), os apps de streaming pré-instalados que eu não
+            uso e o <i>com.android.traceur</i>. Mantive o app que uso, os utilitários do sistema (arquivos, galeria,
+            música, atualização) e o Google Play Services.
             <br><br>
-            Algumas regras valem para qualquer debloat de TV box, e várias delas estão no
-            <a href="https://github.com/Ansub/tv-detox">tv-detox</a>:
+            Nada foi desinstalado; os únicos <i>rm</i> foram nos binários do malware. Fui em lotes pequenos,
+            reiniciando entre eles. Do <a href="https://github.com/Ansub/tv-detox">tv-detox</a> tirei dois cuidados
+            que eu não conhecia: se o app que salvou a rede Wi-Fi for desativado, o Android esquece a rede no
+            reboot, o que numa box sem USB de dados significa perder o acesso; e o casting mora em
+            <i>com.google.android.apps.mediashell</i>, um nome fácil de cortar por engano. Os pacotes da Allwinner
+            (<i>com.softwinner.*</i>) também ficaram, porque eu não sabia o que cada um fazia.
+            <br><br>
+            Um detalhe sobre rollback: ele só deve reativar o que era debloat. Um script que reative tudo que está
+            desativado devolve o malware junto.
          </p>
-         <ol>
-            <li>desativar, nunca desinstalar. Aqui, os únicos <i>rm</i> foram nos binários de malware;</li>
-            <li>lotes pequenos, com reboot e teste entre eles;</li>
-            <li>antes de reiniciar, conferir qual app salvou a rede Wi-Fi. Se ele for desativado, o Android apaga a
-               rede salva, e numa box administrada só pela rede isso significa perder o acesso;</li>
-            <li>não tocar em <i>com.google.android.apps.mediashell</i> (é o casting, apesar do nome) nem nos pacotes
-               da Allwinner (<i>com.softwinner.*</i>) sem saber o que fazem;</li>
-            <li>o rollback deve cobrir só o debloat. Um script que reative "tudo que foi desativado" traz o malware
-               de volta junto.</li>
-         </ol>
 
          <br>
          <h2>Verificação</h2>
 
          <p>
-            Dois dias depois, conferi o estado da box com um lote único de comandos só de leitura. Numa box com 970
-            MB, uma sequência de <i>dumpsys</i> já basta para o <i>lowmemorykiller</i> começar a matar processos do
-            sistema, então foi tudo num único shell:
+            Dois dias depois, conferi a box com um lote único de comandos só de leitura. Com 970 MB de RAM, uma
+            sequência de <i>dumpsys</i> já faz o <i>lowmemorykiller</i> começar a matar processos do sistema, então
+            mandei tudo num shell só:
          </p>
          <pre class="code-block"><code>for p in com.core.rss com.androidsub.processes com.android.netservice ...; do
   if pm list packages -d | grep -qx "package:$p"; then s=desativado
@@ -301,46 +291,37 @@ ls -la /data/local/tmp /data/adb
 ps -A -o USER,PID,NAME | grep -iE 'lol|xmrig|aifd|meow|ppsdk|androidsub|core.rss'
 ss -tn state established | awk 'NR&gt;1{print $4}' | sed 's/:[0-9]*$//' | sort | uniq -c</code></pre>
          <p>
-            Os 22 pacotes do malware e do C2 continuavam desativados, <i>/data/adb</i> estava vazio, nenhum processo
-            suspeito rodava e nenhum app novo tinha sido instalado depois da limpeza. As conexões de saída iam para
-            DNS criptografado (Google, Cloudflare, Quad9) e para o Google Play Services, nenhuma para Singapura. A
-            box estava estável, com o launcher novo e o meu app funcionando.
-            <br><br>
-            Também conferi pelo hash as duas chaves em <i>/data/misc/adb/adb_keys</i>. As duas eram das minhas
-            máquinas, então ninguém de fora tinha acesso autorizado ao ADB.
+            Os 22 pacotes do malware e do C2 seguiam desativados, o <i>/data/adb</i> estava vazio, não havia
+            processo suspeito e nenhum app tinha sido instalado depois da limpeza. As conexões de saída iam para DNS
+            criptografado (Google, Cloudflare, Quad9) e para o Google Play Services, nenhuma para Singapura.
          </p>
 
          <br>
          <h2>Limitações</h2>
 
          <p>
-            Isto é contenção, e a box continua infectada. Os APKs do cluster estão em <i>/data/app</i>, só
-            congelados. Um reset de fábrica apagaria esses arquivos, mas o <i>netservice</i> apareceu minutos depois
-            da primeira configuração, sem instalador registrado, e o launcher de fábrica continua em
-            <i>/system/app</i>. O mais provável é que a box se reinfecte sozinha assim que voltar à internet.
+            Os APKs do cluster continuam em <i>/data/app</i>, só congelados. Um reset de fábrica apagaria esses
+            arquivos, mas o <i>netservice</i> apareceu no primeiro dia sem instalador e o launcher de fábrica está
+            em <i>/system/app</i>, então o mais provável é a box se reinfectar logo depois de voltar à internet. O
+            build <i>userdebug</i>, as <i>test-keys</i>, a falta de criptografia e o stub da 14035 estão na imagem e
+            também ficam. Para tirar tudo isso seria preciso um firmware limpo, e para esse modelo é difícil achar
+            um de origem confiável.
             <br><br>
-            O firmware continua <i>userdebug</i> com <i>test-keys</i> e sem criptografia, e o stub da 14035 volta a
-            cada boot. O ADB por rede continua aberto, porque sem ele não há como administrar a box. Para remover
-            tudo isso, só com um firmware limpo, e achar um de procedência confiável para esse modelo é difícil.
-            <br><br>
-            O que dá para fazer é tratar a box como aparelho não confiável: nenhuma conta pessoal nela e, se
-            possível, uma rede separada do resto da casa. O roteador também aceitava mapeamento de portas por UPnP
-            sem autenticação, e vale desligar isso numa rede com um aparelho assim.
+            Mesmo limpa por fora, uma box assim continua sendo aparelho não confiável. Não coloque conta pessoal nela
+            e, se der, deixe numa rede separada do resto da casa.
          </p>
 
          <br>
          <h2>Considerações finais</h2>
 
          <p>
-            Eu esperava achar bloatware e propaganda. A box rodava uma infraestrutura que se atualizava sozinha havia
-            dois anos, e quase tudo apareceu com ferramentas que já vêm no Android: assinatura e instalador de cada
-            pacote no <i>dumpsys package</i>, conexões no <i>ss</i>, processos no <i>ps</i> e uma olhada em
-            <i>/data/local/tmp</i>. A porta que parecia o backdoor principal era código de teste do AOSP esquecido num
-            build de engenharia, e só deu para saber isso lendo o código que a abre.
+            Não precisei de ferramenta especial. O <i>dumpsys package</i> deu assinatura e instalador de cada app,
+            o <i>ss</i> mostrou as conexões, o <i>ps</i> os processos e um <i>ls</i> em <i>/data/local/tmp</i> achou
+            o resto. A única coisa que quase me enganou foi a 14035, que eu teria chamado de backdoor se não tivesse
+            procurado as strings no AOSP.
             <br><br>
-            Se você tem uma box dessas, <i>pm list packages -i</i> mostra quem instalou cada app. Pacotes instalados
-            por um <i>com.android.netservice</i>, ou por qualquer nome que não seja a loja ou o instalador do
-            Android, são o primeiro lugar para olhar.
+            Se você tem uma box dessas, rode <i>pm list packages -i</i>. Ele mostra quem instalou cada app, e
+            qualquer instalador que não seja a loja ou o <i>com.android.packageinstaller</i> merece uma olhada.
          </p>
       </section>
    </main>
