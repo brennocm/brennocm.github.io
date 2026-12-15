@@ -31,14 +31,14 @@
       </header>
       <section class="article-body">
          <p>
-            In the <a href="uncrackable.html">UnCrackable post</a>, every protection fell to one hook: root
+            In the <a href="uncrackable.html">UnCrackable post</a>, every protection fell to one hook, which means intercepting a function of the running app and changing what it does or returns: root
             detection, anti-debugging, Frida detection. Each one ended in a boolean inside the app, and whoever
             controls the device controls that boolean. I came out of it with a question: what would a detection
             library look like if it were written with that in mind from the start?
             <br><br>
             <a href="https://github.com/brennocm/iris">Iris</a> is my answer. It's an Android SDK in Kotlin and C
-            that looks for root, Frida, Xposed, debuggers and repackaged APKs, and makes no decision at all. It
-            returns a report signed with an Android Keystore key, and a reference server in Go verifies the
+            that looks for root, Frida and Xposed (frameworks that inject code into running apps), debuggers and repackaged APKs (the original app taken apart, modified and signed again), and makes no decision at all. It
+            returns a report signed with a key from the Android Keystore, the system's key vault, which never lets the private key out, and a reference server in Go verifies the
             signature and decides whether to allow, review or deny. The name comes from Greek myth: Iris is the
             messenger of the gods, who carries the message and judges no one.
             <br><br>
@@ -52,8 +52,7 @@
             <b>RASP</b>
             <br>
             <br> Runtime application self-protection is code that runs inside the app and tries to notice when the
-            environment has been compromised: root, instrumentation, a debugger, a modified binary. OWASP MASVS
-            groups these controls under RESILIENCE. The weakness is well known: the detection code runs in the same
+            environment has been compromised: root, instrumentation, a debugger, a modified binary. OWASP MASVS, OWASP's security requirements standard for mobile apps, groups these controls under RESILIENCE. The weakness is well known: the detection code runs in the same
             process the attacker controls.
             <br>
             <br>
@@ -62,10 +61,9 @@
          <p>
             <b>Key attestation</b>
             <br>
-            <br> When an app creates an Android Keystore key with a challenge, the device's secure hardware (TEE or
-            StrongBox) issues a certificate chain that ends at a Google root. The key's certificate carries an
+            <br> When an app creates an Android Keystore key with a challenge, the device's secure hardware (TEE, an isolated area inside the processor, or StrongBox, a separate security chip) issues a certificate chain that ends at a Google root. The key's certificate carries an
             extension with the challenge, the package and signing certificate of the app that asked for the key,
-            and the bootloader state. Those fields are written by the hardware, outside the app's process, so a hook
+            and the state of the bootloader, the program that loads the system and, when locked, only accepts images signed by the vendor. Those fields are written by the hardware, outside the app's process, so a hook
             in the app can't change them.
             <br>
             <br>
@@ -101,23 +99,23 @@
          <h2>Reading /proc without going through libc</h2>
 
          <p>
-            The cheapest bypass I saw in the crackmes was hooking libc: make <i>open</i> fail for
+            The cheapest bypass I saw in the crackmes (apps built to be broken as an exercise) was hooking libc, the standard C library almost all native code goes through to talk to the operating system: make <i>open</i> fail for
             <i>/proc/self/maps</i>, or make <i>strstr</i> never find "frida". So the native part of Iris doesn't call
             libc to read files. On arm64 and x86_64, <i>openat</i>, <i>read</i>, <i>close</i>, <i>faccessat</i> and
-            <i>getdents64</i> are issued with the syscall instruction written inline (<i>svc #0</i> and
-            <i>syscall</i>), and string matching happens in Kotlin. In the release AAR, the 64-bit libraries import
-            no libc file functions. The 32-bit ABIs fall back to libc's <i>syscall()</i> wrapper, which can be
+            <i>getdents64</i> are issued with the syscall instruction, the direct call into the kernel, written inline (<i>svc #0</i> and
+            <i>syscall</i>), and string matching happens in Kotlin. In the release AAR (the Android library package an app imports), the 64-bit libraries import
+            no libc file functions. The 32-bit ABIs (the processor architectures the library is compiled for) fall back to libc's <i>syscall()</i> wrapper, which can be
             hooked.
             <br><br>
             The checks in version 0.1:
          </p>
          <ol>
-            <li>ROOT-001: <i>su</i> and Magisk binaries at known paths;</li>
+            <li>ROOT-001: <i>su</i> and Magisk binaries at known paths (Magisk being the most widely used rooting tool);</li>
             <li>ROOT-002: a system image signed with <i>test-keys</i>;</li>
             <li>ROOT-003: Magisk mounts in <i>/proc/self/mounts</i>;</li>
-            <li>HOOK-001: Frida, Xposed, LSPosed and Substrate libraries in <i>/proc/self/maps</i>;</li>
+            <li>HOOK-001: Frida, Xposed, LSPosed and Substrate libraries in <i>/proc/self/maps</i>, the list of what is loaded in the process's memory;</li>
             <li>HOOK-002: Frida agent threads in <i>/proc/self/task/*/comm</i>;</li>
-            <li>DEBUG-001 to 003: <i>TracerPid</i>, a debuggable build and a connected Java debugger;</li>
+            <li>DEBUG-001 to 003: <i>TracerPid</i> (the <i>/proc</i> field that says whether another process is debugging the app), a debuggable build and a connected Java debugger;</li>
             <li>TAMPER-001: an APK signing certificate other than the expected one.</li>
          </ol>
 
@@ -162,8 +160,7 @@
 
          <p>
             The repository's <i>server/</i> is a Go service that uses only the standard library. It issues
-            challenges and, for each message, checks the chain to Google's roots (by the root's public key), the
-            revocation list, the challenge, the attestation security level, the package, the app's certificate, the
+            challenges and, for each message, checks the chain to Google's roots (by the root's public key), the revocation list (certificates Google has declared compromised), the challenge, the attestation security level, the package, the app's certificate, the
             ECDSA signature over the report and the boot state. The default policy:
             <br><br>
             <b>deny</b>: an invalid chain or one outside Google's roots, a revoked certificate, an unknown or reused
@@ -191,7 +188,7 @@
          <h2>Testing on the emulator</h2>
 
          <p>
-            I used an Android 14 emulator with the <i>google_apis</i> x86_64 image, a userdebug build: it accepts
+            I used an Android 14 emulator with the <i>google_apis</i> x86_64 image, a userdebug (engineering) build: it accepts
             <i>adb root</i> and ships <i>/system/xbin/su</i>. A sample app asks the server for a challenge, runs
             <i>inspectAndSign</i> and sends the message to <i>/v1/verify</i>.
             <br><br>
@@ -205,12 +202,12 @@
             <b>Root</b>
             <br><br>
             This one surprised me. The report still had no signals, with <i>su</i> right there in the system.
-            SELinux denies apps the search of <i>/system/xbin</i>, so <i>faccessat</i> returns EACCES both for
+            SELinux, Android's mandatory access control, denies apps the search of <i>/system/xbin</i>, so <i>faccessat</i> returns EACCES (permission denied) both for
             <i>su</i> and for a name that doesn't exist. Until then Iris treated EACCES as "can't tell", which was
-            right by accident. Now it checks a control name in the same directory: if the control returns ENOENT,
+            right by accident. Now it checks a control name in the same directory: if the control returns ENOENT (no such file),
             the directory is searchable and the EACCES came from the file itself, which exists. On the emulator the
             answer is still "can't tell", with no false positive. <i>adb root</i> doesn't give the app anything
-            either; it only restarts adbd as root. What gives this device away is the attestation.
+            either; it only restarts adbd, the ADB service on the device, as root. What gives this device away is the attestation.
             <br><br>
             <b>Frida</b>
             <br><br>
@@ -229,7 +226,7 @@ HOOK-002 (threads): gum-js-loop
             intercepts the syscall instruction or patches <i>libiris.so</i> would get past it. That limit is in the
             project's threat model.
             <br><br>
-            The same three device tests run in CI on an emulator on every push.
+            The same three device tests run in CI, the automation that tests the code on every change, on an emulator on every push.
          </p>
 
          <br>
@@ -252,8 +249,7 @@ HOOK-002 (threads): gum-js-loop
                key's own certificate (no attestation support) is reported as such.</li>
          </ol>
          <p>
-            On the server, a <i>String()</i> could panic on an out-of-range value, and every challenge request
-            scanned the whole map while holding the lock. Both are fixed, with tests.
+            On the server, a <i>String()</i> could panic (Go's crash) on an out-of-range value, and every challenge request scanned the whole map while holding the lock that stops two accesses from happening at once. Both are fixed, with tests.
          </p>
 
          <br>
@@ -286,8 +282,8 @@ api.verify(message.toJson(), playIntegrityToken)</code></pre>
          <p>
             Anything that runs on the device can be forged by whoever controls the process, and Iris doesn't change
             that: hooking the SDK's Kotlin methods or patching <i>libiris.so</i> gets past the checks. Name matching
-            catches default setups and misses a renamed Frida. Magisk with DenyList hides its mounts. A rooted
-            device with a locked bootloader, or a leaked attestation keybox, passes attestation; the revocation list
+            catches default setups and misses a renamed Frida. Magisk's DenyList, which hides root from chosen apps, also hides its mounts. A rooted
+            device with a locked bootloader, or a leaked attestation keybox (a device's factory keys, which let someone forge attestations), passes attestation; the revocation list
             and Play Integrity narrow that risk without removing it.
             <br><br>
             The server's challenge store lives in memory and only works with one instance. It still needs testing on

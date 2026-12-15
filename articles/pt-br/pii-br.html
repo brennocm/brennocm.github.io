@@ -31,9 +31,8 @@
       </header>
       <section class="article-body">
          <p>
-            Quem precisa anonimizar logs, tickets, e-mails ou contratos em português para a LGPD geralmente acaba com
-            um punhado de regex escrito às pressas. Regex encontra CPF, mas não encontra "Maria Aparecida Souza" nem
-            "Rua das Flores, 123, ap. 42". O Presidio, a referência open source em detecção de PII, encontra nomes e
+            Quem precisa anonimizar logs, tickets, e-mails ou contratos em português para cumprir a LGPD, a Lei Geral de Proteção de Dados, geralmente acaba com um punhado de regex (expressões regulares, padrões de busca em texto) escrito às pressas. Regex encontra CPF, mas não encontra "Maria Aparecida Souza" nem
+            "Rua das Flores, 123, ap. 42". O Presidio, biblioteca da Microsoft que é a referência open source em detecção de PII (do inglês, informação que identifica uma pessoa), encontra nomes e
             endereços, mas não tem reconhecedor para CPF, CNPJ, RG ou CEP.
             <br><br>
             Escrevi o <a href="https://github.com/brennocm/PII-BR">PII-BR</a> para juntar as duas coisas. Ele é um
@@ -54,7 +53,7 @@
             dados pessoais, e um telefone ou endereço também, porque levam até a pessoa. Dado anonimizado é o que não
             permite identificar o titular com os meios técnicos razoáveis disponíveis (art. 5º, III), e só ele deixa
             de ser dado pessoal (art. 12). Pseudonimização é trocar o dado por outro que só volta a apontar para a
-            pessoa com uma informação guardada à parte (art. 13, § 4º), como a chave de um HMAC. Dado pseudonimizado
+            pessoa com uma informação guardada à parte (art. 13, § 4º), como a chave de um HMAC, um hash que só pode ser calculado por quem tem uma chave secreta. Dado pseudonimizado
             continua sendo dado pessoal.
             <br>
             <br>
@@ -76,7 +75,7 @@
             <br> Reconhecimento de entidades nomeadas (NER) é classificar cada palavra de um
             texto como parte de uma entidade ou não. No esquema BIO, <i>B-NOME</i> marca a primeira palavra de um
             nome, <i>I-NOME</i> as seguintes e <i>O</i> o que não é entidade, então "Maria Aparecida Souza" vira
-            <i>B-NOME I-NOME I-NOME</i>. Modelos BERT quebram as palavras em subtokens (WordPiece), e o rótulo vai no
+            <i>B-NOME I-NOME I-NOME</i>. Modelos BERT (a família de modelos de linguagem do Google que serve de base para a maioria dos classificadores de texto) quebram as palavras em subtokens, pedaços de palavra, com o algoritmo WordPiece, e o rótulo vai no
             primeiro subtoken de cada palavra.
             <br>
             <br>
@@ -150,15 +149,12 @@ DATA_NASC   nascida em 03/07/1990          modelo</code></pre>
 
             <b>O modelo</b>
             <br><br>
-            O modelo é um fine-tuning do <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased">BERTimbau
-            base</a>, com rótulos BIO no primeiro subtoken de cada palavra. Textos longos são lidos em janelas de 256
-            tokens com sobreposição de 64. O limiar de confiança (0,5) vale só para o modelo e é aplicado antes da
+            O modelo é um fine-tuning (um modelo pré-treinado que passa por mais treino numa tarefa específica) do <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased">BERTimbau
+            base</a>, um BERT pré-treinado em português, com rótulos BIO no primeiro subtoken de cada palavra. Textos longos são lidos em janelas de 256 tokens (os pedaços de texto que o modelo processa) com sobreposição de 64. O limiar de confiança (0,5) vale só para o modelo e é aplicado antes da
             fusão, para que um palpite fraco nunca apague um achado da regex.
             <br><br>
-            Para rodar em CPU, o modelo é quantizado em int8 dinâmico. Quantizar todas as camadas lineares estraga
-            o modelo: o recall cai pela metade e os scores ficam em torno de 0,3. A culpada é a saída do FFN de cada
-            camada (<i>layer.N.output.dense</i>), então essas camadas ficam em fp32 e o resto vai para int8. O script de
-            exportação para ONNX falha se o int8 perder mais de 0,5 ponto de F1 em relação ao fp32.
+            Para rodar em CPU, o modelo é quantizado em int8 dinâmico: os pesos saem de números de ponto flutuante de 32 bits (fp32) para inteiros de 8 bits, o que deixa o modelo menor e mais rápido. Quantizar todas as camadas lineares estraga
+            o modelo: o recall cai pela metade e os scores ficam em torno de 0,3. A culpada é a saída do FFN (a rede feed-forward dentro de cada camada do modelo) (<i>layer.N.output.dense</i>), então essas camadas ficam em fp32 e o resto vai para int8. O script de exportação para ONNX, um formato aberto de modelo que roda sem o PyTorch, falha se o int8 perder mais de 0,5 ponto de F1 em relação ao fp32.
             <br><br>
 
             <b>A fusão</b>
@@ -191,10 +187,9 @@ DATA_NASC   nascida em 03/07/1990          modelo</code></pre>
             é sintético: 38 mil
             frases geradas a partir de templates em 8 domínios (atendimento, WhatsApp, e-mail, contrato, cadastro,
             ticket, log e boletim de ocorrência). Como cada valor é inserido pelo gerador, a anotação sai certa por
-            construção, e o dataset inteiro se reproduz a partir de uma seed.
+            construção, e o dataset inteiro se reproduz a partir de uma seed, o número que inicializa o gerador aleatório.
             <br><br>
-            O risco de um dataset sintético é o modelo aprender os templates em vez da tarefa. Por isso a avaliação
-            usa três splits:
+            O risco de um dataset sintético é o modelo aprender os templates em vez da tarefa. Por isso a avaliação usa três splits, partes do dataset separadas só para teste:
          </p>
          <ol>
             <li><i>test</i>: os mesmos templates do treino, com valores novos. É o número mais otimista.</li>
@@ -203,8 +198,7 @@ DATA_NASC   nascida em 03/07/1990          modelo</code></pre>
                próximo do uso real.</li>
          </ol>
          <p>
-            O treino leva cerca de 30 minutos numa GPU T4 gratuita do Kaggle (lr 5e-5, até 4 épocas com early
-            stopping, batch 16, fp16). Na minha máquina, sem GPU, o mesmo treino levaria umas 16 horas.
+            O treino leva cerca de 30 minutos numa GPU T4 gratuita do Kaggle, plataforma de ciência de dados que empresta GPU de graça (taxa de aprendizado 5e-5, até 4 épocas, que são passadas completas pelo dataset, com early stopping, que interrompe o treino quando a validação para de melhorar, lotes de 16 exemplos, fp16). Na minha máquina, sem GPU, o mesmo treino levaria umas 16 horas.
          </p>
 
          <br>
@@ -239,19 +233,18 @@ Presidio (padrão, spaCy pt)          0,595     0,604    0,600</code></pre>
          <h2>A demo no navegador</h2>
 
          <p>
-            O plano era uma demo em Gradio num Space gratuito do Hugging Face. Em novembro de 2026, o Hugging Face
+            O plano era uma demo em Gradio, biblioteca Python que monta uma interface web para um modelo, num Space gratuito do Hugging Face, o serviço que hospeda modelos e demos de machine learning. Em novembro de 2026, o Hugging Face
             passou a exigir plano pago para Spaces Gradio e Docker, e só o Space estático continuou gratuito. Então a
             demo virou uma página estática que roda tudo no navegador.
             <br><br>
             O núcleo do <i>pii_br</i> só usa a biblioteca padrão do Python, então roda no Pyodide (CPython compilado
-            para WebAssembly) sem nenhuma alteração. O modelo foi exportado para ONNX em int8, com cerca de 190 MB, e
-            roda no <i>onnxruntime-web</i>. A tokenização WordPiece e a decodificação das janelas estão escritas em
+            para WebAssembly) sem nenhuma alteração. O modelo foi exportado para ONNX em int8, com cerca de 190 MB, e roda no <i>onnxruntime-web</i>, a versão do runtime do ONNX para navegador. A tokenização WordPiece e a decodificação das janelas estão escritas em
             Python puro, no mesmo arquivo que o pacote usa fora do navegador, então a demo e a biblioteca usam o
-            mesmo código. As versões do Pyodide e do <i>onnxruntime-web</i> são fixadas com SRI, e o modelo é
+            mesmo código. As versões do Pyodide e do <i>onnxruntime-web</i> são fixadas com SRI (Subresource Integrity, um hash no HTML que faz o navegador recusar o arquivo se ele mudar), e o modelo é
             fixado por commit.
             <br><br>
             O texto colado na demo não sai da máquina de quem está testando, porque não há servidor. A primeira visita
-            baixa cerca de 200 MB (modelo e Pyodide), que ficam no Cache Storage depois disso. Enquanto o modelo
+            baixa cerca de 200 MB (modelo e Pyodide), que ficam guardados depois disso no Cache Storage, o cache do navegador que a própria página controla. Enquanto o modelo
             carrega, a página funciona só com as regras. Um texto de 1.000 caracteres leva uns 2 s, porque o Space
             estático não envia os cabeçalhos que liberariam threads no WebAssembly.
          </p>
@@ -281,7 +274,7 @@ masker.mask(texto, spans, "synthetic")  # Sou Gabriela Reis, CPF 609.746.327-83,
             pessoa real. Ele serve para dados de teste. Para publicar um texto, use <i>redact</i> ou
             <i>pseudonym</i>.
             <br><br>
-            Para rodar o projeto localmente, o repositório usa <i>mise</i> e <i>uv</i>:
+            Para rodar o projeto localmente, o repositório usa <i>mise</i>, que instala as ferramentas nas versões certas, e <i>uv</i>, um gerenciador de pacotes Python:
          </p>
          <pre class="code-block"><code>mise install &amp;&amp; mise run setup                   # dependências + hook de pre-commit
 mise run dev                                     # app Gradio em http://127.0.0.1:7860
@@ -304,7 +297,7 @@ uv run python -m data_gen.generate --out data    # gera o dataset (reprodutível
             placas, cartões, PIS ou CNH.
             <br><br>
             E ele não certifica anonimização. Pelo art. 12 da LGPD, dado anonimizado é o que não pode ser revertido
-            por meios razoáveis, e mascarar entidades não remove quasi-identificadores como cargo, bairro e datas. Use
+            por meios razoáveis, e mascarar entidades não remove quasi-identificadores, dados que sozinhos não apontam para ninguém mas combinados apontam, como cargo, bairro e datas. Use
             o PII-BR para reduzir risco, com revisão humana onde o texto importa.
          </p>
 

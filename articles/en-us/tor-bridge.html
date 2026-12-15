@@ -37,9 +37,7 @@
             censorship reach the Tor network without their local ISP noticing.
             <br><br>
             This article documents the full process: the technical grounding of what a bridge is and why it matters,
-            the criteria for choosing a VPS, deploying the stack on Docker (obfs4 bridge, monitoring and alerting) and
-            hardening the host. It closes with the main failure point found in practice, the interaction between
-            Docker and UFW, which silently invalidates much of a VPS firewall configuration.
+            the criteria for choosing a VPS (a virtual server rented by the month), deploying the stack on Docker, which runs each service in an isolated container (obfs4 bridge, monitoring and alerting), and hardening the host, that is, tightening the security settings of the machine itself. It closes with the main failure point found in practice, the interaction between Docker and UFW, Ubuntu's simplified firewall, which silently invalidates much of a VPS firewall configuration.
          </p>
 
          <h2>Concepts</h2>
@@ -48,8 +46,7 @@
             <b>Node types in the Tor network</b>
             <br>
             <br> The Tor network is sustained by volunteers operating three types of node, with distinct purposes. The
-            <b>middle relay</b> forwards already-encrypted traffic between other nodes, being public and openly listed
-            in the consensus. The <b>exit relay</b> is the last hop, where traffic leaves the network toward the open
+            <b>middle relay</b> forwards already-encrypted traffic between other nodes, being public and openly listed in the consensus, the signed document that lists every relay in the network and is refreshed every hour. The <b>exit relay</b> is the last hop, where traffic leaves the network toward the open
             internet using the operator's IP, the most needed type, but also the one most exposed to abuse complaints
             and legal implications. The <b>bridge</b>, in turn, is an entry point deliberately absent from the public
             consensus.
@@ -64,8 +61,7 @@
          <p>
             <b>obfs4 and Pluggable Transports</b>
             <br>
-            <br> Keeping the bridge address secret is not enough: Tor traffic has a recognizable signature in its TLS
-            handshake, which lets <i>Deep Packet Inspection</i> (DPI) systems identify and block the connection even
+            <br> Keeping the bridge address secret is not enough: Tor traffic has a recognizable signature in its TLS handshake (the negotiation that opens an encrypted connection), which lets <i>Deep Packet Inspection</i> (DPI) systems identify and block the connection even
             without knowing the destination IP. <i>Pluggable Transports</i> solve this by wrapping the traffic in an
             obfuscation layer.
             <br>
@@ -82,7 +78,7 @@
             <b>Distribution and bridge life cycle</b>
             <br>
             <br> A newly created bridge is not handed directly to users. It is registered with the
-            <i>Bridge Authority</i> and distributed by <b>Rdsys</b>, the Tor Project's distribution system, which
+            <i>Bridge Authority</i>, the Tor Project server that receives and tests bridges, and distributed by <b>Rdsys</b>, the Tor Project's distribution system, which
             releases it through controlled channels, BridgeDB over HTTPS, e-mail and Telegram, or bundled with Tor
             Browser. Distribution is fragmented on purpose: no single channel hands out the complete set of bridges,
             precisely to prevent a censor from enumerating them all at once.
@@ -118,7 +114,7 @@
             <br><br>
             A large share of residential connections, especially mobile and part of cable connections, operates
             behind <i>Carrier-Grade NAT</i>, meaning the subscriber does not even hold a public IP of their own.
-            Without a public IP, there is no way for the Bridge Authority to reach the ORPort to validate the bridge's
+            Without a public IP, there is no way for the Bridge Authority to reach the ORPort, the port the node uses to talk to the rest of the Tor network, to validate the bridge's
             reachability. This is an architectural blocker, not a configuration issue.
             <br><br>
 
@@ -126,7 +122,7 @@
             <br><br>
             Even without CGNAT, residential ISPs rotate the subscriber's IP periodically. Each change breaks the
             bridge's continuity, forcing it to rebuild reputation from scratch, and Rdsys distribution mechanisms
-            favor bridges with stable uptime and a consistent address.
+            favor bridges with stable uptime (time online) and a consistent address.
             <br><br>
 
             <b>Shared bandwidth</b>
@@ -191,8 +187,7 @@
          <h2>Actual resource usage</h2>
 
          <p>
-            After months of operation, the measured consumption of the full stack, obfs4 bridge, Uptime Kuma
-            monitoring and the daily summary script, stayed considerably below what any entry plan offers:
+            After months of operation, the measured consumption of the full stack, obfs4 bridge, monitoring with Uptime Kuma, an open source dashboard that checks whether services are up, and the daily summary script, stayed considerably below what any entry plan offers:
          <pre class="code-block"><code>RAM     150-400 MB total, against 4-8 GB available
 Disk    1-2 GB for the whole stack, growing slowly through logs
 CPU     average well below one core, with rare spikes under heavy traffic</code></pre>
@@ -200,7 +195,7 @@ CPU     average well below one core, with rare spikes under heavy traffic</code>
 
          <p>
             In practice, even the cheapest plan on the list above keeps a wide resource margin, which allows the same
-            VPS to take on other roles, bug bounty and continuous reconnaissance tooling, for instance, with no
+            VPS to take on other roles, bug bounty (programs that pay for vulnerabilities found) and continuous reconnaissance tooling, for instance, with no
             noticeable conflict with the bridge.
          </p>
 
@@ -215,9 +210,9 @@ CPU     average well below one core, with rare spikes under heavy traffic</code>
             <br>
             <b>Observability layer</b>: <i>uptime-kuma</i>, monitoring the port and alerting via Telegram
             <br>
-            <b>Reporting layer</b>: <i>tor-bridge-report.sh</i>, querying the Tor Metrics Onionoo API
+            <b>Reporting layer</b>: <i>tor-bridge-report.sh</i>, querying the Onionoo API from Tor Metrics, the service that publishes data about the network's nodes
             <br>
-            <b>Host layer</b>: UFW, ufw-docker, Fail2Ban, unattended-upgrades and kernel hardening via sysctl
+            <b>Host layer</b>: UFW, ufw-docker, Fail2Ban (bans IPs after repeated failed logins), unattended-upgrades (installs security updates on its own) and kernel hardening via sysctl, the interface for tuning kernel parameters at runtime
          </p>
 
          <br>
@@ -269,7 +264,7 @@ ufw --force enable</code></pre>
 
          <p>
             The critical point: <b>Docker bypasses UFW by default</b>. The reason lies in the iptables evaluation
-            order: traffic to a published port is <i>DNAT</i>ed in the <b>PREROUTING</b> chain (nat table) and
+            order (iptables being the kernel firewall that both UFW and Docker configure underneath): traffic to a published port goes through <i>DNAT</i>, which swaps the destination address for the container's, in the <b>PREROUTING</b> chain (nat table) and
             delivered to the container by traversing the <b>FORWARD</b> chain, never the <b>INPUT</b> chain, which is
             exactly where UFW applies its rules. When publishing a port in a <i>docker-compose.yml</i>, Docker also
             inserts its own rules into the DOCKER chain, evaluated within FORWARD before any UFW policy. The result is
@@ -344,10 +339,9 @@ volumes:
 
          <p>
             The <b>tor-data</b> volume is the most important element of the configuration: it holds the bridge's
-            identity keys. Losing that volume means losing the fingerprint, all reputation accumulated on the network
+            identity keys. Losing that volume means losing the fingerprint, the bridge's identifier derived from its key, all reputation accumulated on the network
             and the continuity of Rdsys distribution, the bridge is treated as a brand new node again. Uptime Kuma,
-            in turn, is published only on <i>127.0.0.1</i>, deliberately unreachable from outside and accessible only
-            through an SSH tunnel.
+            in turn, is published only on <i>127.0.0.1</i>, deliberately unreachable from outside and accessible only through an SSH tunnel, which forwards a local port to the server inside the SSH connection.
          </p>
 
          <p>
@@ -428,8 +422,7 @@ ufw-docker allow obfs4-bridge 8443/tcp</code></pre>
             <b>Automated daily summary</b>
             <br>
             <br> Complementing Uptime Kuma's reactive alerting, a daily report provides the bridge's state from the
-            network's own perspective: assigned flags, observed bandwidth and the date of the last published
-            descriptor. Create the script <b>/opt/tor-bridge/tor-bridge-report.sh</b>.
+            network's own perspective: assigned flags (the labels the network gives a node, such as Running and Valid), observed bandwidth and the date of the last published descriptor, the document in which the bridge announces its details to the network. Create the script <b>/opt/tor-bridge/tor-bridge-report.sh</b>.
          <pre class="code-block"><code>#!/usr/bin/env bash
 set -euo pipefail
 
@@ -457,7 +450,7 @@ curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
          </p>
 
          <p>
-            Make the script executable and schedule daily execution via cron.
+            Make the script executable and schedule daily execution via cron, the Linux task scheduler.
          <pre class="code-block"><code>chmod +x /opt/tor-bridge/tor-bridge-report.sh</code></pre>
          <pre class="code-block"><code># crontab -e
 0 9 * * * /opt/tor-bridge/tor-bridge-report.sh</code></pre>

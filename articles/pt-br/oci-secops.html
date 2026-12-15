@@ -31,12 +31,11 @@
       </header>
       <section class="article-body">
          <p>
-            Em operações de pentest e red team, dispor de uma VPS (Virtual Private Server) dedicada é quase
+            Em operações de pentest (teste de invasão autorizado) e red team (simulação de um adversário real contra uma organização), dispor de uma VPS (Virtual Private Server) dedicada é quase
             indispensável. Ela oferece um IP público estável para hospedar servidores de C2 (Command &amp; Control),
-            redirectores de tráfego e ferramentas de varredura contínua, além de separar a infraestrutura ofensiva
+            redirectores de tráfego (servidores intermediários que escondem o endereço real do C2) e ferramentas de varredura contínua, além de separar a infraestrutura ofensiva
             da máquina do operador, preservando o anonimato e evitando a queima do ambiente de trabalho. Ao mesmo
-            tempo, permite a rotação de IPs entre engajamentos e a execução paralela de tarefas pesadas como fuzzing,
-            brute force e scanning massivo sem onerar o hardware local.
+            tempo, permite a rotação de IPs entre engajamentos (cada projeto contratado) e a execução paralela de tarefas pesadas como fuzzing (envio de milhares de entradas automáticas para achar falhas), brute force (testar senhas em sequência) e scanning massivo sem onerar o hardware local.
             <br><br>
             O principal obstáculo é o custo: manter servidores pagos ao longo de múltiplos engajamentos impacta
             diretamente o orçamento de laboratório. Por isso, os planos gratuitos dos grandes provedores de nuvem
@@ -53,18 +52,17 @@
             <br><br>
             A AWS passou por uma mudança significativa em julho de 2025. Contas criadas antes de 15 de julho de 2025
             seguem o modelo legado: uma instância t2.micro ou t3.micro (1-2 vCPU, 1 GiB de RAM) por 750 horas/mês
-            durante 12 meses, com 30 GB de armazenamento EBS e 100 GB de egresso mensal. Contas novas recebem até
-            USD 200 em créditos válidos por 6 meses. Em ambos os casos, não existe instância EC2 permanentemente
-            gratuita após o período de trial. A AWS é o pior provedor para infraestrutura free persistente.
+            durante 12 meses, com 30 GB de armazenamento EBS (os discos da AWS) e 100 GB de egresso mensal, o tráfego que sai da nuvem para a internet. Contas novas recebem até
+            USD 200 em créditos válidos por 6 meses. Em ambos os casos, não existe instância EC2 (a máquina virtual da AWS) permanentemente gratuita após o período de trial. A AWS é o pior provedor para infraestrutura free persistente.
             <br><br>
 
             <b>Google Cloud Platform (GCP) Always Free</b>
             <br><br>
             O GCP oferece permanentemente uma instância e2-micro (2 vCPUs compartilhadas, 1 GB de RAM) em regiões
             norte-americanas selecionadas, com 30 GB de disco HDD. O grande limitante é o egresso: apenas 1 GB/mês
-            de tráfego de saída a partir da instância de Compute Engine. Para operações que geram volume expressivo
+            de tráfego de saída a partir da instância de Compute Engine, o serviço de máquinas virtuais do Google. Para operações que geram volume expressivo
             de tráfego, como em varreduras, entrega de payloads, simulações de exfiltração, esse limite é inviável.
-            Adicionalmente, os vCPUs são compartilhados e submetidos a throttling severo sob carga sustentada.
+            Adicionalmente, os vCPUs são compartilhados e submetidos a throttling severo, ou seja, o provedor reduz a velocidade da CPU, sob carga sustentada.
             <br><br>
 
             <b>Microsoft Azure Free Tier</b>
@@ -86,7 +84,7 @@
             <b>Oracle Cloud Infrastructure (OCI) Always Free</b>
             <br><br>
             O OCI se destaca de forma inequívoca. O programa Always Free oferece, sem prazo de expiração, um pool de
-            instâncias ARM Ampere A1 com até 4 OCPUs e 24 GB de RAM distribuíveis entre até quatro VMs, além de
+            instâncias ARM Ampere A1 com até 4 OCPUs (a unidade de CPU da Oracle, um núcleo físico) e 24 GB de RAM distribuíveis entre até quatro VMs, além de
             200 GB de armazenamento em volumes de boot e bloco, e 10 TB de egresso mensal. Não existe outro provedor
             de nuvem que ofereça, permanentemente e sem custos, esse volume de recursos para computação geral.
          </p>
@@ -98,7 +96,7 @@
             A comparação evidencia que, para qualquer operação de segurança que exija persistência da infraestrutura,
             o OCI é o único provedor que entrega recursos suficientes de forma permanente e gratuita. 4 OCPUs e
             24 GB de RAM são suficientes para rodar simultaneamente um servidor de C2, um redirector, ferramentas
-            de reconhecimento contínuo e até pipelines DevSecOps completos com containers Docker. O limite de
+            de reconhecimento contínuo e até pipelines DevSecOps completos, descritos mais abaixo, com containers Docker. O limite de
             10 TB/mês de egresso elimina completamente a preocupação com custos de transferência — algo que inviabiliza
             o GCP (1 GB/mês) para cargas ofensivas reais.
             <br><br>
@@ -140,8 +138,7 @@
             <br>
             <br> Hardening é o processo de reduzir a superfície de ataque de um sistema ao desabilitar serviços
             desnecessários, aplicar configurações restritivas e implementar controles de segurança. Na toolkit, o
-            hardening é aplicado em múltiplas camadas: nível de kernel via sysctl (proteção contra ICMP redirect,
-            SYN flood e IP spoofing), sistema de arquivos (montagens nosuid/nodev), SSH (autenticação apenas por chave,
+            hardening é aplicado em múltiplas camadas: nível de kernel via sysctl (proteção contra ICMP redirect, que desvia rotas, SYN flood, que esgota conexões com pedidos falsos, e IP spoofing, que forja o endereço de origem), sistema de arquivos (montagens nosuid/nodev, que impedem programas com privilégio elevado e arquivos de dispositivo em pastas graváveis), SSH (autenticação apenas por chave,
             timeout de sessão, banners legais), firewall via UFW e prevenção de intrusão via Fail2Ban. Dois perfis de
             hardening estão disponíveis: um voltado a ambientes de pentest e outro otimizado para cargas Docker/CI.
             <br>
@@ -191,7 +188,7 @@
 
          <p>
             Após a instalação, configure o CLI com suas credenciais OCI. O comando abaixo inicia um assistente
-            interativo que solicita o Tenancy OCID, User OCID, região e gera automaticamente um par de chaves API.
+            interativo que solicita o Tenancy OCID e o User OCID (os identificadores da conta e do usuário na Oracle), região e gera automaticamente um par de chaves API.
          <pre class="code-block"><code>oci setup config</code></pre>
          </p>
 
@@ -243,7 +240,7 @@ NVD_API_KEY=sua_chave_nvd  # Opcional, para Dependency-Check</code></pre>
             <b>Provisionamento de Infraestrutura</b>
             <br>
             <br> O script <b>oci_provision.sh</b> é o ponto central da toolkit. Ao ser executado, ele consulta
-            automaticamente a API do OCI para descobrir o Tenancy ID, Availability Domain, Subnet e a imagem Ubuntu
+            automaticamente a API do OCI para descobrir o Tenancy ID, o Availability Domain (o datacenter dentro da região), a Subnet e a imagem Ubuntu
             24.04 mais recente, eliminando a necessidade de configuração manual desses parâmetros.
          <pre class="code-block"><code>chmod +x oci_provision.sh && ./oci_provision.sh</code></pre>
          </p>
@@ -300,8 +297,7 @@ net.ipv4.ip_local_port_range = 1024 65535</code></pre>
          </p>
 
          <p>
-            Adicionalmente, o script configura o SSH para aceitar apenas autenticação por chave pública, cria um swap
-            dinâmico de 4 GB (prevenindo OOM durante fuzzing), habilita o AppArmor em modo enforce e instala o Fail2Ban
+            Adicionalmente, o script configura o SSH para aceitar apenas autenticação por chave pública, cria um swap dinâmico de 4 GB, espaço em disco usado como memória extra (prevenindo que o kernel mate processos por falta de memória, o OOM, durante fuzzing), habilita o AppArmor, que limita o que cada programa pode acessar, em modo enforce e instala o Fail2Ban
             com política agressiva: três tentativas falhas de SSH resultam em bloqueio por 24 horas.
          </p>
 
@@ -309,15 +305,14 @@ net.ipv4.ip_local_port_range = 1024 65535</code></pre>
             <b>Hardening: Perfil CI/CD (harden_ci.sh)</b>
             <br>
             <br> O <b>harden_ci.sh</b> é utilizado na topologia 5. Além das medidas de hardening padrão, ele instala o
-            Docker Engine e aplica configurações específicas para o SonarQube, que internamente utiliza Elasticsearch e
-            requer ajuste de memória virtual do kernel.
+            Docker Engine e aplica configurações específicas para o SonarQube, que internamente utiliza Elasticsearch (um motor de busca) e requer ajuste de memória virtual do kernel.
          <pre class="code-block"><code>vm.max_map_count = 524288  # Requisito do Elasticsearch (SonarQube)</code></pre>
          </p>
 
          <p>
             <b>Arsenal de Pentest (pentest_arsenal.sh)</b>
             <br>
-            <br> Após o hardening, o <b>pentest_arsenal.sh</b> é transferido via SCP e executado automaticamente. Ele
+            <br> Após o hardening, o <b>pentest_arsenal.sh</b> é transferido via SCP (cópia de arquivos por SSH) e executado automaticamente. Ele
             suporta perfis de instalação modulares para otimizar o tempo de deploy.
          <pre class="code-block"><code>./pentest_arsenal.sh --full   # Arsenal completo (web + infra + VNC)
 ./pentest_arsenal.sh --web    # Apenas ferramentas web
@@ -332,9 +327,8 @@ net.ipv4.ip_local_port_range = 1024 65535</code></pre>
             infraestrutura e Active Directory: <i>bloodhound</i>, <i>impacket</i>, <i>netexec</i>,
             <i>certipy-ad</i>, <i>metasploit</i>, <i>sliver</i> e <i>ligolo-ng</i>, entre outros.
             <br><br>
-            O perfil <b>--vnc</b> instala o ambiente gráfico XFCE com TigerVNC na porta 5901, incluindo Firefox,
-            Burp Suite Community, Wireshark e CherryTree, configurando um serviço systemd para reinicialização
-            automática.
+            O perfil <b>--vnc</b> instala o ambiente gráfico XFCE com TigerVNC, um servidor de área de trabalho remota, na porta 5901, incluindo Firefox,
+            Burp Suite Community, Wireshark e CherryTree, configurando um serviço no systemd, o gerenciador de serviços do Linux, para reinicialização automática.
          </p>
 
          <p>
@@ -359,8 +353,8 @@ zap-api https://alvo.exemplo.com/openapi.json  # Varredura via spec OpenAPI</cod
 
          <p>
             <b>OWASP Dependency-Check</b> (SCA): análise de composição de software para identificar vulnerabilidades
-            em dependências. O script pré-popula o cache do NVD (~2 GB) durante a instalação para eliminar a espera
-            inicial de ~1 hora na primeira execução. O script também instala suporte multiarch via QEMU, permitindo
+            em dependências. O script pré-popula o cache do NVD (~2 GB), a base de vulnerabilidades do governo americano, durante a instalação para eliminar a espera
+            inicial de ~1 hora na primeira execução. O script também instala suporte multiarch via QEMU, um emulador de processadores, permitindo
             que imagens x86 rodem em hosts ARM64.
          <pre class="code-block"><code>dep-check --project "meu-projeto" --scan ./src --failOnCVSS 7</code></pre>
          </p>
@@ -368,7 +362,7 @@ zap-api https://alvo.exemplo.com/openapi.json  # Varredura via spec OpenAPI</cod
          <p>
             <b>Inventário de Recursos (oci_inventory.sh)</b>
             <br>
-            <br> O <b>oci_inventory.sh</b> realiza uma auditoria recursiva de todos os compartimentos do tenancy,
+            <br> O <b>oci_inventory.sh</b> realiza uma auditoria recursiva de todos os compartimentos do tenancy (as pastas lógicas em que a Oracle organiza os recursos de uma conta),
             listando instâncias, volumes, IPs e verificando a conformidade com os limites do Always Free.
          <pre class="code-block"><code>./oci_inventory.sh</code></pre>
          <pre class="code-block"><code>MÁQUINA      | STATUS  | IP PÚBLICO    | RECURSOS        | CRIAÇÃO    | AD

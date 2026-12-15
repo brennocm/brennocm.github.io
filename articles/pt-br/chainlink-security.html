@@ -31,17 +31,14 @@
       </header>
       <section class="article-body">
          <p>
-            Contratos inteligentes não têm acesso a dados de fora da blockchain. Para saber quanto vale um ETH, um
-            protocolo de empréstimos depende de um oráculo, e o mais usado é a rede de <i>Data Feeds</i> da Chainlink.
-            Isso coloca a confiança em dois lugares. Um são os operadores de nó, que rodam a infraestrutura que assina
+            Contratos inteligentes, programas que rodam dentro de uma blockchain como a Ethereum, não têm acesso a dados de fora dela. Para saber quanto vale um ETH (a moeda da Ethereum), um protocolo de empréstimos, que aceita cripto como garantia e empresta contra ela, depende de um oráculo, um serviço que traz dados externos para dentro da chain, e o mais usado é a rede de <i>Data Feeds</i> da Chainlink.
+            Isso coloca a confiança em dois lugares. Um são os operadores de nó, que rodam os servidores que assina
             e publica os preços. O outro são os protocolos consumidores, cujo código assume que esses preços estão
             corretos, recentes e dentro de limites razoáveis.
             <br><br>
             Escrevi duas ferramentas open source em Go, uma para cada lado. O
-            <a href="https://github.com/brennocm/oraclint">oraclint</a> é um linter estático de segurança para a
-            configuração de nós Chainlink e roda antes do deploy. O
-            <a href="https://github.com/brennocm/oraclewatch">oraclewatch</a> é um daemon que lê os feeds direto da
-            chain e alerta quando as premissas do consumidor deixam de valer. Nenhuma das duas tem relação com a
+            <a href="https://github.com/brennocm/oraclint">oraclint</a> é um linter estático de segurança, um programa que lê arquivos procurando erros conhecidos sem executar nada, para a configuração de nós Chainlink e roda antes do deploy, antes de o nó entrar em produção. O
+            <a href="https://github.com/brennocm/oraclewatch">oraclewatch</a> é um daemon, um serviço que fica rodando em segundo plano, que lê os feeds direto da chain e alerta quando as premissas do consumidor deixam de valer. Nenhuma das duas tem relação com a
             Chainlink Labs.
          </p>
 
@@ -67,7 +64,7 @@
          <p>
             <b>Sequencer de L2</b>
             <br>
-            <br> Em rollups como Arbitrum, Base e OP Mainnet, um único <i>sequencer</i> ordena as transações. Se ele
+            <br> Em rollups como Arbitrum, Base e OP Mainnet (L2s, redes que processam transações fora da Ethereum e publicam o resultado nela para ficar mais baratas), um único <i>sequencer</i> ordena as transações. Se ele
             cai, os preços param de atualizar; quando ele volta, as transações que estavam na fila executam primeiro,
             possivelmente contra preços velhos. Por isso a Chainlink publica <i>sequencer uptime feeds</i>, e auditorias
             costumam exigir que o consumidor verifique o sequencer e espere um período de carência (<i>grace
@@ -81,17 +78,15 @@
             <br>
             <br> Do lado do operador, o nó é um processo que guarda chaves, assina transações e relatórios e expõe uma
             interface de operação (porta 6688) para gerenciar jobs, chaves e bridges. A configuração fica num
-            <i>config.toml</i> e num <i>secrets.toml</i>, normalmente acompanhados de um docker-compose, manifests
-            Kubernetes e arquivos <i>.env</i>. Boa parte dos nós comprometidos caiu por configuração, sem exploit:
-            interface exposta para a internet, banco sem TLS, senha de keystore curta, chave de RPC commitada no
-            repositório.
+            <i>config.toml</i> e num <i>secrets.toml</i>, normalmente acompanhados de um docker-compose (arquivo que descreve os contêineres de um serviço), manifests Kubernetes (o mesmo para um cluster) e arquivos <i>.env</i> com variáveis de ambiente. Boa parte dos nós comprometidos caiu por configuração, sem exploit:
+            interface exposta para a internet, banco sem TLS, senha curta no keystore (o arquivo cifrado com as chaves do nó), chave de RPC (o acesso pago ao servidor que conversa com a blockchain) commitada no repositório.
          </p>
 
          <br>
          <h2>oraclint: linter de configuração para nós</h2>
 
          <p>
-            Para Terraform e Kubernetes existem <i>tfsec</i>, <i>checkov</i> e <i>kube-bench</i>, que apontam
+            Para Terraform (infraestrutura descrita em código) e Kubernetes existem <i>tfsec</i>, <i>checkov</i> e <i>kube-bench</i>, que apontam
             configurações inseguras antes do deploy, com a localização exata e uma correção sugerida. Para nós
             Chainlink eu não encontrei nada parecido, e o oraclint faz esse papel. Ele lê os arquivos do nó e da
             infraestrutura ao redor, roda totalmente offline e nunca se conecta a um nó em execução.
@@ -103,14 +98,12 @@
             dotenv. Conferi cada uma no código-fonte e na documentação do nó na versão v2.69.0: nome da chave, valor
             padrão e comportamento real. Quando não deu para confirmar o comportamento, a regra ficou como experimental
             ou não entrou. O README lista os candidatos descartados e o motivo, como a complexidade da senha do banco
-            (o próprio nó já recusa senhas fracas na inicialização) e o <i>pprof</i> (que sempre fica atrás de
-            autenticação no router do nó).
+            (o próprio nó já recusa senhas fracas na inicialização) e o <i>pprof</i>, o profiler do Go, que sempre fica atrás de autenticação no router do nó.
             <br><br>
 
             <b>Valores padrão</b>
             <br><br>
-            Uma chave ausente é avaliada com o valor padrão real do nó. Com vários arquivos de configuração, o
-            oraclint os mescla com a mesma semântica de override que o nó usa. Isso evita falsos positivos e falsos
+            Uma chave ausente é avaliada com o valor padrão real do nó. Com vários arquivos de configuração, o oraclint os mescla com a mesma semântica de override que o nó usa, isto é, decide qual arquivo prevalece quando dois definem a mesma chave do mesmo jeito que o nó decide. Isso evita falsos positivos e falsos
             negativos, e é o principal motivo de um linter genérico de TOML não servir aqui.
             <br><br>
 
@@ -126,9 +119,9 @@
             O <i>loader</i> encontra os arquivos e os classifica por nome e conteúdo, e o <i>model</i> guarda cada
             valor junto com seu <i>arquivo:linha:coluna</i>. Cada regra é um tipo Go com dois métodos e uma função pura
             do alvo, num arquivo próprio. Antes de renderizar, toda mensagem passa pelo <i>redact</i>. O oraclint nunca
-            imprime um segredo: são duas camadas de redação, e um teste de fuzzing confere isso em todos os formatos
-            de saída. Entradas hostis também são tratadas: alias bombs em YAML, aninhamento profundo, arquivos binários
-            e symlinks que apontam para fora da raiz do scan (a varredura usa <i>os.Root</i>).
+            imprime um segredo: são duas camadas de redação, e um teste de fuzzing, que gera milhares de entradas aleatórias, confere isso em todos os formatos
+            de saída. Entradas hostis também são tratadas: alias bombs em YAML (referências aninhadas que se multiplicam até estourar a memória), aninhamento profundo, arquivos binários
+            e symlinks (atalhos de arquivo) que apontam para fora da raiz do scan (a varredura usa <i>os.Root</i>).
          </p>
 
          <br>
@@ -164,8 +157,7 @@ examples/insecure-node/docker-compose.yml
          <p>
             A regra <i>NS-DKR-001</i> tem a ver com o problema que descrevi no artigo sobre a
             <a href="tor-bridge.html">bridge Tor</a>: o Docker publica portas inserindo suas próprias regras de
-            firewall, então uma porta publicada costuma ficar acessível mesmo com o <i>ufw</i> configurado para
-            bloqueá-la. A correção é publicar a interface de operação só em loopback e acessá-la por túnel SSH.
+            firewall, então uma porta publicada costuma ficar acessível mesmo com o <i>ufw</i>, o firewall simplificado do Ubuntu, configurado para bloqueá-la. A correção é publicar a interface de operação só em loopback (127.0.0.1, acessível só da própria máquina) e acessá-la por túnel SSH.
             <br><br>
 
             <b>Supressões com justificativa obrigatória</b>
@@ -184,7 +176,7 @@ HTTPSPort = 0</code></pre>
 
             <b>Integração com CI</b>
             <br><br>
-            O repositório também funciona como GitHub Action. Com saída em SARIF 2.1.0, os achados aparecem na aba de
+            O repositório também funciona como GitHub Action. Com saída em SARIF 2.1.0, o formato padrão de resultado de análise estática, os achados aparecem na aba de
             <i>code scanning</i> do GitHub:
          </p>
          <pre class="code-block"><code>jobs:
@@ -217,21 +209,19 @@ HTTPSPort = 0</code></pre>
 
          <p>
             A Chainlink opera e monitora seus Data Feeds, mas quem assume o risco de <i>usar</i> um feed é o protocolo
-            que o consome. O oraclewatch roda continuamente as verificações que auditores pedem on-chain
-            (<i>updatedAt</i> recente, <i>answer &gt; 0</i>, sequencer no ar e grace period), mais algumas que só fazem
-            sentido off-chain, e chama uma pessoa quando algo sai do esperado. O catálogo saiu de três incidentes
+            que o consome. O oraclewatch roda continuamente as verificações que auditores pedem on-chain (dentro do contrato)
+            (<i>updatedAt</i> recente, <i>answer &gt; 0</i>, sequencer no ar e grace period), mais algumas que só fazem sentido off-chain, fora da blockchain, e chama uma pessoa quando algo sai do esperado. O catálogo saiu de três incidentes
             reais:
          </p>
          <ol>
             <li>
                LUNA/USD, maio de 2022. O preço de mercado caiu abaixo do <i>minAnswer</i> do agregador. Como relatórios
                fora do intervalo são rejeitados, o feed parou em cerca de US$ 0,107 enquanto a LUNA era negociada a
-               US$ 0,01. Atacantes compraram a mercado, depositaram como colateral pelo preço do oráculo e tomaram
-               empréstimos. Venus e Blizz Finance perderam cerca de US$ 11M e US$ 8,3M. Os checks <i>FW-DEV-001</i>
+               US$ 0,01. Atacantes compraram a mercado, depositaram como colateral (a garantia de um empréstimo) pelo preço do oráculo e tomaram empréstimos. Venus e Blizz Finance perderam cerca de US$ 11M e US$ 8,3M. Os checks <i>FW-DEV-001</i>
                (desvio de ~970%), <i>FW-STALE-001</i> e <i>FW-CB-001</i> sinalizam essa condição.
             </li>
             <li>
-               Moonwell wrsETH, novembro de 2025. Um feed de taxa de câmbio reportou 1 wrsETH = 1,65 milhão de ETH, e o
+               Moonwell wrsETH, novembro de 2025. Um feed de taxa de câmbio reportou 1 wrsETH (um token que representa ETH depositado em outro protocolo) = 1,65 milhão de ETH, e o
                ataque levou 30 segundos. O <i>FW-JUMP-001</i> sinaliza o salto, mas em 30 segundos um alerta não chega
                a tempo, e por isso o monitor não dispensa os limites de sanidade on-chain.
             </li>
@@ -249,16 +239,14 @@ HTTPSPort = 0</code></pre>
          </p>
          <ol>
             <li>Saúde do feed: feed parado além do heartbeat (<i>FW-STALE-001</i>), dados de rodada inválidos
-               (<i>FW-INVALID-001</i>), proximidade dos limites do circuit breaker (<i>FW-CB-001</i>) e saltos
+               (<i>FW-INVALID-001</i>), proximidade dos limites do circuit breaker, o <i>minAnswer</i> e o <i>maxAnswer</i> (<i>FW-CB-001</i>) e saltos
                implausíveis entre rodadas (<i>FW-JUMP-001</i>, experimental).</li>
             <li>Mercado: desvio em relação à mediana de várias exchanges (<i>FW-DEV-001</i>), com um estado explícito
                de "referência não confiável" quando poucas exchanges respondem ou elas discordam (<i>FW-REF-001</i>), e
                divergência do mesmo par entre redes (<i>FW-XCHAIN-001</i>).</li>
             <li>Mudanças no contrato: proxy apontando para um novo agregador (<i>FW-AGG-001</i>) e divergência de
                decimals ou descrição (<i>FW-META-001</i>).</li>
-            <li>Confiança na fonte: RPCs que retornam dados diferentes para o mesmo bloco (<i>FW-RPC-001</i>), visões
-               de fork (<i>FW-RPC-002</i>), chain ID errado (<i>FW-RPC-003</i>) e head parado
-               (<i>FW-CHAIN-001</i>).</li>
+            <li>Confiança na fonte: RPCs que retornam dados diferentes para o mesmo bloco (<i>FW-RPC-001</i>), visões de fork, quando a RPC está seguindo um ramo da chain que a maioria abandonou (<i>FW-RPC-002</i>), chain ID errado (<i>FW-RPC-003</i>) e head, o bloco mais recente, parado (<i>FW-CHAIN-001</i>).</li>
             <li>L2: sequencer fora do ar (<i>FW-SEQ-001</i>) e ainda dentro do grace period (<i>FW-SEQ-002</i>).</li>
             <li>O próprio monitor: <i>FW-SELF-001</i> dispara quando não há nenhuma leitura bem-sucedida por N ciclos.
                Nesse caso o oraclewatch avisa que está sem dados, sem tentar adivinhar o estado dos feeds.</li>
@@ -267,19 +255,17 @@ HTTPSPort = 0</code></pre>
          <p>
             <b>Um bloco fixo por ciclo</b>
             <br><br>
-            Todo valor que um check compara vem do mesmo bloco. Há uma goroutine por rede, e cada ciclo começa fixando
-            um bloco: <i>min(head) - confirmations</i> entre todos os endpoints disponíveis. Endpoints com head
+            Todo valor que um check compara vem do mesmo bloco. Há uma goroutine (a thread leve do Go) por rede, e cada ciclo começa fixando
+            um bloco: <i>min(head) - confirmations</i> entre todos os endpoints disponíveis, isto é, alguns blocos antes do mais recente, para não ler um bloco que ainda pode ser desfeito. Endpoints com head
             atrasado são excluídos, o hash do bloco é comparado entre os restantes (a maioria vence) e então cada feed
             é lido em todos os endpoints naquele bloco.
             <br><br>
             É isso que permite ao <i>FW-RPC-001</i> tratar qualquer diferença como crítica: duas RPCs honestas,
-            consultadas no mesmo bloco, têm que devolver bytes idênticos. Também faz a medição de staleness usar o
-            relógio da própria chain, e não o da máquina que roda o monitor.
+            consultadas no mesmo bloco, têm que devolver bytes idênticos. Também faz a medição de staleness, há quanto tempo o preço não muda, usar o relógio da própria chain, e não o da máquina que roda o monitor.
             <br><br>
             Os checks são funções puras, sem I/O e sem relógio, com aritmética exata em <i>math/big</i>. Os resultados
-            alimentam uma máquina de estados de alertas (OK → PENDING → FIRING → RESOLVING) com <i>for:</i>,
-            histerese, cooldown e agrupamento quando muitos alertas disparam juntos. Os alertas vão para Discord,
-            Telegram ou stdout, e há métricas Prometheus e um dashboard Grafana.
+            alimentam uma máquina de estados de alertas (OK → PENDING → FIRING → RESOLVING) com <i>for:</i> (o tempo que a condição precisa durar antes de alertar), histerese, para um valor na borda não ficar abrindo e fechando alerta, cooldown e agrupamento quando muitos alertas disparam juntos. Os alertas vão para Discord,
+            Telegram ou stdout, e há métricas para o Prometheus e um dashboard no Grafana, a dupla mais comum de coleta de métricas e painéis.
          </p>
 
          <br>
@@ -287,7 +273,7 @@ HTTPSPort = 0</code></pre>
 
          <p>
             O modo <i>check</i> roda um único ciclo em todas as redes e sai com 0 (ok), 1 (algum resultado igual ou
-            acima de <i>--fail-on</i>) ou 2 (erro), o que serve para CI ou cron. As URLs de RPC são escritas como
+            acima de <i>--fail-on</i>) ou 2 (erro), o que serve para CI ou cron, o agendador de tarefas do Linux. As URLs de RPC são escritas como
             <i>${VAR}</i> e expandidas a partir do ambiente, só em campos de segredo:
          </p>
          <pre class="code-block"><code>cp .env.example .env     # duas RPCs de provedores diferentes por rede, notificadores
@@ -315,7 +301,7 @@ ok      FW-XCHAIN-001   *         ETH/USD  ETH/USD consistent across 2 networks<
             arquivos oficiais, em vez de um limite global.
             <br><br>
             Para rodar o daemon com Prometheus, Grafana e TLS, há um compose pronto, e a documentação explica um deploy
-            numa instância arm64 do Oracle Cloud Always Free, a mesma base que usei no
+            numa instância arm64 do Oracle Cloud Always Free, o plano gratuito permanente da Oracle, a mesma base que usei no
             <a href="oci-secops.html">OCI-SecOps</a>:
          </p>
          <pre class="code-block"><code>docker compose -f deploy/docker-compose.yml --env-file .env up -d</code></pre>
@@ -335,16 +321,13 @@ ok      FW-XCHAIN-001   *         ETH/USD  ETH/USD consistent across 2 networks<
          </p>
          <ol>
             <li>Pouca superfície. O oraclint não acessa a rede e tem três dependências diretas de runtime (cobra,
-               go-toml, yaml). O oraclewatch usa só <i>eth_chainId</i>, <i>eth_getBlockByNumber</i> e <i>eth_call</i>;
+               go-toml, yaml). O oraclewatch usa só <i>eth_chainId</i>, <i>eth_getBlockByNumber</i> e <i>eth_call</i>, chamadas de leitura da API da Ethereum;
                o programa não tem chave privada, e um teste falha se o binário linkar qualquer pacote de gerenciamento
                de chaves ou de assinatura de transações.</li>
             <li>Segredos não saem do processo. Há redação em strings, erros (incluindo <i>*url.Error</i>, que costuma
                vazar a URL completa da RPC com a API key) e logs, verificada por testes ponta a ponta.</li>
-            <li>Na supply chain, as Actions são fixadas por SHA, o Dependabot está ativo e os releases saem pelo
-               GoReleaser com checksums assinados via cosign (keyless, Sigstore), SBOM SPDX e proveniência SLSA
-               verificável com <i>gh attestation verify</i>.</li>
-            <li>Cada repositório tem um <i>THREAT_MODEL.md</i>, e as decisões de design ficam registradas em
-               ADRs.</li>
+            <li>Na supply chain, a cadeia de dependências e de build, as Actions são fixadas por SHA do commit, o Dependabot, que abre PRs de atualização de dependências, está ativo e os releases saem pelo GoReleaser com checksums assinados via cosign (keyless, Sigstore), SBOM SPDX (a lista de componentes do binário) e proveniência SLSA, que prova como e de onde o binário foi gerado, verificável com <i>gh attestation verify</i>.</li>
+            <li>Cada repositório tem um <i>THREAT_MODEL.md</i>, e as decisões de design ficam registradas em ADRs (architecture decision records, notas curtas com cada decisão e o motivo).</li>
          </ol>
 
          <br>
@@ -352,7 +335,7 @@ ok      FW-XCHAIN-001   *         ETH/USD  ETH/USD consistent across 2 networks<
 
          <p>
             O oraclint faz análise estática: vê arquivos, não o nó em execução, e as regras foram escritas para a
-            v2.69.0, então podem errar em outras versões. Helm charts precisam ser renderizados com
+            v2.69.0, então podem errar em outras versões. Helm charts, os pacotes de configuração do Kubernetes, precisam ser renderizados com
             <i>helm template</i> antes.
             <br><br>
             O oraclewatch leva para detectar um problema o intervalo de polling (60 s por padrão) mais as

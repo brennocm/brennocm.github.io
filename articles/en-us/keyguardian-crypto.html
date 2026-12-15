@@ -32,11 +32,9 @@
       <section class="article-body">
          <p>
             <a href="https://github.com/brennocm/keyguardian">KeyGuardian</a> is a Flutter password manager I built
-            in college. The user signs in with Firebase and sets a master key only they know, and passwords go to
-            Firestore encrypted on the device. The promise was that the backend would only ever hold ciphertext.
+            in college. Flutter is Google's framework for writing one app that runs on Android, iOS and desktop. The user signs in with Firebase, Google's backend platform, and sets a master key only they know, and passwords go to Firestore, Firebase's cloud database, encrypted on the device. The promise was that the backend would only ever hold ciphertext.
             <br><br>
-            Rereading the code, I found that the first version only partly kept that promise. The master key became
-            the AES key with almost no processing, nothing protected the integrity of stored values, and anyone who
+            Rereading the code, I found that the first version only partly kept that promise. The master key became the AES key (the standard symmetric cipher, where one key both encrypts and decrypts) with almost no processing, nothing protected the integrity of stored values, and anyone who
             could read the database could test master keys offline at the cost of one AES operation per guess. This
             post covers what was wrong, the new scheme and how existing vaults were migrated. The whole change is one
             commit.
@@ -47,7 +45,7 @@
          <p>
             <b>KDF (key derivation function)</b>
             <br>
-            <br> A password typed by a person has little entropy and can't be used directly as a cipher key. A
+            <br> A password typed by a person has little entropy, meaning it is far easier to guess than a random key, and can't be used directly as a cipher key. A
             password KDF such as PBKDF2, scrypt or Argon2id turns the password into a key of the right size and is
             deliberately slow (the last two also use memory). The user pays that cost once per unlock, and whoever is
             guessing pays it once per guess. A random per-user salt keeps the same work from being reused against
@@ -61,7 +59,7 @@
             <br>
             <br> AES-CBC only provides confidentiality. If someone changes the ciphertext, decryption returns a
             different plaintext, or garbage, and reports nothing. An AEAD such as AES-GCM also produces an
-            authentication tag: any bit changed in the ciphertext, the nonce or the associated data makes decryption
+            authentication tag: any bit changed in the ciphertext, the nonce (a number that must never repeat under the same key) or the associated data makes decryption
             fail. The associated data (AAD) isn't encrypted but is covered by the tag, which lets you bind a value to
             the context it was written in.
          </p>
@@ -79,7 +77,7 @@
 }</code></pre>
          <p>
             The master key was padded with the character <i>'0'</i> to 32 characters, cut at 32 and used as an
-            AES-256 key in CBC mode, with a random IV per value. The stored format was <i>iv:ciphertext</i> in base64.
+            AES-256 key in CBC mode, with a random IV per value (initialization vector, which makes two equal plaintexts encrypt differently). The stored format was <i>iv:ciphertext</i> in base64.
             To check whether the master key was right, the app stored the fixed string
             <i>MASTER_KEY_VERIFICATION_2024</i> in <i>users/{uid}</i>, encrypted with that same key, and on unlock
             checked whether it decrypted back to the same string.
@@ -106,7 +104,7 @@
             <br><br>
             <b>No integrity</b>
             <br><br>
-            CBC without a MAC is malleable. Flipping a bit in the IV flips the same bit in the first block of the
+            CBC without a MAC (a code that flags any change to a message) is malleable. Flipping a bit in the IV flips the same bit in the first block of the
             decrypted plaintext, so someone with write access to the database can change the first 16 bytes of a
             stored password in a controlled way without knowing the key, as long as they know or can guess the
             contents. Since every value used the same key and nothing tied a value to where it was stored, you could
@@ -130,14 +128,14 @@
          <p>
             <b>Derivation</b>
             <br><br>
-            The master key goes through PBKDF2-HMAC-SHA256 with 600,000 iterations, the value the OWASP Password
+            The master key goes through PBKDF2-HMAC-SHA256 (PBKDF2 running HMAC with SHA-256 on every iteration) with 600,000 iterations, the value the OWASP Password
             Storage Cheat Sheet recommends for this algorithm, and a random 16-byte salt per user. The salt, the
             iteration count and the algorithm name are stored in <i>users/{uid}.kdf</i>. The master key is never
             stored or sent, and the derived key only exists in memory, in a <i>VaultKey</i> object whose
             <i>toString()</i> prints <i>&lt;redacted&gt;</i> so it can't end up in a log by accident.
             <br><br>
-            Argon2id holds up better against GPUs and would be the ideal choice. I stayed with PBKDF2 because it has
-            public test vectors (RFC 7914) and a mature pure-Dart implementation with no native dependency. Since the
+            Argon2id holds up better against GPU attacks, since it needs a lot of memory per guess and graphics cards have little memory per core, and would be the ideal choice. I stayed with PBKDF2 because it has
+            public test vectors (in RFC 7914, the scrypt specification, which includes PBKDF2 vectors) and a mature implementation in pure Dart, Flutter's language, with no native dependency. Since the
             algorithm and parameters are now stored with the vault, moving to Argon2id in a future version is a
             migration like the one described below.
             <br><br>
@@ -149,7 +147,7 @@
             <b>Encryption</b>
             <br><br>
             Each value is encrypted with AES-256-GCM, a random 96-bit nonce and a 128-bit tag. With random nonces,
-            NIST's limit is 2<sup>32</sup> values per key, far above what a personal vault holds. The AAD is
+            the limit set by NIST, the US standards institute, is 2<sup>32</sup> values per key, far above what a personal vault holds. The AAD is
             <i>keyguardian:v2:&lt;uid&gt;:&lt;field&gt;</i>, so a value copied into another account or another field
             fails the tag check. The master key verification uses the same mechanism, and a wrong key now fails the
             tag check instead of returning garbage.
@@ -159,16 +157,16 @@
          <h2>Performance</h2>
 
          <p>
-            The first test with pointycastle's PBKDF2 took about 6.8 s for 600,000 iterations on my desktop, which is
+            The first test with the PBKDF2 in pointycastle, the most widely used crypto library for Dart, took about 6.8 s for 600,000 iterations on my desktop, which is
             too long for an unlock screen. The generic implementation reprocesses the HMAC key and allocates buffers
             on every call. In PBKDF2 with HMAC-SHA256 the HMAC key is always the same password, so the SHA-256 states
-            after processing <i>ipad</i> and <i>opad</i> can be computed once. Each iteration then costs exactly two
+            after processing <i>ipad</i> and <i>opad</i> (the two fixed blocks HMAC combines with the key) can be computed once. Each iteration then costs exactly two
             SHA-256 compressions, and the time dropped to about 0.8 s on the same machine.
             <br><br>
             Rewriting a crypto primitive is the kind of thing I'd block in a code review if it came without tests.
             The new implementation is checked against both RFC 7914 vectors (1 and 80,000 iterations) and compared
             with pointycastle on random passwords and salts, with lengths chosen to hit the SHA-256 padding edges and
-            the rule for passwords longer than one block. Derivation runs in a separate isolate with
+            the rule for passwords longer than one block. Derivation runs in a separate isolate (Dart's version of a thread with its own memory) with
             <i>compute()</i> so the UI doesn't freeze.
          </p>
 
@@ -180,7 +178,7 @@
             unlock, the app reads <i>users/{uid}</i>. If there's no <i>kdf</i> field, the vault is from the old
             version: the master key is checked with the old scheme and, if it's correct, the app reads every
             credential, decrypts it with the old scheme, encrypts it again with the new one and writes everything,
-            together with the KDF parameters and the new verification value, in a single Firestore batch.
+            together with the KDF parameters and the new verification value, in a single Firestore batch, a group of writes sent together.
             <br><br>
             The batch is atomic. If the write fails halfway, nothing changes, and the migration runs again on the next
             unlock. Values already in the <i>v2</i> format are skipped, and an old value that doesn't decrypt is left

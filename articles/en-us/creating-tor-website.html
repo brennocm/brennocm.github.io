@@ -49,13 +49,13 @@
             <img id="main" src="../../img/articles/tor-website/tor-working.png" alt="tor-working">
             <p>
                 <b>Attention:</b> For security purposes, it is recommended to perform the mentioned actions from an
-                isolated VPS.
+                isolated VPS (a rented virtual server, separate from your personal machine).
             </p>
             <p>
                 For creating websites on the Tor network, the following will be used:
             </p>
             <ul>
-                <li>A web server (Apache);</li>
+                <li>A web server, the program that delivers pages to the browser (Apache);</li>
                 <li>Ubuntu operating system (Linux);</li>
                 <li>Tor software;</li>
                 <li>Tor browser;</li>
@@ -83,7 +83,7 @@
             </p>
             <pre class="code-block"><code>sudo vim /etc/tor/torrc</code></pre>
             <p>
-                Then, find the following lines and uncomment them:
+                Then, find the following lines and uncomment them by deleting the <i>#</i> at the start of each:
             </p>
             <pre class="code-block"><code>HiddenServiceDir /var/lib/tor/hidden_service/</code></pre>
             <pre class="code-block"><code>HiddenServicePort 80 127.0.0.1:8080</code></pre>

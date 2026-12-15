@@ -49,7 +49,7 @@
                 metadata, such as source and destination IP addresses, from interceptors or internet service providers
                 (ISPs). Additionally, by routing traffic through the VPN server, the user's actual location is masked,
                 displaying the remote server's IP address. This process amplifies privacy, protects against
-                man-in-the-middle (MITM) attacks, and allows access to geographically restricted content. The
+                man-in-the-middle (MITM) attacks, where someone sitting on the path intercepts or alters the communication, and allows access to geographically restricted content. The
                 reliability of a VPN depends on the provider's logging policy, the complexity of the applied encryption,
                 and the robustness of the protocol used.
                 <img id="main" src="../../img/articles/own-vpn/01-vpn-theory.png" alt="01-vpn theory">
@@ -63,10 +63,9 @@
                 device and the VPN server. These protocols specify encapsulation, authentication, and encryption methods
                 to protect data. For example, OpenVPN uses TLS for initial authentication and OpenSSL-based encryption,
                 allowing flexibility and high security. IPsec (Internet Protocol Security) operates at the network level
-                and uses Transport and Tunnel modes to protect IP packets, with support for AES encryption and HMAC
-                authentication. WireGuard, a more recent protocol, is designed for simplicity and performance, employing
-                modern algorithms like ChaCha20 for encryption and Poly1305 for authentication. Other protocols, such as
-                L2TP/IPsec, combine simple encapsulation with IPsec security, while SSTP uses the TLS protocol over TCP,
+                and uses Transport mode, which protects only the packet's payload, and Tunnel mode, which wraps the whole packet, with support for AES encryption (the standard symmetric cipher) and HMAC authentication (a code proving the packet was not altered). WireGuard, a more recent protocol, is designed for simplicity and performance, employing
+                modern algorithms like ChaCha20, a cipher that stays fast even on processors without AES acceleration, and Poly1305 for authentication. Other protocols, such as
+                L2TP/IPsec, combine simple encapsulation with IPsec security, while SSTP, a Microsoft protocol, uses the TLS protocol over TCP, the same transport as HTTPS,
                 making it effective in restrictive networks. Each protocol has specific security, speed, and
                 compatibility characteristics, chosen based on user or network needs.
                 <br>
@@ -121,7 +120,7 @@
             <p>
                 <b>VPS</b>
                 <br>
-                <br> Choosing a VPS (Virtual Private Server) for VPN creation is crucial, as its location directly
+                <br> Choosing a VPS (Virtual Private Server, a virtual server rented from a cloud provider) for VPN creation is crucial, as its location directly
                 influences latency, connection speed, and the geographic location of the user's connection.
                 <br>
                 <br>
@@ -164,7 +163,7 @@
             <pre class="code-block"><code>sudo sysctl -p</code></pre>
             </p>
             <p>
-                Now, ensure the WireGuard kernel module is loaded:
+                Now, ensure the WireGuard kernel module (the part of WireGuard that runs inside the Linux kernel) is loaded:
             <pre class="code-block"><code>lsmod | grep wireguard</code></pre>
             </p>
             <p>
@@ -219,8 +218,7 @@
                      PersistentKeepalive = 25 # Sends a packet every 25 seconds </code></pre>
             </p>
             <p>
-                Back on the <b>server</b>, edit the WireGuard interface file again to add the [peer] section for the new
-                client.
+                Back on the <b>server</b>, edit the WireGuard interface file again to add the [peer] section, the block describing each device allowed to connect, for the new client.
             <pre class="code-block"><code>vim /etc/wireguard/wg0.conf </code></pre>
             <pre class="code-block"><code>[Peer]
                   PublicKey = "client's publickey file content"

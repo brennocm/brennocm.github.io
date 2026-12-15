@@ -32,8 +32,7 @@
         </header>
         <section class="article-body">
             <p>
-                In an increasingly connected world, protecting online privacy has become essential, highlighting the
-                importance of seeking anonymity. Therefore, this article aims to address the configuration of a
+                In an increasingly connected world, protecting online privacy has become essential, highlighting the importance of seeking anonymity. OPSEC (operational security) is the set of practices for not revealing your identity, location or activities to whoever watches the traffic. Therefore, this article aims to address the configuration of a
                 virtualized Windows environment, in which all traffic is routed through the Tor network via
                 Whonix-Gateway, thus ensuring an additional layer of security and protection.
                 <br><br>
@@ -45,11 +44,11 @@
                 <b>Virtualization</b>
                 <br><br>
                 Virtualization is a technology that allows creating virtual versions of computing resources, such as
-                operating systems, servers, or networks, on a single physical hardware. It uses a hypervisor to allocate
+                operating systems, servers, or networks, on a single physical hardware. It uses a hypervisor, the software that creates and controls virtual machines, to allocate
                 and manage these resources, allowing multiple virtual machines to operate independently and in isolation
                 on the same physical device.
                 <br><br>
-                <i><b>*</b>It is worth noting that virtualization and containerization are distinct concepts.</i>
+                <i><b>*</b>It is worth noting that virtualization and containerization are distinct concepts: a container shares the host system's kernel, while a virtual machine runs a complete operating system of its own.</i>
             </p>
             <p>
                 <br>
@@ -114,7 +113,7 @@
             <img id="main" src="../../img/articles/opsec-environment/02-whonix-installation.png"
                 alt="02-whonix-installation">
             <p>
-                Then, after downloading, open the .ova file with a double-click, and do not change the default settings,
+                Then, after downloading, open the .ova file (the export format for virtual machines) with a double-click, and do not change the default settings,
                 also agreeing to the software license.
                 <img id="main" src="../../img/articles/opsec-environment/03-whonix-installation.png"
                     alt="03-whonix-installation">
@@ -167,7 +166,7 @@
                 <br><br>
                 After installing Windows on the virtual machine, in addition to properly updating the drivers and
                 operating system, shut down the instance. In the VirtualBox menu, on the newly created machine, choose
-                "Settings", and search for "Network". At this point, select "Internal Network".
+                "Settings", and search for "Network". At this point, select "Internal Network", a virtual network that only connects VMs to each other, with no direct internet access. That way, the Windows machine's only way out is the Whonix-Gateway.
                 <img id="main" src="../../img/articles/opsec-environment/11-windows-whonix-connection.png"
                     alt="11-windows-whonix-connection">
             </p>

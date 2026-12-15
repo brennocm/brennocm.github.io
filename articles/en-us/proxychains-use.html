@@ -75,7 +75,7 @@
                 SOCKS4 and SOCKS5 are versions of a proxy protocol that operates at the network transport level,
                 redirecting traffic between client and server without interpreting the transmitted data. SOCKS4 only
                 supports TCP connections, being mainly used for basic traffic redirection. SOCKS5 is a more advanced
-                evolution, with support for TCP and UDP connections, username and password authentication, and
+                evolution, with support for TCP (the transport with guaranteed delivery the web uses) and UDP (the transport without delivery guarantees, used by DNS and streaming) connections, username and password authentication, and
                 compatibility with IPv6, making it more versatile for modern applications that require greater
                 flexibility and security.
                 <br><br>
@@ -107,7 +107,7 @@
                 <br><br>
                 An <b>HTTP proxy</b> can see all the content of unencrypted requests and responses, such as URLs,
                 headers, and transmitted data. In the case of <b>HTTPS connections</b>, the proxy only sees the domain
-                being accessed (via SNI), but not the content, which is protected by TLS encryption.
+                being accessed (via SNI, the field where the browser states the site name, unencrypted, at the start of the TLS connection), but not the content, which is protected by TLS encryption.
                 <br><br>
                 <b>SOCKS4 and SOCKS5 proxies</b> operate at a lower level, only retransmitting data packets between the
                 client and the destination server. They do not interpret the connection content but can see the

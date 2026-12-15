@@ -32,13 +32,12 @@
       <section class="article-body">
          <p>
             Em 21 de fevereiro de 2025, a Bybit perdeu cerca de US$ 1,5 bilhão, o maior roubo da história das
-            criptomoedas. O contrato da carteira multisig funcionou como deveria e nenhuma chave privada vazou. Os três
-            signatários aprovaram, cada um no seu hardware wallet, uma transação diferente da que a interface web
-            mostrava. O dispositivo exibia só um hash de 32 bytes, e nenhum deles tinha como saber que aquele hash
+            criptomoedas. O contrato da carteira multisig (que exige a assinatura de várias pessoas para mover fundos) funcionou como deveria e nenhuma chave privada vazou. Os três
+            signatários aprovaram, cada um no seu hardware wallet (um dispositivo USB que guarda a chave privada e assina sem expô-la ao computador), uma transação diferente da que a interface web
+            mostrava. O dispositivo exibia só um hash de 32 bytes, uma impressão digital da transação que não diz nada sobre o conteúdo dela, e nenhum deles tinha como saber que aquele hash
             correspondia a outra transação.
             <br><br>
-            Escrevi o <a href="https://github.com/brennocm/blindsight">blindsight</a>, uma ferramenta open source em
-            Rust, para fazer essa conferência. Ele recalcula offline os hashes que o hardware wallet mostra, decodifica
+            Escrevi o <a href="https://github.com/brennocm/blindsight">blindsight</a>, uma ferramenta open source em Rust, para fazer essa conferência fora do navegador. Ele recalcula offline os hashes que o hardware wallet mostra, decodifica
             o que vai ser assinado e avisa quando a transação pode tomar o controle da carteira.
          </p>
 
@@ -49,7 +48,7 @@
             <br>
             <br> O <i>Safe</i> (antigo Gnosis Safe) é o contrato de carteira multisig mais usado no Ethereum. Ele tem
             um conjunto de donos (<i>owners</i>) e um limiar (<i>threshold</i>): num Safe 3 de 5, toda transação
-            precisa de três assinaturas. O que cada dono assina é um hash da transação, calculado pelo padrão EIP-712
+            precisa de três assinaturas. O que cada dono assina é um hash da transação, calculado pelo EIP-712, o padrão da Ethereum para assinar dados estruturados,
             a partir de campos como <i>to</i>, <i>value</i>, <i>data</i>, <i>operation</i> e <i>nonce</i>.
             <br>
             <br>
@@ -60,8 +59,8 @@
             <br>
             <br> O EIP-712 divide o que é assinado em duas partes. O domain hash diz onde a assinatura vale: o
             endereço do Safe e, desde a versão 1.3.0, o chain ID. O message hash resume os campos da transação. Os
-            dois juntos formam o safeTxHash, que é o valor assinado de fato. Dispositivos Ledger mostram o domain hash
-            e o message hash; quando a assinatura usa <i>eth_sign</i>, o dispositivo só consegue mostrar o safeTxHash,
+            dois juntos formam o safeTxHash, que é o valor assinado de fato. Dispositivos Ledger, a marca de hardware wallet mais comum, mostram o domain hash
+            e o message hash; quando a assinatura usa <i>eth_sign</i>, o método antigo que assina bytes crus, o dispositivo só consegue mostrar o safeTxHash,
             sem contexto nenhum.
             <br>
             <br>
@@ -83,8 +82,7 @@
             <b>CALL e DELEGATECALL</b>
             <br>
             <br> Toda transação Safe tem um campo <i>operation</i>. Com 0 (CALL), o Safe chama outro contrato
-            normalmente. Com 1 (DELEGATECALL), o código do contrato alvo roda usando o storage do próprio Safe e pode
-            reescrever os donos, o limiar, os módulos e o ponteiro de implementação guardado no slot 0. Depois disso, o
+            normalmente. Com 1 (DELEGATECALL), o código do contrato alvo roda usando o storage, a memória permanente, do próprio Safe e pode reescrever os donos, o limiar, os módulos (extensões que podem mover fundos sem as assinaturas) e o ponteiro de implementação guardado no slot 0. Esse ponteiro diz qual contrato tem o código de verdade da carteira, então trocá-lo troca a carteira inteira. Depois disso, o
             atacante não precisa de mais nenhuma assinatura. DELEGATECALL tem usos legítimos (o contrato oficial
             <i>MultiSend</i> agrupa chamadas assim), mas com um alvo desconhecido é a operação mais perigosa que uma
             multisig pode assinar.
@@ -96,13 +94,11 @@
          <p>
             <b>Bybit, fevereiro de 2025</b>
             <br><br>
-            Segundo a investigação da Sygnia, os signatários receberam JavaScript malicioso servido a partir do bucket
-            S3 por trás da interface do Safe{Wallet}. O código só se ativava para endereços específicos, trocava o
+            Segundo a investigação da Sygnia, os signatários receberam JavaScript malicioso servido a partir do bucket S3 (o armazenamento de arquivos da AWS) por trás da interface do Safe{Wallet}. O código só se ativava para endereços específicos, trocava o
             conteúdo da transação por parâmetros fixos e foi removido cerca de dois minutos depois da execução. O FBI
             atribuiu o ataque à Coreia do Norte.
             <br><br>
-            On-chain, a transação assinada fazia um DELEGATECALL para um contrato do atacante, chamando uma função cujo
-            seletor corresponde a <i>transfer(address,uint256)</i>. Para quem olhava, parecia uma transferência de
+            On-chain, a transação assinada fazia um DELEGATECALL para um contrato do atacante, chamando uma função cujo seletor, os 4 bytes que identificam qual função chamar, corresponde a <i>transfer(address,uint256)</i>. Para quem olhava, parecia uma transferência de
             token. O código substituiu a implementação do Safe, e o atacante esvaziou a carteira logo em seguida. Os
             três donos assinaram com <i>eth_sign</i>, então os dispositivos mostraram apenas o safeTxHash.
             <br><br>
@@ -115,7 +111,7 @@
             mas a transação assinada está na chain e ninguém a contesta.
             <br><br>
             As duas transações fazem parte dos testes de regressão do blindsight, com os hashes recalculados de forma
-            independente a partir de um nó de arquivo e do Safe Transaction Service.
+            independente a partir de um nó de arquivo, que guarda o estado completo de todos os blocos, e do Safe Transaction Service, a API pública do Safe que guarda as transações propostas.
          </p>
 
          <br>
@@ -127,15 +123,12 @@
             a três decisões de design:
          </p>
          <ol>
-            <li>Não existe código de rede. Crates de rede e de async são banidas da árvore de dependências com
-               <i>cargo deny</i>, e no CI a suíte de testes roda dentro de um network namespace sem interfaces. Não há
+            <li>Não existe código de rede. Crates (as bibliotecas do Rust) de rede e de async são banidas da árvore de dependências com <i>cargo deny</i>, e no CI a suíte de testes roda dentro de um network namespace, um ambiente isolado do Linux, sem nenhuma interface de rede. Não há
                modo online para alguém ativar por engano.</li>
             <li>Nenhum dado vem de um serviço. Outras ferramentas consultam o Safe Transaction Service para buscar a
                transação ou os nomes decodificados; o blindsight usa só o que o usuário fornece e decodifica tudo
                localmente.</li>
-            <li>Entrada hostil não derruba o programa. <i>unsafe</i> é proibido, parsers e decodificadores passam por
-               fuzzing e os erros são sanitizados antes de ir para a tela, para que dados maliciosos não injetem
-               sequências de controle no terminal.</li>
+            <li>Entrada hostil não derruba o programa. <i>unsafe</i>, o modo do Rust que desliga as garantias de memória, é proibido, parsers e decodificadores passam por fuzzing (milhares de entradas aleatórias para achar crash) e os erros são sanitizados antes de ir para a tela, para que dados maliciosos não injetem sequências de controle, códigos que mudam o que o terminal exibe.</li>
          </ol>
 
          <br>
@@ -162,7 +155,7 @@
             <b>Duas implementações de EIP-712</b>
             <br><br>
             Em toda execução, o domain hash, o message hash e o safeTxHash são calculados duas vezes: por um encoder
-            EIP-712 que escrevi à mão e pelo da biblioteca <i>alloy</i>. Se os resultados divergirem, nenhum hash é
+            EIP-712 que escrevi à mão e pelo da <i>alloy</i>, a biblioteca de Ethereum mais usada em Rust. Se os resultados divergirem, nenhum hash é
             impresso, porque um hash errado exibido com segurança faria o signatário aprovar a transação errada. As
             duas implementações são testadas contra 30 transações reais de 8 chains e 5 versões do Safe. Cada uma
             dessas transações foi confirmada pelo Transaction Service, por um evento on-chain ou recuperação de
@@ -171,7 +164,7 @@
 
             <b>Nomes verificados e nomes inferidos</b>
             <br><br>
-            O calldata vira uma árvore: lotes <i>multiSend</i> e chamadas <i>execTransaction</i> para outros Safes são
+            O calldata, os bytes que dizem qual função chamar e com quais argumentos, vira uma árvore: lotes <i>multiSend</i> e chamadas <i>execTransaction</i> para outros Safes são
             decodificados recursivamente. Cada nome de função recebe um rótulo. Ele é <i>verified</i> quando se sabe
             que o alvo é um contrato que implementa aquela função com a operação certa; nos outros casos, é
             <i>inferred from the selector</i>. Um seletor são só 4 bytes do hash da assinatura da função, e qualquer
@@ -193,8 +186,8 @@
             <li><i>BS-MODULE-001, BS-GUARD-001, BS-FALLBACK-001, BS-IMPL-001</i>: habilitar módulos ou trocar o
                guard, o fallback handler ou a implementação do Safe. Qualquer um deles permite contornar as
                assinaturas futuras.</li>
-            <li><i>BS-APPROVAL-001 / 002</i>: approvals ilimitados, operadores de NFT e allowances do Permit2.</li>
-            <li><i>BS-REFUND-001</i>: reembolso de gas pago pelo Safe. Dá para drenar a carteira por esses campos,
+            <li><i>BS-APPROVAL-001 / 002</i>: approvals ilimitados, operadores de NFT e allowances do Permit2, as autorizações que deixam outro endereço gastar os tokens da carteira.</li>
+            <li><i>BS-REFUND-001</i>: reembolso de gas (a taxa de execução na Ethereum) pago pelo Safe. Dá para drenar a carteira por esses campos,
                que quase ninguém lê.</li>
             <li><i>BS-POISON-001</i>: um endereço parecido com outro do seu address book (<i>address
                poisoning</i>).</li>
@@ -210,8 +203,7 @@
          <h2>Hands-on</h2>
 
          <p>
-            Os binários de release para Linux, macOS e Windows vêm com checksums, SBOM e atestados de proveniência do
-            GitHub. A ferramenta precisa rodar numa máquina confiável, então verifique o download antes de usar:
+            Os binários de release para Linux, macOS e Windows vêm com checksums, SBOM (a lista de componentes do binário) e atestados de proveniência do GitHub, que provam de qual commit cada binário saiu. A ferramenta precisa rodar numa máquina confiável, então verifique o download antes de usar:
          </p>
          <pre class="code-block"><code>gh attestation verify blindsight-x86_64-unknown-linux-gnu.tar.xz --repo brennocm/blindsight
 sha256sum -c blindsight-x86_64-unknown-linux-gnu.tar.xz.sha256</code></pre>
@@ -228,7 +220,7 @@ sha256sum -c blindsight-x86_64-unknown-linux-gnu.tar.xz.sha256</code></pre>
   --expect-safe-tx-hash 0x...      # o hash que sua carteira mostra</code></pre>
          <p>
             As outras duas são um JSON do Safe Transaction Service ou o calldata de uma transação já executada,
-            copiado de um block explorer:
+            copiado de um block explorer, como o Etherscan:
          </p>
          <pre class="code-block"><code>blindsight verify --tx tx.json --chain-id 1 --safe-version 1.4.1
 blindsight verify --exec-calldata 0x6a761202… --chain-id 1 \
@@ -306,7 +298,7 @@ CALLS
                topo.</li>
             <li>Leia o veredito e cada achado. Não assine se houver um achado crítico ou alto que você não consiga
                explicar.</li>
-            <li>Simule a transação também (Tenderly, Foundry), porque o blindsight não executa nada.</li>
+            <li>Simule a transação também (no Tenderly ou no Foundry, que executam a transação numa cópia da chain), porque o blindsight não executa nada.</li>
          </ol>
          <p>
             Um hash que confere prova que você vai assinar a mesma transação que passou para o blindsight. O que essa
@@ -321,8 +313,7 @@ CALLS
             <a href="https://github.com/pcaversaccio/safe-tx-hashes-util">safe-tx-hashes-util</a>, em Bash, é a
             referência da comunidade e é o que a central de ajuda do Safe indica. O
             <a href="https://github.com/Cyfrin/safe-hash-rs">safe-hash</a> levou a ideia para Rust, e o
-            <a href="https://github.com/ethereum-optimism/op-txverify">op-txverify</a>, em Go, foi o primeiro a fazer
-            o fluxo air-gapped com QR codes.
+            <a href="https://github.com/ethereum-optimism/op-txverify">op-txverify</a>, em Go, foi o primeiro a fazer o fluxo air-gapped, numa máquina que nunca se conecta à rede, passando os dados por QR codes.
             <br><br>
             O blindsight difere deles em poucos pontos: o binário não tem código de rede (<i>cargo deny</i> e um job de
             CI sem rede garantem isso), a decodificação é local e nunca usa rótulos de um serviço, nomes não

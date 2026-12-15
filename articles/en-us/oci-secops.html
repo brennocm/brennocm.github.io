@@ -31,12 +31,10 @@
       </header>
       <section class="article-body">
          <p>
-            In pentest and red team operations, having a dedicated VPS (Virtual Private Server) is almost
-            indispensable. It provides a stable public IP to host C2 (Command &amp; Control) servers, traffic
-            redirectors and continuous scanning tools, while also separating the offensive infrastructure from
+            In pentest (authorized penetration testing) and red team (simulating a real adversary against an organization) operations, having a dedicated VPS (Virtual Private Server) is almost
+            indispensable. It provides a stable public IP to host C2 (Command &amp; Control) servers, traffic redirectors (intermediate servers that hide the C2's real address) and continuous scanning tools, while also separating the offensive infrastructure from
             the operator's machine — preserving anonymity and avoiding burning the working environment. At the
-            same time, it enables IP rotation between engagements and parallel execution of heavy tasks such as
-            fuzzing, brute force and mass scanning without burdening local hardware.
+            same time, it enables IP rotation between engagements (each contracted project) and parallel execution of heavy tasks such as fuzzing (sending thousands of automated inputs to find bugs), brute force (trying passwords one after another) and mass scanning without burdening local hardware.
             <br><br>
             The main obstacle is cost: maintaining paid servers across multiple engagements directly impacts the
             lab budget. Free-tier plans from major cloud providers therefore become an attractive option — as long
@@ -53,8 +51,8 @@
             <br><br>
             AWS underwent a significant change in July 2025. Accounts created before July 15, 2025 follow the
             legacy model: a t2.micro or t3.micro instance (1-2 vCPU, 1 GiB RAM) for 750 hours/month during
-            12 months, with 30 GB of EBS storage and 100 GB of monthly egress. New accounts receive up to
-            USD 200 in credits valid for 6 months. In both cases, there is no permanently free EC2 instance
+            12 months, with 30 GB of EBS storage (AWS disks) and 100 GB of monthly egress, the traffic leaving the cloud for the internet. New accounts receive up to
+            USD 200 in credits valid for 6 months. In both cases, there is no permanently free EC2 instance (AWS's virtual machine)
             after the trial period. AWS is the worst provider for persistent free infrastructure.
             <br><br>
 
@@ -62,9 +60,8 @@
             <br><br>
             GCP permanently offers one e2-micro instance (2 shared vCPUs, 1 GB RAM) in selected North American
             regions, with 30 GB of HDD disk. The major limitation is egress: only 1 GB/month of outbound traffic
-            from Compute Engine. For operations generating significant traffic volume — scanning, payload delivery,
-            exfiltration simulations — this cap is unviable. Additionally, the vCPUs are shared and subject to
-            severe throttling under sustained load.
+            from Compute Engine, Google's virtual machine service. For operations generating significant traffic volume — scanning, payload delivery,
+            exfiltration simulations — this cap is unviable. Additionally, the vCPUs are shared and subject to severe throttling, meaning the provider slows the CPU down, under sustained load.
             <br><br>
 
             <b>Microsoft Azure Free Tier</b>
@@ -86,7 +83,7 @@
             <b>Oracle Cloud Infrastructure (OCI) Always Free</b>
             <br><br>
             OCI stands out unequivocally. The Always Free program offers, with no expiration date, a pool of
-            ARM Ampere A1 instances with up to 4 OCPUs and 24 GB of RAM distributable across up to four VMs,
+            ARM Ampere A1 instances with up to 4 OCPUs (Oracle's CPU unit, one physical core) and 24 GB of RAM distributable across up to four VMs,
             plus 200 GB of storage in boot and block volumes, and 10 TB of monthly egress. There is no other
             cloud provider that permanently and freely offers this volume of resources for general compute.
          </p>
@@ -98,7 +95,7 @@
             The comparison makes it clear that, for any security operation requiring persistent infrastructure,
             OCI is the only provider that delivers sufficient resources permanently and for free. 4 OCPUs and
             24 GB of RAM are enough to simultaneously run a C2 server, a redirector, continuous reconnaissance
-            tools and even complete DevSecOps pipelines with Docker containers. The 10 TB/month egress limit
+            tools and even complete DevSecOps pipelines, described below, with Docker containers. The 10 TB/month egress limit
             completely eliminates bandwidth cost concerns — something that makes GCP (1 GB/month) unviable for
             real offensive workloads.
             <br><br>
@@ -138,8 +135,7 @@
             <br>
             <br> Hardening is the process of reducing a system's attack surface by disabling unnecessary services,
             applying restrictive configurations and implementing security controls. In the toolkit, hardening is
-            applied in multiple layers: kernel level via sysctl (protection against ICMP redirect, SYN flood and IP
-            spoofing), filesystem (nosuid/nodev mounts), SSH (key-only authentication, session timeout, legal
+            applied in multiple layers: kernel level via sysctl (protection against ICMP redirect, which hijacks routes, SYN flood, which exhausts connections with fake requests, and IP spoofing, which forges the source address), filesystem (nosuid/nodev mounts, which block elevated-privilege programs and device files in writable folders), SSH (key-only authentication, session timeout, legal
             banners), firewall via UFW and intrusion prevention via Fail2Ban. Two hardening profiles are available:
             one aimed at pentest environments and another optimized for Docker/CI workloads.
             <br>
@@ -189,7 +185,7 @@
 
          <p>
             After installation, configure the CLI with your OCI credentials. The command below starts an interactive
-            wizard that asks for your Tenancy OCID, User OCID, region and automatically generates an API key pair.
+            wizard that asks for your Tenancy OCID and User OCID (the account and user identifiers at Oracle), region and automatically generates an API key pair.
          <pre class="code-block"><code>oci setup config</code></pre>
          </p>
 
@@ -240,7 +236,7 @@ NVD_API_KEY=your_nvd_key  # Optional, for Dependency-Check</code></pre>
             <b>Infrastructure Provisioning</b>
             <br>
             <br> The <b>oci_provision.sh</b> script is the toolkit's central entry point. When executed, it
-            automatically queries the OCI API to discover the Tenancy ID, Availability Domain, Subnet and the latest
+            automatically queries the OCI API to discover the Tenancy ID, the Availability Domain (the datacenter within the region), the Subnet and the latest
             Ubuntu 24.04 image, eliminating the need for manual parameter configuration.
          <pre class="code-block"><code>chmod +x oci_provision.sh && ./oci_provision.sh</code></pre>
          </p>
@@ -297,7 +293,7 @@ net.ipv4.ip_local_port_range = 1024 65535</code></pre>
 
          <p>
             Additionally, the script configures SSH to accept only public-key authentication, creates a dynamic 4 GB
-            swap (preventing OOM kills during fuzzing), enables AppArmor in enforce mode and installs Fail2Ban with
+            swap, disk space used as extra memory (preventing out-of-memory kills, when the kernel ends processes for lack of RAM, during fuzzing), enables AppArmor, which limits what each program can access, in enforce mode and installs Fail2Ban with
             an aggressive policy: three failed SSH attempts result in a 24-hour IP ban.
          </p>
 
@@ -306,14 +302,14 @@ net.ipv4.ip_local_port_range = 1024 65535</code></pre>
             <br>
             <br> <b>harden_ci.sh</b> is used in topology 5. In addition to the standard hardening measures, it
             installs the Docker Engine and applies settings required by SonarQube, which internally uses
-            Elasticsearch and requires a kernel virtual memory adjustment.
+            Elasticsearch (a search engine) and requires a kernel virtual memory adjustment.
          <pre class="code-block"><code>vm.max_map_count = 524288  # Elasticsearch requirement (SonarQube)</code></pre>
          </p>
 
          <p>
             <b>Pentest Arsenal (pentest_arsenal.sh)</b>
             <br>
-            <br> After hardening, <b>pentest_arsenal.sh</b> is transferred via SCP and executed automatically. It
+            <br> After hardening, <b>pentest_arsenal.sh</b> is transferred via SCP (file copy over SSH) and executed automatically. It
             supports modular installation profiles to optimize deployment time.
          <pre class="code-block"><code>./pentest_arsenal.sh --full   # Full arsenal (web + infra + VNC)
 ./pentest_arsenal.sh --web    # Web tools only
@@ -328,9 +324,8 @@ net.ipv4.ip_local_port_range = 1024 65535</code></pre>
             For infrastructure and Active Directory: <i>bloodhound</i>, <i>impacket</i>, <i>netexec</i>,
             <i>certipy-ad</i>, <i>metasploit</i>, <i>sliver</i> and <i>ligolo-ng</i>, among others.
             <br><br>
-            The <b>--vnc</b> profile installs the XFCE graphical environment with TigerVNC on port 5901,
-            including Firefox, Burp Suite Community, Wireshark and CherryTree, configured as a systemd service
-            for automatic restart.
+            The <b>--vnc</b> profile installs the XFCE graphical environment with TigerVNC, a remote desktop server, on port 5901,
+            including Firefox, Burp Suite Community, Wireshark and CherryTree, configured as a service in systemd, the Linux service manager, for automatic restart.
          </p>
 
          <p>
@@ -355,8 +350,8 @@ zap-api https://target.example.com/openapi.json  # OpenAPI spec-based scan</code
 
          <p>
             <b>OWASP Dependency-Check</b> (SCA): software composition analysis to identify vulnerabilities in
-            dependencies. The script pre-populates the NVD cache (~2 GB) during installation to eliminate the
-            initial ~1 hour wait on first run. It also installs multiarch support via QEMU, allowing x86 images
+            dependencies. The script pre-populates the cache of NVD (~2 GB), the US government's vulnerability database, during installation to eliminate the
+            initial ~1 hour wait on first run. It also installs multiarch support via QEMU, a processor emulator, allowing x86 images
             to run on ARM64 hosts.
          <pre class="code-block"><code>dep-check --project "my-project" --scan ./src --failOnCVSS 7</code></pre>
          </p>
@@ -364,7 +359,7 @@ zap-api https://target.example.com/openapi.json  # OpenAPI spec-based scan</code
          <p>
             <b>Resource Inventory (oci_inventory.sh)</b>
             <br>
-            <br> <b>oci_inventory.sh</b> performs a recursive audit of all tenancy compartments, listing instances,
+            <br> <b>oci_inventory.sh</b> performs a recursive audit of all tenancy compartments (the logical folders Oracle uses to organize an account's resources), listing instances,
             volumes, IPs and checking compliance with Always Free limits.
          <pre class="code-block"><code>./oci_inventory.sh</code></pre>
          <pre class="code-block"><code>INSTANCE     | STATUS  | PUBLIC IP     | RESOURCES       | CREATED    | AD

@@ -31,15 +31,13 @@
       </header>
       <section class="article-body">
          <p>
-            Os UnCrackable são os crackmes oficiais do <a href="https://mas.owasp.org/crackmes/">OWASP MASTG</a>, o
+            Os UnCrackable são os crackmes (programas feitos para serem quebrados como exercício de engenharia reversa) oficiais do <a href="https://mas.owasp.org/crackmes/">OWASP MASTG</a>, o
             guia de testes de segurança de apps mobile. Cada app pede um segredo e mostra "Success!" quando ele está
-            certo, e a cada nível aparece uma proteção nova: detecção de root em Java no primeiro, a verificação
-            movida para código nativo com anti-debug no segundo, e checagem de integridade, detecção de Frida e um
+            certo, e a cada nível aparece uma proteção nova: detecção de root (acesso de administrador ao Android, que o app tenta perceber) em Java no primeiro, a verificação
+            movida para código nativo (C compilado para o processador, em vez de bytecode Java) com anti-debug, que impede alguém de pausar e inspecionar o app com um debugger, no segundo, e checagem de integridade, detecção de Frida e um
             segredo gerado por código ofuscado no terceiro.
             <br><br>
-            Resolvi os três por análise estática: jadx para o bytecode, objdump para as bibliotecas nativas e, no
-            nível 3, o Unicorn para executar só a função que monta o segredo, sem rodar o app. Para cada nível também
-            deixo o caminho dinâmico com Frida, para quem tem um emulador com root, e o controle do MASVS que a
+            Resolvi os três por análise estática, isto é, lendo o código sem executar o app: jadx para o bytecode, objdump (o disassembler do binutils, que mostra o assembly de um binário) para as bibliotecas nativas e, no nível 3, o Unicorn, um emulador de CPU em forma de biblioteca, para executar só a função que monta o segredo, sem rodar o app. Para cada nível também deixo o caminho dinâmico, com o app rodando, usando Frida, para quem tem um emulador com root, e o controle do MASVS que a
             proteção tenta atender. No fim, o que isso diz para quem escreve as defesas.
             <br><br>
             Os APKs são os do <a href="https://github.com/OWASP/mastg/tree/master/Crackmes/Android">repositório do
@@ -58,7 +56,7 @@ UnCrackable-Level3.apk
          <p>
             <b>APK, DEX e jadx</b>
             <br>
-            <br> Um APK é um zip com o manifesto, os recursos, o bytecode do app (<i>classes.dex</i>) e, quando há
+            <br> Um APK é o arquivo de instalação de um app Android: um zip com o manifesto, os recursos, o bytecode do app (<i>classes.dex</i>) e, quando há
             código nativo, bibliotecas <i>.so</i> em <i>lib/&lt;arquitetura&gt;/</i>. O jadx transforma o DEX de volta
             em Java legível. Nomes de classes e métodos ofuscados (<i>a</i>, <i>b</i>, <i>c</i>) continuam assim, mas a
             lógica aparece inteira.
@@ -72,7 +70,7 @@ UnCrackable-Level3.apk
             <br> Um método Java marcado como <i>native</i> é implementado em C ou C++ numa <i>.so</i>, carregada com
             <i>System.loadLibrary</i>. Por convenção, a função exportada se chama
             <i>Java_&lt;pacote&gt;_&lt;classe&gt;_&lt;método&gt;</i>, e por isso fica fácil achá-la na tabela de símbolos.
-            O jadx não vê esse código; para ele é preciso um disassembler.
+            O jadx não vê esse código; para ele é preciso um disassembler, que traduz o código de máquina para assembly.
             <br>
             <br>
          </p>
@@ -90,10 +88,9 @@ UnCrackable-Level3.apk
          <p>
             <b>MASVS-RESILIENCE</b>
             <br>
-            <br> O MASVS é o padrão de requisitos de segurança mobile do OWASP. O grupo RESILIENCE trata de dificultar
-            a engenharia reversa: RESILIENCE-1 valida a integridade da plataforma (root, emulador), RESILIENCE-2 é
-            anti-tampering, RESILIENCE-3 dificulta a análise estática e RESILIENCE-4 dificulta a análise dinâmica
-            (debugger, instrumentação). Nenhum desses controles impede um ataque; eles aumentam o custo.
+            <br> O MASVS é o padrão de requisitos de segurança mobile do OWASP, a fundação sem fins lucrativos que mantém guias abertos de segurança de aplicações. O grupo RESILIENCE trata de dificultar
+            a engenharia reversa: RESILIENCE-1 valida a integridade da plataforma (root, emulador), RESILIENCE-2 é anti-tampering (detectar que o app foi modificado), RESILIENCE-3 dificulta a análise estática e RESILIENCE-4 dificulta a análise dinâmica
+            (debugger, instrumentação, que é injetar código no app para observar ou mudar o que ele faz). Nenhum desses controles impede um ataque; eles aumentam o custo.
          </p>
 
          <br>
@@ -101,7 +98,7 @@ UnCrackable-Level3.apk
 
          <p>
             O <i>onCreate</i> roda três checagens de root (um <i>su</i> no <i>PATH</i>, <i>Build.TAGS</i> com
-            <i>test-keys</i> e uma lista de arquivos do SuperSU) e uma de app debuggable. Se qualquer uma dá positivo,
+            <i>test-keys</i> e uma lista de arquivos do SuperSU, uma ferramenta de root antiga) e uma de app debuggable. Se qualquer uma dá positivo,
             aparece um diálogo cujo único botão chama <i>System.exit(0)</i>. O segredo é conferido em
             <i>sg.vantagepoint.uncrackable1.a</i>:
          </p>
@@ -111,7 +108,7 @@ UnCrackable-Level3.apk
 return str.equals(new String(bArrA));</code></pre>
          <p>
             A função <i>sg.vantagepoint.a.a.a</i> decifra com <i>Cipher.getInstance("AES")</i>, que no Android
-            significa AES/ECB/PKCS5Padding. A chave e o texto cifrado estão no próprio código, então dá para decifrar
+            significa AES/ECB/PKCS5Padding: AES no modo ECB, que cifra cada bloco de 16 bytes separadamente, com o padding PKCS5 completando o último bloco. A chave e o texto cifrado estão no próprio código, então dá para decifrar
             fora do app:
          </p>
          <pre class="code-block"><code>import base64
@@ -154,13 +151,12 @@ Java.perform(() =&gt; {
          <h2>Nível 2: o segredo vai para o código nativo</h2>
 
          <p>
-            O Java continua com as mesmas checagens de root e ganha uma <i>AsyncTask</i> que fica em loop até
+            O Java continua com as mesmas checagens de root e ganha uma <i>AsyncTask</i> (uma tarefa em segundo plano) que fica em loop até
             <i>Debug.isDebuggerConnected()</i> ser verdadeiro e então mostra o diálogo que fecha o app. A verificação agora é
             <i>CodeCheck.bar(byte[])</i>, um método nativo em <i>libfoo.so</i>, e o <i>onCreate</i> chama antes um
             <i>init()</i> nativo.
             <br><br>
-            Na versão x86_64 da biblioteca, o <i>init</i> chama <i>fork</i>. O processo filho se anexa ao pai com
-            <i>ptrace</i> e fica esperando com <i>waitpid</i>. Um processo só aceita um tracer por vez, então um
+            Na versão x86_64 da biblioteca, o <i>init</i> chama <i>fork</i>. O processo filho se anexa ao pai com <i>ptrace</i>, a chamada do Linux que os debuggers usam para controlar outro processo, e fica esperando com <i>waitpid</i>. Um processo só aceita um tracer (o processo que o controla) por vez, então um
             debugger não consegue mais se anexar ao app. O <i>bar</i> fica assim no objdump (trecho):
          </p>
          <pre class="code-block"><code>112d: cmp    BYTE PTR [rip+0x2ed8],0x1      ; init() já rodou?
@@ -175,18 +171,17 @@ Java.perform(() =&gt; {
 1189: mov    edx,0x17
 1191: call   strncmp@plt</code></pre>
          <p>
-            O segredo é montado na pilha: 16 bytes copiados de uma constante do binário e mais 7 gravados como
-            imediatos, em little-endian. Juntando os pedaços: <i>Thanks for all the fish</i>, com 23 bytes, o mesmo
+            O segredo é montado na pilha: 16 bytes copiados de uma constante do binário e mais 7 gravados como imediatos (valores escritos dentro da própria instrução), em little-endian, com o byte menos significativo primeiro. Juntando os pedaços: <i>Thanks for all the fish</i>, com 23 bytes, o mesmo
             tamanho que o código exige.
             <br><br>
             A primeira comparação também importa. O <i>bar</i> só funciona se uma flag global, ligada pelo
-            <i>init</i>, valer 1. Quem tentar remover o anti-debug apagando a chamada a <i>init()</i> no smali recebe
+            <i>init</i>, valer 1. Quem tentar remover o anti-debug apagando a chamada a <i>init()</i> no smali (o assembly legível do bytecode Android, que dá para editar e remontar) recebe
             "Nope..." para qualquer entrada, inclusive a certa.
             <br><br>
             <b>Com Frida</b>
             <br><br>
             O modo spawn resolve o anti-debug: o Frida já está dentro do processo antes do <i>init</i> criar o
-            filho. O segredo chega em claro como segundo argumento do <i>strncmp</i> da libc, e o filtro pelo tamanho
+            filho. O segredo chega em claro como segundo argumento do <i>strncmp</i> da libc (a biblioteca padrão de C, onde fica a função que compara strings), e o filtro pelo tamanho
             23 evita imprimir todas as comparações do processo:
          </p>
          <pre class="code-block"><code>// frida -U -f owasp.mstg.uncrackable2 -l level2.js
@@ -217,7 +212,7 @@ Interceptor.attach(strncmp, {
          <p>
             <b>As defesas em Java</b>
             <br><br>
-            Antes de tudo, <i>verifyLibs()</i> abre o próprio APK como zip, compara o CRC32 de cada
+            Antes de tudo, <i>verifyLibs()</i> abre o próprio APK como zip, compara o CRC32 (um checksum que muda se qualquer byte mudar) de cada
             <i>lib/&lt;arquitetura&gt;/libfoo.so</i> com valores guardados nos recursos e o CRC32 do
             <i>classes.dex</i> com o valor devolvido pelo método nativo <i>baz()</i>. Qualquer diferença marca
             <i>tampered = 31337</i>. Repacotar o APK com um smali alterado, portanto, já dispara a detecção. Depois
@@ -227,7 +222,7 @@ Interceptor.attach(strncmp, {
 
             <b>As defesas nativas</b>
             <br><br>
-            A biblioteca tem um construtor em <i>.init_array</i>, que roda assim que o <i>System.loadLibrary</i> a
+            A biblioteca tem um construtor em <i>.init_array</i>, a lista de funções que o carregador executa ao abrir a biblioteca, que roda assim que o <i>System.loadLibrary</i> a
             carrega, antes de qualquer método nativo ser chamado. Ele cria uma thread que lê <i>/proc/self/maps</i> em
             loop, com um <i>usleep</i> entre as leituras, procurando as strings <i>frida</i> e <i>xposed</i> com
             <i>strstr</i>. Se encontrar, registra "Tampering detected! Terminating..." e chama <i>goodbye()</i>, que
@@ -243,13 +238,11 @@ Interceptor.attach(strncmp, {
             O <i>bar</i> exige uma entrada de 24 bytes e confere, byte a byte, se
             <i>entrada[i] == xorkey[i] ^ buf[i]</i>. O <i>buf</i> é preenchido por uma função sem nome, no endereço
             <i>0x12c0</i> da versão x86_64. Ela tem cerca de 2.300 instruções, faz 100 chamadas a <i>malloc</i> e usa
-            as constantes <i>0x41c64e6d</i> e <i>0x3039</i>, as do gerador congruencial linear clássico do
-            <i>rand()</i>, para montar e percorrer estruturas que não influenciam o resultado. Ler isso à mão levaria
+            as constantes <i>0x41c64e6d</i> e <i>0x3039</i>, as do gerador congruencial linear clássico do <i>rand()</i>, a fórmula simples de números pseudoaleatórios da libc, para montar e percorrer estruturas que não influenciam o resultado. Ler isso à mão levaria
             horas.
             <br><br>
             Executar a função foi mais rápido. Ela não depende do estado do app e só chama <i>malloc</i>, então dá para
-            rodá-la isolada no Unicorn: carregar os segmentos da <i>.so</i>, aplicar as relocações (o código lê
-            ponteiros da GOT), trocar o <i>malloc</i> por um alocador que só avança um ponteiro e chamar a função com
+            rodá-la isolada no Unicorn: carregar os segmentos da <i>.so</i>, aplicar as relocações, que corrigem os endereços conforme o lugar em que a biblioteca foi carregada (o código lê ponteiros da GOT, a tabela de endereços globais), trocar o <i>malloc</i> por um alocador que só avança um ponteiro e chamar a função com
             um buffer vazio:
          </p>
          <pre class="code-block"><code>BASE, OUT, STOP = 0x10000000, 0x50000000, 0x60000000
@@ -274,8 +267,7 @@ print(bytes(b ^ k for b, k in zip(buf, b"pizzapizzapizzapizzapizz")))</code></pr
          <pre class="code-block"><code>buf     1d0811130f1749150d0003195a1d1315080e5a0017081314
 segredo b'making owasp great again'</code></pre>
          <p>
-            Depois de ter o resultado, procurei os bytes no binário. Os 16 primeiros estão em sequência na
-            <i>.rodata</i>, no endereço <i>0x3b40</i>, logo antes da string <i>/proc/self/maps</i>. A ofuscação esconde
+            Depois de ter o resultado, procurei os bytes no binário. Os 16 primeiros estão em sequência na <i>.rodata</i>, a seção de dados somente leitura do binário, no endereço <i>0x3b40</i>, logo antes da string <i>/proc/self/maps</i>. A ofuscação esconde
             como os bytes chegam ao buffer; os bytes continuam no arquivo.
             <br><br>
             <b>Com Frida</b>
@@ -320,7 +312,7 @@ Java.perform(() =&gt; {
             <i>exit</i>, e quem controla o aparelho controla os dois. A detecção de Frida, por exemplo, procura uma
             string fixa com uma função da libc, e um hook nessa função basta para cegá-la. Detecções mais sérias
             procuram vários sinais ao mesmo tempo (portas, threads com nomes conhecidos, trechos de código do agente na
-            memória), fazem as chamadas por syscall direta e checam a própria integridade, mas continuam rodando no
+            memória), fazem as chamadas por syscall direta (falando com o kernel sem passar pela libc) e checam a própria integridade, mas continuam rodando no
             território de quem ataca.
             <br><br>
             O segredo também nunca deveria estar no cliente. Nos três níveis, ele está inteiro no APK, cifrado com
@@ -328,8 +320,7 @@ Java.perform(() =&gt; {
             equivalente é uma chave de API, um segredo de assinatura ou uma regra de negócio que só o cliente checa.
             <br><br>
             Para mim, a conclusão é usar essas proteções como atrito e como telemetria: elas atrasam quem ataca e
-            avisam o backend que algo está errado, e a decisão fica no servidor. No Android, isso significa pedir um
-            veredito do Play Integrity e validá-lo no backend, em vez de confiar no que o app diz sobre si mesmo.
+            avisam o backend que algo está errado, e a decisão fica no servidor. No Android, isso significa pedir um veredito do Play Integrity, a API do Google que atesta o app e o aparelho, e validá-lo no backend, em vez de confiar no que o app diz sobre si mesmo.
          </p>
 
          <br>
@@ -338,7 +329,7 @@ Java.perform(() =&gt; {
          <p>
             Quase todo o trabalho do nível 3 ficou na função ofuscada, e executá-la num emulador de CPU foi bem mais
             rápido que lê-la. Ofuscação desse tipo custa caro para quem lê o código e quase nada para quem pode
-            rodá-lo. O nível 4 (r2pay) e os dois crackmes de licença do mesmo repositório usam ofuscação mais pesada
+            rodá-lo. O nível 4 (r2pay, um app de pagamento fictício) e os dois crackmes de licença do mesmo repositório usam ofuscação mais pesada
             e ficam para um próximo post.
          </p>
       </section>

@@ -38,9 +38,8 @@
             local perceba.
             <br><br>
             Este artigo documenta o processo completo: a fundamentação técnica do que é uma bridge e por que ela
-            importa, os critérios de escolha da VPS, a implantação da stack em Docker (bridge obfs4, monitoramento e
-            alertas) e o hardening do host. Ao final, também é discutido o principal ponto de falha encontrado na
-            prática, a interação entre Docker e UFW, que silenciosamente invalida boa parte das regras de firewall
+            importa, os critérios de escolha da VPS (um servidor virtual alugado por mês), a implantação da stack em Docker, que roda cada serviço num contêiner isolado (bridge obfs4, monitoramento e alertas), e o hardening do host, isto é, o endurecimento das configurações de segurança da própria máquina. Ao final, também é discutido o principal ponto de falha encontrado na
+            prática, a interação entre Docker e UFW, o firewall simplificado do Ubuntu, que silenciosamente invalida boa parte das regras de firewall
             de uma VPS.
          </p>
 
@@ -50,8 +49,7 @@
             <b>Tipos de nó na rede Tor</b>
             <br>
             <br> A rede Tor é sustentada por voluntários que operam três tipos de nó, com propósitos distintos. O
-            <b>relé intermediário</b> repassa tráfego já criptografado entre outros nós da rede, sendo público e
-            listado abertamente no consenso. O <b>relé de saída</b> é o último salto, no qual o tráfego deixa a rede
+            <b>relé intermediário</b> repassa tráfego já criptografado entre outros nós da rede, sendo público e listado abertamente no consenso, o documento assinado que lista todos os relés da rede e é atualizado de hora em hora. O <b>relé de saída</b> é o último salto, no qual o tráfego deixa a rede
             em direção à internet aberta usando o IP do operador, é o tipo mais necessário, porém o mais sujeito a
             reclamações de abuso e a implicações jurídicas. A <b>bridge</b>, por sua vez, é um ponto de entrada
             deliberadamente ausente do consenso público.
@@ -66,8 +64,7 @@
          <p>
             <b>obfs4 e Pluggable Transports</b>
             <br>
-            <br> Não basta que o endereço da bridge seja secreto: o tráfego Tor possui uma assinatura reconhecível no
-            handshake TLS, o que permite que sistemas de <i>Deep Packet Inspection</i> (DPI) identifiquem e bloqueiem
+            <br> Não basta que o endereço da bridge seja secreto: o tráfego Tor possui uma assinatura reconhecível no handshake TLS, a negociação que abre uma conexão cifrada, o que permite que sistemas de <i>Deep Packet Inspection</i> (DPI) identifiquem e bloqueiem
             a conexão mesmo sem conhecer o IP de destino. Os <i>Pluggable Transports</i> resolvem esse problema ao
             encapsular o tráfego em uma camada de ofuscação.
             <br>
@@ -84,8 +81,7 @@
          <p>
             <b>Distribuição e ciclo de vida de uma bridge</b>
             <br>
-            <br> Uma bridge recém-criada não é entregue diretamente aos usuários. Ela é registrada junto à
-            <i>Bridge Authority</i> e passa a ser distribuída pelo <b>Rdsys</b>, o sistema de distribuição do Tor
+            <br> Uma bridge recém-criada não é entregue diretamente aos usuários. Ela é registrada junto à <i>Bridge Authority</i>, o servidor do Tor Project que recebe e testa as bridges, e passa a ser distribuída pelo <b>Rdsys</b>, o sistema de distribuição do Tor
             Project, que a disponibiliza por canais controlados, o BridgeDB via HTTPS, e-mail e Telegram, ou
             embarcada no Tor Browser. A distribuição é fragmentada de propósito: nenhum canal entrega o conjunto
             completo de bridges, justamente para impedir que um censor enumere todas de uma vez.
@@ -121,7 +117,7 @@
             <br><br>
             Boa parte das conexões residenciais, sobretudo móveis e parte das conexões via cabo, opera atrás de
             <i>Carrier-Grade NAT</i>, o que significa que o assinante sequer possui um IP público próprio. Sem IP
-            público, não há como a Bridge Authority alcançar a ORPort para validar a alcançabilidade da bridge. Trata-se
+            público, não há como a Bridge Authority alcançar a ORPort, a porta pela qual o nó conversa com o resto da rede Tor, para validar a alcançabilidade da bridge. Trata-se
             de um impedimento arquitetural, não de configuração.
             <br><br>
 
@@ -129,7 +125,7 @@
             <br><br>
             Mesmo sem CGNAT, provedores residenciais rotacionam o IP do assinante periodicamente. Cada troca rompe a
             continuidade da bridge, que precisa reconstruir reputação do zero, e os mecanismos de distribuição do
-            Rdsys favorecem bridges com uptime estável e endereço consistente.
+            Rdsys favorecem bridges com uptime (tempo no ar) estável e endereço consistente.
             <br><br>
 
             <b>Banda compartilhada</b>
@@ -196,8 +192,7 @@
          <h2>Consumo real de recursos</h2>
 
          <p>
-            Após meses de operação, o consumo medido da stack completa, bridge obfs4, monitoramento via Uptime Kuma
-            e o script de resumo diário, ficou consideravelmente abaixo do que qualquer plano de entrada oferece:
+            Após meses de operação, o consumo medido da stack completa, bridge obfs4, monitoramento via Uptime Kuma, um painel open source que testa se serviços estão no ar, e o script de resumo diário, ficou consideravelmente abaixo do que qualquer plano de entrada oferece:
          <pre class="code-block"><code>RAM     150-400 MB no total, contra 4-8 GB disponíveis
 Disco   1-2 GB para a stack completa, com crescimento lento via logs
 CPU     média bem abaixo de um núcleo, com picos raros sob tráfego intenso</code></pre>
@@ -205,7 +200,7 @@ CPU     média bem abaixo de um núcleo, com picos raros sob tráfego intenso</c
 
          <p>
             Na prática, mesmo o plano mais barato da lista anterior mantém folga expressiva de recursos, o que permite
-            que a mesma VPS acumule outras funções, ferramentas de bug bounty e reconhecimento contínuo, por exemplo -
+            que a mesma VPS acumule outras funções, ferramentas de bug bounty (programas que pagam por vulnerabilidades encontradas) e reconhecimento contínuo, por exemplo -
             sem conflito perceptível com a bridge.
          </p>
 
@@ -220,9 +215,9 @@ CPU     média bem abaixo de um núcleo, com picos raros sob tráfego intenso</c
             <br>
             <b>Camada de observabilidade</b>: <i>uptime-kuma</i>, monitorando a porta e alertando via Telegram
             <br>
-            <b>Camada de relatório</b>: <i>tor-bridge-report.sh</i>, consultando a API Onionoo do Tor Metrics
+            <b>Camada de relatório</b>: <i>tor-bridge-report.sh</i>, consultando a API Onionoo do Tor Metrics, o serviço que publica dados sobre os nós da rede
             <br>
-            <b>Camada de host</b>: UFW, ufw-docker, Fail2Ban, unattended-upgrades e hardening de kernel via sysctl
+            <b>Camada de host</b>: UFW, ufw-docker, Fail2Ban (bloqueia IPs depois de várias tentativas de login erradas), unattended-upgrades (instala atualizações de segurança sozinho) e hardening de kernel via sysctl, a interface que ajusta parâmetros do kernel em tempo de execução
          </p>
 
          <br>
@@ -273,8 +268,7 @@ ufw --force enable</code></pre>
          </p>
 
          <p>
-            O ponto crítico: o <b>Docker ignora o UFW por padrão</b>. A razão é a ordem de avaliação do iptables:
-            o tráfego de uma porta publicada sofre <i>DNAT</i> na cadeia <b>PREROUTING</b> (tabela nat) e é entregue
+            O ponto crítico: o <b>Docker ignora o UFW por padrão</b>. A razão é a ordem de avaliação do iptables, o firewall do kernel que o UFW e o Docker configuram por baixo: o tráfego de uma porta publicada sofre <i>DNAT</i>, a troca do endereço de destino pelo do contêiner, na cadeia <b>PREROUTING</b> (tabela nat) e é entregue
             ao contêiner atravessando a cadeia <b>FORWARD</b>, nunca a cadeia <b>INPUT</b>, que é justamente onde o
             UFW aplica suas regras. Ao publicar uma porta em um <i>docker-compose.yml</i>, o Docker ainda insere suas
             próprias regras na cadeia DOCKER, avaliada dentro do FORWARD antes de qualquer política do UFW. O
@@ -351,10 +345,10 @@ volumes:
 
          <p>
             O volume <b>tor-data</b> é o elemento mais importante da configuração: é nele que residem as chaves de
-            identidade da bridge. Perder esse volume significa perder o fingerprint, toda a reputação acumulada na
+            identidade da bridge. Perder esse volume significa perder o fingerprint, o identificador da bridge derivado da chave, toda a reputação acumulada na
             rede e a continuidade da distribuição pelo Rdsys, a bridge volta a ser tratada como um nó novo. O
             Uptime Kuma, por sua vez, é publicado apenas em <i>127.0.0.1</i>, deliberadamente inacessível de fora e
-            alcançável somente por túnel SSH.
+            alcançável somente por túnel SSH, que encaminha uma porta da máquina local para o servidor por dentro da conexão SSH.
          </p>
 
          <p>
@@ -436,8 +430,7 @@ ufw-docker allow obfs4-bridge 8443/tcp</code></pre>
             <b>Resumo diário automatizado</b>
             <br>
             <br> Complementando o alerta reativo do Uptime Kuma, um relatório diário fornece a visão de estado da
-            bridge na perspectiva da própria rede: flags atribuídas, banda observada e data do último descritor
-            publicado. Crie o script <b>/opt/tor-bridge/tor-bridge-report.sh</b>.
+            bridge na perspectiva da própria rede: flags atribuídas (os rótulos que a rede dá ao nó, como Running e Valid), banda observada e data do último descritor publicado, o documento em que a bridge anuncia seus dados à rede. Crie o script <b>/opt/tor-bridge/tor-bridge-report.sh</b>.
          <pre class="code-block"><code>#!/usr/bin/env bash
 set -euo pipefail
 
@@ -465,7 +458,7 @@ curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
          </p>
 
          <p>
-            Torne o script executável e agende a execução diária via cron.
+            Torne o script executável e agende a execução diária via cron, o agendador de tarefas do Linux.
          <pre class="code-block"><code>chmod +x /opt/tor-bridge/tor-bridge-report.sh</code></pre>
          <pre class="code-block"><code># crontab -e
 0 9 * * * /opt/tor-bridge/tor-bridge-report.sh</code></pre>

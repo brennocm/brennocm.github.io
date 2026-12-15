@@ -701,8 +701,7 @@
                     pilares fornecem as bases teóricas e
                     práticas necessárias para compreender, avaliar e proteger infraestruturas complexas em constante
                     evolução. Um hacker que domina os conceitos de ciclo de vida dos dados, confidencialidade, integridade e
-                    disponibilidade (CIA Triad) e frameworks
-                    como o NIST Cybersecurity Framework consegue entender a fundo como os sistemas interagem. Isso permite
+                    disponibilidade (CIA Triad) e frameworks como o NIST Cybersecurity Framework, o guia do instituto de padrões dos EUA para organizar a gestão de segurança, consegue entender a fundo como os sistemas interagem. Isso permite
                     identificar vulnerabilidades não óbvias e prever o impacto de possíveis ataques em diferentes camadas da
                     infraestrutura</p>
                 <h4>Recursos</h4>
@@ -1167,7 +1166,7 @@
                 <p>A segurança web é fundamental para hackers éticos, pois permite identificar e mitigar vulnerabilidades
                     que poderiam comprometer dados sensíveis, sistemas e usuários. Compreender os princípios de segurança
                     web capacita o profissional a
-                    proteger aplicações contra ameaças reais, como ataques de injeção, XSS e explorações em APIs. Além
+                    proteger aplicações contra ameaças reais, como ataques de injeção, XSS (cross-site scripting, que injeta um script para rodar no navegador de outra pessoa) e explorações em APIs. Além
                     disso, esse conhecimento é essencial para criar sistemas mais robustos, garantir a conformidade com
                     padrões de segurança e antecipar-se
                     às estratégias de cibercriminosos. </p>
@@ -1589,8 +1588,7 @@
                     explorando falhas em autenticações, permissões mal configuradas, ou até mesmo aproveitando erros
                     humanos. Por exemplo, o Active Directory, amplamente usado para gerenciamento de identidades em
                     empresas, é um alvo recorrente devido
-                    à sua complexidade e dependência de protocolos como Kerberos e NTLM, que podem ser explorados por meio
-                    de ataques como Pass-the-Hash ou Golden Ticket.</p>
+                    à sua complexidade e dependência de protocolos como Kerberos e NTLM, os protocolos de autenticação do Windows, que podem ser explorados por meio de ataques como Pass-the-Hash (autenticar com o hash da senha, sem precisar conhecê-la) ou Golden Ticket (forjar tickets Kerberos válidos para qualquer usuário depois de roubar a chave do domínio).</p>
                 <h4>Recursos</h4>
                 <ul>
                     <li>
@@ -1744,8 +1742,7 @@
                 <h3 id="pos-exploracao">Pós-Exploração</h3>
                 <p>A pós-exploração é uma etapa fundamental para um hacker, pois é nesse momento que o verdadeiro impacto de
                     um ataque é maximizado. Após comprometer um sistema, o hacker avalia os ativos acessados, extrai
-                    informações valiosas, estabelece
-                    persistência e planeja movimentos futuros dentro da rede. Esse processo permite identificar dados
+                    informações valiosas, estabelece persistência (um jeito de manter o acesso mesmo depois de um reinício ou de uma troca de senha) e planeja movimentos futuros dentro da rede. Esse processo permite identificar dados
                     sensíveis, como credenciais e configurações críticas, além de explorar relações de confiança para
                     expandir o alcance do ataque. Além
                     disso, a pós-exploração oferece insights sobre a infraestrutura, ajudando a expor falhas que podem ser
@@ -1942,8 +1939,7 @@
                 <p>Aprender desenvolvimento Android é essencial para quem deseja se especializar em hacking mobile, pois
                     oferece uma compreensão profunda de como o sistema operacional e os aplicativos funcionam. Conhecer a
                     arquitetura do Android, o ciclo
-                    de vida das atividades, os componentes como Broadcast Receivers e Content Providers, e os modelos de
-                    segurança, como permissões e sandboxing, permite identificar e explorar vulnerabilidades de maneira
+                    de vida das atividades, os componentes como Broadcast Receivers e Content Providers (que recebem eventos do sistema e expõem dados a outros apps), e os modelos de segurança, como permissões e sandboxing, o isolamento entre os apps, permite identificar e explorar vulnerabilidades de maneira
                     eficaz. Além disso, o domínio
                     de ferramentas como Android Debug Bridge (ADB) e a capacidade de analisar arquivos como o
                     AndroidManifest.xml ajudam a encontrar configurações mal implementadas e pontos de entrada para ataques
@@ -2122,7 +2118,7 @@
                 <p>O conhecimento de engenharia reversa de APKs é essencial para um hacker mobile, pois permite entender a
                     fundo a lógica e o funcionamento interno de aplicativos Android. Ferramentas como APKTool, Dex2Jar e
                     JD-GUI possibilitam descompilar,
-                    analisar e modificar aplicações, enquanto soluções como SMALI/BAKSMALI oferecem controle detalhado sobre
+                    analisar e modificar aplicações, enquanto soluções como SMALI/BAKSMALI, que convertem o bytecode do Android para um assembly legível e de volta, oferecem controle detalhado sobre
                     o código gerado.</p>
                 <h4>Recursos</h4>
                 <ul>
@@ -2493,7 +2489,7 @@
                 <h3 id="vulnerabilidades-em-aplicacoes-android">Vulnerabilidades em Aplicações Android</h3>
                 <p>O conhecimento sobre vulnerabilidades em aplicações Android é crucial para um hacker mobile, pois permite
                     identificar e explorar falhas que podem comprometer dados sensíveis e a segurança do aplicativo.
-                    Entender o OWASP Mobile Top 10, falhas como SQL Injection, armazenamento inseguro de dados e abuso de
+                    Entender o OWASP Mobile Top 10, a lista das dez falhas mais comuns em apps móveis, falhas como SQL Injection, armazenamento inseguro de dados e abuso de
                     Content Providers, proporciona ao hacker uma base sólida para detectar e explorar vulnerabilidades em
                     aplicativos mal projetados.</p>
                 <h4>Recursos</h4>

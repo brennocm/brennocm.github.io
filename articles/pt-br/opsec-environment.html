@@ -30,7 +30,7 @@
         </header>
         <section class="article-body">
             <p>
-                Em um mundo cada vez mais conectado, proteger a privacidade online tornou-se essencial, destacando a importância da busca pela anonimidade. Diante disso, este artigo tem como objetivo abordar a configuração de um ambiente Windows virtualizado, no qual todo o tráfego é encaminhado através da rede Tor por meio do Whonix-Gateway, garantindo, assim, uma camada adicional de segurança e proteção.
+                Em um mundo cada vez mais conectado, proteger a privacidade online tornou-se essencial, destacando a importância da busca pela anonimidade. OPSEC (segurança operacional) é o conjunto de cuidados para não revelar identidade, localização ou atividades a quem observa o tráfego. Diante disso, este artigo tem como objetivo abordar a configuração de um ambiente Windows virtualizado, no qual todo o tráfego é encaminhado através da rede Tor por meio do Whonix-Gateway, garantindo, assim, uma camada adicional de segurança e proteção.
                 <br><br>
                 Para isso, será utilizado o VirtualBox, Windows 10 e Whonix. 
                 
@@ -39,9 +39,9 @@
             <p>
                <b>Virtualização</b> 
                <br><br>
-               A virtualização é uma tecnologia que permite criar versões virtuais de recursos computacionais, como sistemas operacionais, servidores ou redes, em um único hardware físico. Ela utiliza um hipervisor para alocar e gerenciar esses recursos, permitindo que múltiplas máquinas virtuais operem de forma independente e isolada no mesmo dispositivo físico.
+               A virtualização é uma tecnologia que permite criar versões virtuais de recursos computacionais, como sistemas operacionais, servidores ou redes, em um único hardware físico. Ela utiliza um hipervisor, o software que cria e controla as máquinas virtuais, para alocar e gerenciar esses recursos, permitindo que múltiplas máquinas virtuais operem de forma independente e isolada no mesmo dispositivo físico.
                <br><br>
-               <i><b>*</b>Vale destacar que virtualização e conteinerização são conceitos distintos.</i>
+               <i><b>*</b>Vale destacar que virtualização e conteinerização são conceitos distintos: um contêiner compartilha o kernel do sistema hospedeiro, enquanto uma máquina virtual roda um sistema operacional completo e próprio.</i>
             </p>
             <p>
                 <br>
@@ -88,7 +88,7 @@
             </p>
             <img id="main" src="../../img/articles/opsec-environment/02-whonix-installation.png" alt="02-whonix-installation">
             <p>
-                Em seguida, após o download, abra o arquivo .ova com um duplo clique, e não altere as configurações padrões, além de concordar com a licença de uso do software. 
+                Em seguida, após o download, abra o arquivo .ova (o formato de exportação de máquinas virtuais) com um duplo clique, e não altere as configurações padrões, além de concordar com a licença de uso do software. 
                 <img id="main" src="../../img/articles/opsec-environment/03-whonix-installation.png" alt="03-whonix-installation">
             </p>
             <p>
@@ -126,7 +126,7 @@
                 <br>
                 <b>Conexão Windows 10 - Whonix</b> 
                 <br><br>
-                Após a instalação do Windows na máquina virtual, além da devida atualização dos drivers e do sistema operacional, desligue a instância. No menu do virtual box, na máquina recém criada, opte por "Configurações", e busque por "Rede". Nesse momento, selecione "Rede Interna".
+                Após a instalação do Windows na máquina virtual, além da devida atualização dos drivers e do sistema operacional, desligue a instância. No menu do virtual box, na máquina recém criada, opte por "Configurações", e busque por "Rede". Nesse momento, selecione "Rede Interna", uma rede virtual que só liga as VMs entre si, sem acesso direto à internet. Assim, a única saída do Windows passa a ser o Whonix-Gateway.
                 <img id="main" src="../../img/articles/opsec-environment/11-windows-whonix-connection.png" alt="11-windows-whonix-connection">
             </p>
             <p>

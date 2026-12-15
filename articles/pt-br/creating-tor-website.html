@@ -40,13 +40,13 @@
             </p>
             <img id="main" src="../../img/articles/tor-website/tor-working.png" alt="tor-working">
             <p>
-                <b>Atenção:</b> A fins de segurança, aconselham-se realizar as ações citadas a partir de uma VPS isolada.
+                <b>Atenção:</b> A fins de segurança, aconselham-se realizar as ações citadas a partir de uma VPS isolada (um servidor virtual alugado, separado da sua máquina pessoal).
             </p>
             <p>
                 Para a criação de sites na rede Tor, será usado:
             </p>
             <ul>
-                <li>Um servidor web (Apache);</li>
+                <li>Um servidor web, o programa que entrega as páginas ao navegador (Apache);</li>
                 <li>O sistema operacional Ubuntu (Linux);</li>
                 <li>O software Tor;</li>
                 <li>O navegador Tor;</li>
@@ -70,7 +70,7 @@
             </p>
             <pre class="code-block"><code>sudo vim /etc/tor/torrc</code></pre>
             <p>
-                Em seguida, encontre as linhas a seguir e descomente-as:
+                Em seguida, encontre as linhas a seguir e descomente-as, apagando o <i>#</i> do começo de cada uma:
             </p>
             <pre class="code-block"><code>HiddenServiceDir /var/lib/tor/hidden_service/</code></pre>
             <pre class="code-block"><code>HiddenServicePort 80 127.0.0.1:8080</code></pre>

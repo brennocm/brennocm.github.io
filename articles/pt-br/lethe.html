@@ -31,18 +31,18 @@
       </header>
       <section class="article-body">
          <p>
-            Quem faz investigação ou CTI atrás de VPN ou Tor depende de dezenas de detalhes que falham sem avisar. O
+            Quem faz investigação ou CTI (inteligência de ameaças: acompanhar grupos criminosos, fóruns e campanhas) atrás de VPN ou Tor depende de dezenas de detalhes que falham sem avisar. O
             túnel cai por dois segundos. O kill switch do cliente VPN não cobre uma interface nova. O IPv6 sai por
-            fora, o DNS volta para o resolvedor do provedor, o navegador manda um STUN pela placa de rede, a máquina
+            fora, o DNS volta para o resolvedor do provedor (o servidor que traduz nomes de site em IP, e que por isso vê cada site visitado), o navegador manda um STUN (um pedido para descobrir o próprio IP público) pela placa de rede, a máquina
             entra numa Wi-Fi nova. Na maioria das vezes, a pessoa só descobre depois, quando descobre.
             <br><br>
-            Escrevi o <a href="https://github.com/brennocm/lethe">lethe</a>, um monitor de OpSec para Linux em Go,
+            Escrevi o <a href="https://github.com/brennocm/lethe">lethe</a>, um monitor de OpSec (segurança operacional, o conjunto de cuidados para não revelar quem você é nem onde está) para Linux em Go,
             para acompanhar essas falhas durante o trabalho. Ele não substitui o cliente VPN nem o Tor; roda em cima
             do ambiente que já existe. Descobre o túnel, confere a configuração antes de começar, vigia todas as
             interfaces de saída, pode bloquear o vazamento com nftables e grava um log da sessão cifrado, encadeado e
             assinado.
             <br><br>
-            O projeto ainda não passou pelos testes manuais de aceitação (Tor real e a GUI no GNOME e no KDE). Por
+            O projeto ainda não passou pelos testes manuais de aceitação (Tor real e a GUI no GNOME e no KDE, os dois ambientes gráficos mais comuns do Linux). Por
             enquanto, não use em operação real.
          </p>
 
@@ -53,9 +53,8 @@
             <br>
             <br> Uma VPN ou o Tor criam uma interface de túnel (<i>wg0</i>,
             <i>tun0</i>) por onde o tráfego deveria passar. O que sai dela é cifrado e enviado pela interface física,
-            a placa de rede ou o Wi-Fi, para um único destino: o endpoint, que é o servidor VPN ou o primeiro relay do
-            Tor (guard ou bridge). O lethe chama de interface de saída toda interface cujo tráfego chega ao fio sem
-            passar por um túnel. Vlans, bonds e bridges sobre uma placa física também contam.
+            a placa de rede ou o Wi-Fi, para um único destino: o endpoint, que é o servidor VPN ou o primeiro relay do Tor. Relays são os servidores voluntários por onde o Tor passa o tráfego; o primeiro de cada circuito se chama guard, e bridge é um relay que não aparece na lista pública, usado onde o Tor é bloqueado. O lethe chama de interface de saída toda interface cujo tráfego chega ao fio sem
+            passar por um túnel. Vlans, bonds e bridges sobre uma placa física (interfaces virtuais que dividem uma placa ou juntam várias) também contam.
             <br>
             <br>
          </p>
@@ -65,7 +64,7 @@
             <br>
             <br> Vazamento é qualquer pacote que sai pela interface de saída para um destino que não é o
             endpoint. Quem recebe esse pacote vê o IP real da máquina. Os casos comuns são o túnel caindo, uma
-            consulta DNS que vai para o resolvedor do provedor, IPv6 roteado por fora e o STUN do WebRTC, que o
+            consulta DNS que vai para o resolvedor do provedor, IPv6 roteado por fora e o STUN do WebRTC, a API de áudio e vídeo em tempo real do navegador, que o
             navegador usa para descobrir o próprio IP e pode mandar pela interface física.
             <br>
             <br>
@@ -106,8 +105,8 @@
 
          <p>
             Quase todo o lethe sai de uma regra só: numa interface de saída, só pode sair tráfego para o endpoint do
-            túnel, mais uma lista fechada de exceções de enlace (DHCP, ARP, NDP, EAPOL). Qualquer outra coisa é
-            vazamento. DNS, IPv6, WebRTC, NTP e mDNS são subcasos dessa regra ou checagens de coerência em volta dela.
+            túnel, mais uma lista fechada de exceções de enlace (DHCP, ARP, NDP, EAPOL), os protocolos da rede local que a máquina usa para pegar endereço, achar o roteador e se autenticar no Wi-Fi. Qualquer outra coisa é
+            vazamento. DNS, IPv6, WebRTC, NTP (acerto do relógio) e mDNS (descoberta de aparelhos na rede local) são subcasos dessa regra ou checagens de coerência em volta dela.
             <br><br>
             Uma interface que aparece no meio da sessão e ainda não foi classificada conta como interface de saída. E
             quando a ferramenta não consegue enxergar alguma coisa, porque um sensor parou ou o kernel não tem um
@@ -120,13 +119,9 @@
          <p>
             O adversário que guiou o design é um grupo criminoso com capacidade técnica alta, interesse em identificar
             e localizar quem o investiga e disposição para violência física. Ele opera os sites e fóruns que o
-            investigador visita e vê IP de origem, resolvedor DNS, candidatos WebRTC e horários. Manda links e
-            arquivos com beacons. Pode comprometer o navegador e ganhar execução de código com o UID do operador, mas
-            sem root.
+            investigador visita e vê IP de origem, resolvedor DNS, candidatos WebRTC e horários. Manda links e arquivos com beacons, que avisam o remetente, com IP e horário, quando são abertos. Pode comprometer o navegador e ganhar execução de código com o UID do operador, isto é, com o mesmo usuário do Linux de quem está investigando, mas sem root.
             <br><br>
-            Ficam de fora um adversário em nível de Estado, correlação global de tráfego no Tor, malware com root na
-            máquina e o fingerprint do navegador. Vazamento de identidade dentro do túnel (um login pessoal, o SNI de
-            um serviço) também não entra na v1.
+            Ficam de fora um adversário em nível de Estado, correlação global de tráfego no Tor, malware com root na máquina e o fingerprint do navegador (identificar alguém pelas características do navegador, sem precisar do IP). Vazamento de identidade dentro do túnel (um login pessoal, o SNI de um serviço, que é o nome do site que vai aberto no início de uma conexão TLS) também não entra na v1.
          </p>
 
          <br>
@@ -143,10 +138,9 @@
             <b>O sensor de captura</b>
             <br><br>
             O sensor principal abre um socket <i>AF_PACKET</i> em cada interface de saída e anexa um filtro cBPF
-            gerado a partir do allowlist. O filtro roda no kernel e só entrega ao programa os pacotes de saída que
-            não são permitidos. ARP, EAPOL (senão cada rekey do Wi-Fi viraria alerta), DHCP, NDP, MLD e o tráfego para
-            os endpoints do túnel ficam no kernel. Como o normal é não chegar nada, um socket simples basta, sem ring
-            buffer. O alvo é detectar um vazamento em menos de 200 ms, com teto de 1 s.
+            gerado a partir do allowlist, a lista do que pode sair. O filtro roda no kernel e só entrega ao programa os pacotes de saída que
+            não são permitidos. ARP, EAPOL (senão cada rekey, a troca periódica de chaves do Wi-Fi, viraria alerta), DHCP, NDP, MLD e o tráfego para
+            os endpoints do túnel ficam no kernel. Como o normal é não chegar nada, um socket simples basta, sem ring buffer (a área de memória compartilhada que ferramentas de captura usam para alto volume). O alvo é detectar um vazamento em menos de 200 ms, com teto de 1 s.
             <br><br>
             O que chega é classificado pela ordem abaixo, e o primeiro caso que casar vence:
          </p>
@@ -158,7 +152,7 @@ dport 5353, 5355, 137, 138, 1900                    NET-009 (broadcast na LAN)
 IPv6                                                NET-001, subtipo ipv6
 resto                                               NET-001</code></pre>
          <p>
-            Tudo isso é CRITICAL, menos o broadcast na LAN, que é WARNING (e vira CRITICAL quando o hostname anunciado
+            Tudo isso é CRITICAL, menos o broadcast na LAN (pacote mandado para todos da rede local), que é WARNING (e vira CRITICAL quando o hostname anunciado
             é o da máquina real). O filtro é trocado de forma atômica sempre que o allowlist muda. O cBPF tem limite
             de 4096 instruções, então o gerador falha de propósito acima de 256 endpoints, e o estado vai para cinza.
             <br><br>
@@ -169,40 +163,36 @@ resto                                               NET-001</code></pre>
             aplicada até o primeiro CRITICAL, e aí tudo é bloqueado, o que significa que o primeiro pacote vazado já
             saiu. No <i>strict</i>, o arm aplica uma tabela nftables que só deixa sair pelas interfaces físicas o
             tráfego dos endpoints e as exceções de enlace. Um vazamento barrado vira um evento NET-002, com o UID de
-            quem tentou. Se o daemon morrer, a tabela fica.
+            quem tentou. Se o daemon (o processo de fundo do lethe) morrer, a tabela fica.
             <br><br>
             O desenho se apoia numa propriedade do netfilter: um <i>drop</i> em qualquer chain base é definitivo, e um
             <i>accept</i> em outra tabela não o desfaz. Por isso as tabelas do lethe só acrescentam restrições. Elas
             não dependem da ordem nem do conteúdo das regras do cliente VPN e nunca mexem nelas.
             <br><br>
-            Um detalhe apareceu só num kernel de verdade. Quem envia por um socket <i>AF_PACKET</i> (o dhclient, uma
-            ferramenta raw) não passa pelas hooks <i>inet</i> do nftables. A spec previa uma camada <i>netdev
+            Um detalhe apareceu só num kernel de verdade. Quem envia por um socket <i>AF_PACKET</i> (o dhclient, ou qualquer ferramenta que monte os pacotes na mão) não passa pelas hooks <i>inet</i> do nftables. A especificação previa uma camada <i>netdev
             egress</i> que barrava só o que não era IP, partindo do princípio de que o IP já tinha passado pela tabela
-            <i>inet</i>. Não tinha. A camada L2 agora aplica o mesmo allowlist de IP, e um teste e2e mostra um frame
+            <i>inet</i>. Não tinha. A camada L2 (a de enlace, logo acima da placa) agora aplica o mesmo allowlist de IP, e um teste ponta a ponta mostra um frame
             IP cru saindo sem ela e bloqueado com ela. Antes de armar, o daemon carrega tabelas descartáveis para
-            descobrir o que o kernel suporta e deixa de fora o que falta, avisando no preflight, em vez de tentar
+            descobrir o que o kernel suporta e deixa de fora o que falta, avisando na checagem que roda antes de começar, em vez de tentar
             aplicar uma tabela que o kernel recusaria.
             <br><br>
 
             <b>Não trancar a rede por engano</b>
             <br><br>
-            Um firewall fail-closed na mão de quem não é especialista em firewall pode deixar a máquina sem rede sem
+            Um firewall fail-closed, que na dúvida bloqueia tudo, na mão de quem não é especialista em firewall pode deixar a máquina sem rede sem
             explicar por quê. O lethe tenta evitar isso de algumas formas. No <i>strict</i>, depois de aplicar as
-            tabelas, ele espera até 30 s por uma prova local de que o túnel funciona com o guarda (um handshake
-            WireGuard recente, um circuito Tor, bytes chegando pela interface do túnel). Se a prova não vem, ele
+            tabelas, ele espera até 30 s por uma prova local de que o túnel funciona com o guarda (um handshake recente do WireGuard, o protocolo de VPN mais usado hoje, um circuito Tor, bytes chegando pela interface do túnel). Se a prova não vem, ele
             remove o guarda e diz o que faltou. Todo estado de bloqueio é descrito em três partes (o que está
             bloqueado, por quê e como sair), e o painel transforma as saídas em botões. O perfil criado no primeiro
-            uso começa em <i>off</i>, e o <i>strict</i> só é oferecido depois de um selftest aprovado na máquina.
+            uso começa em <i>off</i>, e o <i>strict</i> só é oferecido depois de um selftest, um autoteste descrito mais abaixo, aprovado na máquina.
             <br><br>
 
             <b>Os túneis</b>
             <br><br>
-            WireGuard é descoberto pela interface e pelo <i>wgctrl</i> (peers, endpoints, último handshake, fwmark).
-            OpenVPN, pela interface <i>tun</i>/<i>tap</i> e pelos sockets do processo, via sock_diag. Clientes
-            comerciais como Mullvad, Proton e IVPN entram pela mesma detecção genérica, sem integração específica. No
-            Tor, um cliente próprio e mínimo do control port lê os guards em uso e as bridges, que viram o allowlist,
-            e assina os eventos de circuito para não precisar de polling. Bridges <i>obfs4</i> e <i>webtunnel</i>
-            funcionam. <i>snowflake</i> e <i>meek</i> têm destinos dinâmicos (CDNs e pares WebRTC) e ficam só no modo
+            WireGuard é descoberto pela interface e pelo <i>wgctrl</i>, a biblioteca que lê a configuração dele (peers, endpoints, último handshake, fwmark).
+            OpenVPN, pela interface <i>tun</i>/<i>tap</i> e pelos sockets do processo, via sock_diag, a interface do kernel que lista conexões abertas. Clientes
+            comerciais como Mullvad, Proton e IVPN entram pela mesma detecção genérica, sem integração específica. No Tor, um cliente próprio e mínimo do control port, a porta pela qual programas conversam com o Tor, lê os guards em uso e as bridges, que viram o allowlist,
+            e assina os eventos de circuito para não precisar perguntar de tempos em tempos. Bridges <i>obfs4</i> e <i>webtunnel</i>, transportes que disfarçam o tráfego do Tor, funcionam. <i>snowflake</i> e <i>meek</i> têm destinos dinâmicos (CDNs, as redes de distribuição de conteúdo, e pares WebRTC) e ficam só no modo
             observador.
             <br><br>
 
@@ -212,9 +202,9 @@ resto                                               NET-001</code></pre>
             óbvios:
          </p>
          <ol>
-            <li><i>HOST-009</i>: o GeoClue ativo manda a lista de BSSIDs próximos para um serviço de localização,
+            <li><i>HOST-009</i>: o GeoClue, o serviço de localização do desktop Linux, manda a lista de BSSIDs (o identificador de cada roteador Wi-Fi) próximos para um serviço de localização,
                o que revela a posição física mesmo com todo o tráfego passando pelo túnel.</li>
-            <li><i>NET-014</i>: o NetworkManager envia o hostname no DHCP por padrão, e o hostname real vai para o
+            <li><i>NET-014</i>: o NetworkManager, que gerencia a rede na maioria das distribuições, envia o hostname no DHCP por padrão, e o hostname real vai para o
                roteador da rede.</li>
             <li><i>NET-013</i>: a checagem de conectividade do NetworkManager usa um socket preso à interface física
                e pode sair por fora do túnel.</li>
@@ -229,15 +219,14 @@ resto                                               NET-001</code></pre>
 
          <p>
             Um detector que nunca disparou pode não funcionar naquela máquina. O selftest provoca cada caso de
-            propósito e confere se o sensor certo o viu: manda um datagrama para um endereço de documentação, cria uma
+            propósito e confere se o sensor certo o viu: manda um datagrama para um endereço de documentação (faixa de IP reservada para exemplos, que não existe na internet), cria uma
             interface <i>dummy</i>, troca o <i>resolv.conf</i> de teste, sobe um processo com o nome de um item da
             lista de negação. Os achados reconhecidos como do selftest vão para o log marcados como tal, sem abrir
             alerta nem executar resposta.
             <br><br>
             No <i>strict</i>, o teste precisa abrir exceções temporárias no guarda. O guarda recusa qualquer exceção
             cujo destino não seja um bloco de documentação (RFC 5737 e RFC 3849), para que um bug no selftest não abra
-            um vazamento real. O teste do pânico aplica as tabelas de verdade, confirma que o tráfego de teste recebe
-            EPERM e as remove; a rede para por cerca de 1 s, e por isso ele pede a passphrase antes.
+            um vazamento real. O teste do pânico aplica as tabelas de verdade, confirma que o tráfego de teste recebe EPERM (operação não permitida) e as remove; a rede para por cerca de 1 s, e por isso ele pede a passphrase antes.
          </p>
 
          <br>
@@ -245,7 +234,7 @@ resto                                               NET-001</code></pre>
 
          <p>
             Cada check, alerta, ação e mudança de estado vira um evento. Os eventos são encadeados:
-            <i>hash = SHA-256(prev_hash || JCS(evento))</i>. No arm, o lethe gera um par Ed25519 da sessão e, a cada
+            <i>hash = SHA-256(prev_hash || JCS(evento))</i>, em que JCS é uma forma canônica de serializar JSON, para que o mesmo evento gere sempre o mesmo hash. Alterar um evento antigo quebra todos os hashes depois dele. No arm, o lethe gera um par de chaves Ed25519 (um algoritmo de assinatura digital) da sessão e, a cada
             60 s, assina a posição e o hash atuais da cadeia. Um crash preserva as assinaturas até o último
             checkpoint.
             <br><br>
@@ -254,11 +243,10 @@ resto                                               NET-001</code></pre>
             operador anotar fora da máquina, no ticket ou no caderno da operação, e o <i>lethe verify</i> compara a
             cadeia com essa âncora.
             <br><br>
-            Cada evento é selado sozinho com XChaCha20-Poly1305, com a chave de dados cifrada com age no cabeçalho do
-            segmento. A primeira versão da spec usava um arquivo age por segmento, mas o age só grava um bloco de 64
+            Cada evento é selado sozinho com XChaCha20-Poly1305, uma cifra autenticada, com a chave de dados cifrada com age, uma ferramenta simples de criptografia de arquivos, no cabeçalho do segmento. A primeira versão da spec usava um arquivo age por segmento, mas o age só grava um bloco de 64
             KiB quando ele enche ou quando o arquivo fecha, e um crash perderia o segmento inteiro. Campos sensíveis
             (consultas DNS, SSIDs, títulos de janela) usam uma segunda chave, então quem audita o log pode ver os
-            eventos sem ver esses valores. Eventos críticos têm <i>fsync</i> na hora; os outros, a cada segundo.
+            eventos sem ver esses valores. Eventos críticos têm <i>fsync</i>, a chamada que força a gravação no disco, na hora; os outros, a cada segundo.
          </p>
 
          <br>
@@ -267,15 +255,15 @@ resto                                               NET-001</code></pre>
          <p>
             Uma ferramenta de OpSec que vaza seria pior do que nenhuma. O lethe não fala com a internet por conta
             própria: não tem telemetria, verificação de update nem download de base, e a base geográfica vem
-            embutida. Também não executa comandos externos; tudo passa por syscalls, netlink e D-Bus, e a única exceção
+            embutida. Também não executa comandos externos; tudo passa por syscalls, netlink (o canal do kernel para configurar rede) e D-Bus (o barramento de mensagens do desktop Linux), e a única exceção
             é o próprio binário re-executado para separar privilégios.
             <br><br>
-            O daemon roda como root e descarta tudo menos um conjunto mínimo de capabilities. O que depende da sessão
-            gráfica (D-Bus de sessão, PipeWire, notificações) roda num agente separado, com o UID do operador. Como
+            O daemon roda como root e descarta tudo menos um conjunto mínimo de capabilities, as fatias em que o Linux divide os poderes do root. O que depende da sessão
+            gráfica (D-Bus de sessão, PipeWire, o servidor de áudio, e notificações) roda num agente separado, com o UID do operador. Como
             esse UID é o mesmo do navegador, que pode estar comprometido, os dados que vêm do agente só podem abrir ou
             elevar alertas, nunca fechar nem rebaixar. Ações sensíveis, como encerrar a sessão ou reconhecer um alerta
             crítico, pedem a passphrase. Na GUI, ela fica num buffer fixo travado na memória com <i>mlock</i> e é
-            apagada depois de usada. No X11, onde qualquer processo do mesmo UID lê o teclado, o painel avisa e sugere
+            apagada depois de usada. No X11, o sistema gráfico antigo do Linux, onde qualquer processo do mesmo UID lê o teclado, o painel avisa e sugere
             digitar a passphrase no terminal.
          </p>
 
@@ -319,8 +307,7 @@ resto                                               NET-001</code></pre>
             consulta, e o evento sai com <i>confidence: none</i>.
             <br><br>
             Um documento-beacon aberto pelo túnel revela o IP da VPN, não o real, mas revela atividade e horário; para
-            isso a recomendação continua sendo abrir arquivos de alvos numa VM offline. Tor só dentro de uma VM
-            (Whonix-Gateway) sem VPN no host não funciona no <i>strict</i>. No Wayland, o alerta em tela cheia pode
+            isso a recomendação continua sendo abrir arquivos de alvos numa VM offline. Tor só dentro de uma VM (o Whonix-Gateway, uma VM que força todo o tráfego de outra VM pelo Tor) sem VPN no host não funciona no <i>strict</i>. No Wayland, o sistema gráfico que está substituindo o X11, o alerta em tela cheia pode
             não conseguir tomar o foco. A base geográfica offline envelhece entre releases.
          </p>
 

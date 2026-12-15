@@ -31,14 +31,14 @@
       </header>
       <section class="article-body">
          <p>
-            No <a href="uncrackable.html">post sobre os UnCrackable</a>, cada proteção caiu com um hook: a detecção
+            No <a href="uncrackable.html">post sobre os UnCrackable</a>, cada proteção caiu com um hook, que é interceptar uma função do app enquanto ele roda e trocar o que ela faz ou devolve: a detecção
             de root, o anti-debug, a detecção de Frida. Todas terminavam num booleano dentro do app, e quem controla o
             aparelho controla esse booleano. Saí dali com uma pergunta: como seria uma biblioteca de detecção escrita
             sabendo disso desde o começo?
             <br><br>
             O <a href="https://github.com/brennocm/iris">Iris</a> é a minha resposta. É um SDK Android em Kotlin e C
-            que procura root, Frida, Xposed, debugger e APK reempacotado, e não toma nenhuma decisão. Ele devolve um
-            relatório assinado com uma chave do Android Keystore, e um servidor de referência em Go verifica a
+            que procura root, Frida e Xposed (frameworks que injetam código em apps rodando), debugger e APK reempacotado (o app original desmontado, alterado e assinado de novo), e não toma nenhuma decisão. Ele devolve um
+            relatório assinado com uma chave do Android Keystore, o cofre de chaves do sistema, de onde a chave privada não sai, e um servidor de referência em Go verifica a
             assinatura e decide entre liberar, revisar ou negar. O nome vem da mitologia grega: Íris é a mensageira
             dos deuses, que leva o recado e não julga ninguém.
             <br><br>
@@ -52,7 +52,7 @@
             <b>RASP</b>
             <br>
             <br> Runtime application self-protection é o código que roda dentro do app e tenta perceber quando o
-            ambiente foi comprometido: root, instrumentação, debugger, binário alterado. O OWASP MASVS agrupa esses
+            ambiente foi comprometido: root, instrumentação, debugger, binário alterado. O OWASP MASVS, o padrão de requisitos de segurança para apps móveis da OWASP, agrupa esses
             controles na categoria RESILIENCE. O ponto fraco é conhecido: o código de detecção roda no mesmo processo
             que o atacante controla.
             <br>
@@ -62,10 +62,8 @@
          <p>
             <b>Key attestation</b>
             <br>
-            <br> Quando um app cria uma chave no Android Keystore com um desafio, o hardware seguro do aparelho (TEE ou
-            StrongBox) emite uma cadeia de certificados que termina numa raiz do Google. O certificado da chave traz
-            uma extensão com o desafio, o pacote e a assinatura do app que pediu a chave, e o estado do bootloader.
-            Quem escreve esses campos é o hardware, fora do processo do app, então um hook no app não muda o que eles
+            <br> Quando um app cria uma chave no Android Keystore com um desafio, o hardware seguro do aparelho (TEE, uma área isolada dentro do processador, ou StrongBox, um chip de segurança à parte) emite uma cadeia de certificados que termina numa raiz do Google. O certificado da chave traz
+            uma extensão com o desafio, o pacote e a assinatura do app que pediu a chave, e o estado do bootloader, o programa que carrega o sistema e que, travado, só aceita imagem assinada pelo fabricante. Quem escreve esses campos é o hardware, fora do processo do app, então um hook no app não muda o que eles
             dizem.
             <br>
             <br>
@@ -102,23 +100,23 @@
          <h2>Lendo o /proc sem passar pela libc</h2>
 
          <p>
-            O bypass mais barato que vi nos crackmes foi fazer hook na libc: <i>open</i> falha para
+            O bypass mais barato que vi nos crackmes (apps feitos para serem quebrados como exercício) foi fazer hook na libc, a biblioteca padrão de C por onde quase todo código nativo conversa com o sistema operacional: <i>open</i> falha para
             <i>/proc/self/maps</i>, ou <i>strstr</i> nunca encontra "frida". Por isso a parte nativa do Iris não chama
             a libc para ler arquivos. Em arm64 e x86_64, <i>openat</i>, <i>read</i>, <i>close</i>, <i>faccessat</i> e
-            <i>getdents64</i> são feitas com a instrução de syscall escrita direto no código (<i>svc #0</i> e
-            <i>syscall</i>), e a comparação de strings acontece em Kotlin. No AAR de release, as bibliotecas de 64
-            bits não importam nenhuma função de arquivo da libc. Nos ABIs de 32 bits sobra o wrapper
+            <i>getdents64</i> são feitas com a instrução de syscall, a chamada direta ao kernel, escrita no próprio código (<i>svc #0</i> e
+            <i>syscall</i>), e a comparação de strings acontece em Kotlin. No AAR de release (o pacote de biblioteca Android que o app importa), as bibliotecas de 64
+            bits não importam nenhuma função de arquivo da libc. Nos ABIs de 32 bits (as arquiteturas de processador para as quais a biblioteca é compilada) sobra o wrapper
             <i>syscall()</i> da libc, que dá para interceptar.
             <br><br>
             As verificações da versão 0.1:
          </p>
          <ol>
-            <li>ROOT-001: binários <i>su</i> e Magisk em caminhos conhecidos;</li>
+            <li>ROOT-001: binários <i>su</i> e do Magisk, a ferramenta de root mais usada, em caminhos conhecidos;</li>
             <li>ROOT-002: imagem de sistema assinada com <i>test-keys</i>;</li>
             <li>ROOT-003: montagens do Magisk em <i>/proc/self/mounts</i>;</li>
-            <li>HOOK-001: bibliotecas de Frida, Xposed, LSPosed e Substrate em <i>/proc/self/maps</i>;</li>
+            <li>HOOK-001: bibliotecas de Frida, Xposed, LSPosed e Substrate em <i>/proc/self/maps</i>, a lista do que está carregado na memória do processo;</li>
             <li>HOOK-002: threads do agente do Frida em <i>/proc/self/task/*/comm</i>;</li>
-            <li>DEBUG-001 a 003: <i>TracerPid</i>, build debuggable e debugger Java conectado;</li>
+            <li>DEBUG-001 a 003: <i>TracerPid</i> (o campo do <i>/proc</i> que diz se outro processo está depurando o app), build debuggable e debugger Java conectado;</li>
             <li>TAMPER-001: certificado de assinatura do APK diferente do esperado.</li>
          </ol>
 
@@ -164,8 +162,7 @@
 
          <p>
             O <i>server/</i> do repositório é um serviço em Go que usa só a biblioteca padrão. Ele emite os desafios
-            e, para cada mensagem, confere a cadeia até as raízes do Google (comparando a chave pública da raiz), a
-            lista de revogação, o desafio, o nível de segurança da atestação, o pacote, o certificado do app, a
+            e, para cada mensagem, confere a cadeia até as raízes do Google (comparando a chave pública da raiz), a lista de revogação (certificados que o Google declarou comprometidos), o desafio, o nível de segurança da atestação, o pacote, o certificado do app, a
             assinatura ECDSA sobre o relatório e o estado do boot. A política padrão:
             <br><br>
             <b>deny</b>: cadeia inválida ou fora das raízes do Google, certificado revogado, desafio desconhecido ou
@@ -193,7 +190,7 @@
          <h2>Testando no emulador</h2>
 
          <p>
-            Usei um emulador Android 14 com a imagem <i>google_apis</i> x86_64, que é um build userdebug: aceita
+            Usei um emulador Android 14 com a imagem <i>google_apis</i> x86_64, que é um build userdebug, de engenharia: aceita
             <i>adb root</i> e já vem com <i>/system/xbin/su</i>. Um app de exemplo pede o desafio ao servidor, roda o
             <i>inspectAndSign</i> e manda a mensagem para o <i>/v1/verify</i>.
             <br><br>
@@ -206,13 +203,11 @@
             <br><br>
             <b>Root</b>
             <br><br>
-            Aqui o resultado me surpreendeu. O relatório continuou sem sinais, mesmo com o <i>su</i> no sistema. O
-            SELinux nega aos apps a busca dentro de <i>/system/xbin</i>, então o <i>faccessat</i> devolve EACCES
+            Aqui o resultado me surpreendeu. O relatório continuou sem sinais, mesmo com o <i>su</i> no sistema. O SELinux, o controle de acesso obrigatório do Android, nega aos apps a busca dentro de <i>/system/xbin</i>, então o <i>faccessat</i> devolve EACCES (permissão negada)
             tanto para o <i>su</i> quanto para um nome que não existe. Até então o Iris tratava EACCES como "não dá
-            para saber", e isso estava certo por acaso. Agora ele testa um nome de controle na mesma pasta: se o
-            controle volta ENOENT, a pasta pode ser lida e o EACCES veio do próprio arquivo, que existe. No
+            para saber", e isso estava certo por acaso. Agora ele testa um nome de controle na mesma pasta: se o controle volta ENOENT (arquivo inexistente), a pasta pode ser lida e o EACCES veio do próprio arquivo, que existe. No
             emulador, a resposta continua "não dá para saber", sem falso positivo. O <i>adb root</i> também não dá
-            nada ao app, só reinicia o adbd como root. O que denuncia esse aparelho é a atestação.
+            nada ao app, só reinicia como root o adbd, o serviço do ADB dentro do aparelho. O que denuncia esse aparelho é a atestação.
             <br><br>
             <b>Frida</b>
             <br><br>
@@ -231,7 +226,7 @@ HOOK-002 (threads): gum-js-loop
             script que intercepte a instrução de syscall ou altere o <i>libiris.so</i> passaria. Esse limite está no
             modelo de ameaça do projeto.
             <br><br>
-            Os mesmos três testes de dispositivo rodam no CI num emulador a cada push.
+            Os mesmos três testes de dispositivo rodam no CI, a automação que testa o código a cada mudança, num emulador a cada push.
          </p>
 
          <br>
@@ -254,8 +249,7 @@ HOOK-002 (threads): gum-js-loop
                certificado da própria chave (sem suporte a atestação) é reportado como tal.</li>
          </ol>
          <p>
-            No servidor, um <i>String()</i> podia dar panic com um valor fora da faixa, e cada pedido de desafio
-            percorria o mapa inteiro com o lock preso. Os dois foram corrigidos com teste.
+            No servidor, um <i>String()</i> podia dar panic (o crash do Go) com um valor fora da faixa, e cada pedido de desafio percorria o mapa inteiro segurando o lock, a trava que impede dois acessos ao mesmo tempo. Os dois foram corrigidos com teste.
          </p>
 
          <br>
@@ -288,8 +282,8 @@ api.verify(message.toJson(), playIntegrityToken)</code></pre>
          <p>
             Tudo que roda no aparelho pode ser forjado por quem controla o processo, e o Iris não muda isso: hook nos
             métodos Kotlin do SDK ou patch no <i>libiris.so</i> passam pelas verificações. A detecção por nome pega
-            configurações padrão e perde um Frida renomeado. O Magisk com DenyList esconde as montagens. Um aparelho
-            com root e bootloader travado, ou uma keybox de atestação vazada, passam pela atestação; a lista de
+            configurações padrão e perde um Frida renomeado. O DenyList do Magisk, que esconde o root de apps escolhidos, também esconde as montagens. Um aparelho
+            com root e bootloader travado, ou uma keybox de atestação vazada (as chaves de fábrica de um aparelho, que permitem forjar atestações), passam pela atestação; a lista de
             revogação e o Play Integrity reduzem esse risco, sem eliminá-lo.
             <br><br>
             O armazenamento de desafios do servidor fica em memória e só funciona com uma instância. Falta testar em

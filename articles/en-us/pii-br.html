@@ -32,9 +32,9 @@
       <section class="article-body">
          <p>
             Teams that need to anonymize logs, tickets, e-mails or contracts written in Brazilian Portuguese under the
-            LGPD (Brazil's data protection law) usually end up with a handful of hastily written regexes. A regex
+            LGPD (Brazil's data protection law) usually end up with a handful of hastily written regexes (regular expressions, text search patterns). A regex
             finds a CPF (the Brazilian taxpayer ID), but it does not find "Maria Aparecida Souza" or "Rua das Flores,
-            123, ap. 42". Presidio, the reference open source PII detector, finds names and addresses, but it has no
+            123, ap. 42". Presidio, Microsoft's library and the reference open source detector for PII (personally identifiable information), finds names and addresses, but it has no
             recognizer for CPF, CNPJ (company ID), RG (state ID) or CEP (postal code).
             <br><br>
             I wrote <a href="https://github.com/brennocm/PII-BR">PII-BR</a> to combine the two. It is a Python package
@@ -56,7 +56,7 @@
             is data that does not allow the data subject to be identified with the reasonable technical means
             available (art. 5, III), and only that stops being personal data (art. 12). Pseudonymization replaces the
             data with something that only points back to the person with information kept separately (art. 13,
-            § 4), such as an HMAC key. Pseudonymized data is still personal data.
+            § 4), such as an HMAC key (HMAC being a hash only someone holding a secret key can compute). Pseudonymized data is still personal data.
             <br>
             <br>
          </p>
@@ -77,7 +77,7 @@
             <br> Named entity recognition (NER) means classifying each word of a text as part of an
             entity or not. In the BIO scheme, <i>B-NOME</i> marks the first word of a name, <i>I-NOME</i> the
             following ones and <i>O</i> anything that is not an entity, so "Maria Aparecida Souza" becomes
-            <i>B-NOME I-NOME I-NOME</i>. BERT models split words into subtokens (WordPiece), and the label goes on the
+            <i>B-NOME I-NOME I-NOME</i>. BERT models (Google's family of language models that most text classifiers are built on) split words into subtokens, pieces of words, using the WordPiece algorithm, and the label goes on the
             first subtoken of each word.
             <br>
             <br>
@@ -155,15 +155,14 @@ DATA_NASC   nascida em 03/07/1990          model</code></pre>
 
             <b>The model</b>
             <br><br>
-            The model is a fine-tune of <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased">BERTimbau
-            base</a>, with BIO labels on the first subtoken of each word. Long texts are read in 256-token windows
+            The model is a fine-tune (a pretrained model trained further on one specific task) of <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased">BERTimbau
+            base</a>, a BERT pretrained on Portuguese, with BIO labels on the first subtoken of each word. Long texts are read in windows of 256 tokens (the pieces of text the model processes)
             with an overlap of 64. The confidence threshold (0.5) applies only to the model and runs before the merge,
             so a weak guess never wipes out a regex finding.
             <br><br>
-            To run on CPU, the model is quantized to dynamic int8. Quantizing every linear layer breaks it: recall
-            drops by half and scores hover around 0.3. The culprit is the FFN output of each layer
-            (<i>layer.N.output.dense</i>), so those layers stay in fp32 and the rest goes to int8. The ONNX export
-            script fails if int8 loses more than 0.5 F1 points against fp32.
+            To run on CPU, the model is quantized to dynamic int8: its weights go from 32-bit floating point numbers (fp32) to 8-bit integers, which makes it smaller and faster. Quantizing every linear layer breaks it: recall
+            drops by half and scores hover around 0.3. The culprit is the output of the FFN (the feed-forward network inside each layer of the model)
+            (<i>layer.N.output.dense</i>), so those layers stay in fp32 and the rest goes to int8. The script that exports to ONNX, an open model format that runs without PyTorch, fails if int8 loses more than 0.5 F1 points against fp32.
             <br><br>
 
             <b>The merge</b>
@@ -195,10 +194,10 @@ DATA_NASC   nascida em 03/07/1990          model</code></pre>
             A real corpus full of personal data would be exactly what the LGPD tells you to protect, so the PII-BR
             dataset is synthetic: 38 thousand sentences generated from templates across 8 domains (customer support,
             WhatsApp, e-mail, contracts, sign-up forms, tickets, logs and police reports). Since the generator inserts
-            every value, the annotation is correct by construction, and the whole dataset can be rebuilt from a seed.
+            every value, the annotation is correct by construction, and the whole dataset can be rebuilt from a seed, the number that initializes the random generator.
             <br><br>
             The risk with a synthetic dataset is that the model learns the templates instead of the task. That is why
-            evaluation uses three splits:
+            evaluation uses three splits, parts of the dataset set aside for testing:
          </p>
          <ol>
             <li><i>test</i>: the same templates as training, with new values. It is the most optimistic number.</li>
@@ -207,8 +206,7 @@ DATA_NASC   nascida em 03/07/1990          model</code></pre>
                to real use.</li>
          </ol>
          <p>
-            Training takes about 30 minutes on a free Kaggle T4 GPU (lr 5e-5, up to 4 epochs with early stopping,
-            batch 16, fp16). On my machine, which has no GPU, the same run would take around 16 hours.
+            Training takes about 30 minutes on a free T4 GPU from Kaggle, a data science platform that lends GPUs for free (learning rate 5e-5, up to 4 epochs, which are full passes over the dataset, with early stopping, which halts training once validation stops improving, batches of 16 examples, fp16). On my machine, which has no GPU, the same run would take around 16 hours.
          </p>
 
          <br>
@@ -243,18 +241,17 @@ Presidio (default, spaCy pt)         0.595      0.604    0.600</code></pre>
          <h2>The in-browser demo</h2>
 
          <p>
-            The plan was a Gradio demo on a free Hugging Face Space. In November 2026, Hugging Face started requiring a
+            The plan was a demo in Gradio, a Python library that builds a web interface for a model, on a free Space at Hugging Face, the service that hosts machine learning models and demos. In November 2026, Hugging Face started requiring a
             paid plan for Gradio and Docker Spaces, and only static Spaces stayed free. So the demo became a static
             page that runs everything in the browser.
             <br><br>
             The <i>pii_br</i> core uses only the Python standard library, so it runs on Pyodide (CPython compiled to
-            WebAssembly) without changes. The model was exported to ONNX in int8, at about 190 MB, and runs on
-            <i>onnxruntime-web</i>. WordPiece tokenization and window decoding are written in pure Python, in the same
+            WebAssembly) without changes. The model was exported to ONNX in int8, at about 190 MB, and runs on <i>onnxruntime-web</i>, the browser build of the ONNX runtime. WordPiece tokenization and window decoding are written in pure Python, in the same
             file the package uses outside the browser, so the demo and the library run the same code. Pyodide and
-            <i>onnxruntime-web</i> are pinned to exact versions with SRI, and the model is pinned by commit.
+            <i>onnxruntime-web</i> are pinned to exact versions with SRI (Subresource Integrity, a hash in the HTML that makes the browser reject the file if it changes), and the model is pinned by commit.
             <br><br>
             Text pasted into the demo never leaves the visitor's machine, because there is no server. The first visit
-            downloads about 200 MB (model and Pyodide), which stays in Cache Storage afterwards. While the model loads,
+            downloads about 200 MB (model and Pyodide), which stays in Cache Storage, the browser cache the page itself controls, afterwards. While the model loads,
             the page works with the rules only. A 1,000-character text takes about 2 s, because the static Space does
             not send the headers that would enable WebAssembly threads.
          </p>
@@ -283,7 +280,7 @@ masker.mask(texto, spans, "synthetic")  # Sou Gabriela Reis, CPF 609.746.327-83,
             The synthetic value is random and passes validation, so it may match the CPF or phone number of a real
             person. It is meant for test data. To publish a text, use <i>redact</i> or <i>pseudonym</i>.
             <br><br>
-            To run the project locally, the repository uses <i>mise</i> and <i>uv</i>:
+            To run the project locally, the repository uses <i>mise</i>, which installs tools at the right versions, and <i>uv</i>, a Python package manager:
          </p>
          <pre class="code-block"><code>mise install &amp;&amp; mise run setup                   # dependencies + pre-commit hook
 mise run dev                                     # Gradio app at http://127.0.0.1:7860
@@ -306,8 +303,7 @@ uv run python -m data_gen.generate --out data    # builds the dataset (reproduci
             nor license plates, cards, PIS or CNH (driver's license).
             <br><br>
             And it does not certify anonymization. Under art. 12 of the LGPD, anonymized data is data that cannot be
-            reversed by reasonable means, and masking entities does not remove quasi-identifiers such as job title,
-            neighborhood and dates. Use PII-BR to reduce risk, with human review where the text matters.
+            reversed by reasonable means, and masking entities does not remove quasi-identifiers, data that points to no one alone but does when combined, such as job title, neighborhood and dates. Use PII-BR to reduce risk, with human review where the text matters.
          </p>
 
          <br>

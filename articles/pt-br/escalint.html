@@ -38,7 +38,7 @@
             principais e contas diferentes.
             <br><br>
             Escrevi o <a href="https://github.com/brennocm/escalint">escalint</a>, uma ferramenta open source em Go,
-            para encontrar essas combinações. Ele lê um snapshot do IAM de uma ou mais contas AWS, avalia as políticas
+            para encontrar essas combinações. Ele lê um snapshot do IAM (uma cópia de todas as identidades e políticas num dado momento) de uma ou mais contas AWS, avalia as políticas
             como a AWS avalia, monta um grafo de quem pode agir como quem e desenha todos os caminhos que terminam em
             administrador, com a explicação de cada passo e o menor conjunto de mudanças que encontra para cortar esses
             caminhos.
@@ -47,6 +47,44 @@
             inteira no navegador.
          </p>
 
+         <h2>Conceitos</h2>
+
+         <p>
+            <b>IAM, principal e política</b>
+            <br>
+            <br> IAM (Identity and Access Management) é o serviço da AWS que decide quem pode fazer o quê. Principal
+            é quem faz a requisição: um usuário, uma role ou um serviço. Políticas são documentos JSON com
+            statements que permitem ou negam ações (<i>s3:GetObject</i>, <i>iam:PassRole</i>) sobre recursos, e cada
+            recurso é identificado por um ARN, o nome único dele na AWS. <i>AdministratorAccess</i> é a política
+            pronta que libera tudo.
+            <br>
+            <br>
+         </p>
+
+         <p>
+            <b>Role, trust policy e PassRole</b>
+            <br>
+            <br> Uma role é uma identidade sem senha que alguém assume para receber credenciais temporárias, e a
+            trust policy da role diz quem pode assumi-la. <i>iam:PassRole</i> permite entregar uma role a um
+            serviço, como uma função Lambda (código que a AWS executa sob demanda) ou uma instância EC2 (uma
+            máquina virtual). Quem cria uma função com uma role de admin e consegue rodar código nela passa a agir
+            como admin.
+            <br>
+            <br>
+         </p>
+
+         <p>
+            <b>Organizations, SCP, RCP e permissions boundary</b>
+            <br>
+            <br> Empresas costumam agrupar várias contas AWS no AWS Organizations, divididas em OUs (unidades
+            organizacionais). SCPs (service control policies) e RCPs (resource control policies) são aplicadas de
+            cima, na organização ou numa OU, e limitam o máximo que os principais e os recursos daquelas contas
+            podem fazer, mesmo que a política deles permita. Uma permissions boundary faz o mesmo para um usuário
+            ou role específico: a permissão efetiva é o que a boundary e as políticas de identidade permitem ao
+            mesmo tempo.
+         </p>
+
+         <br>
          <h2>As ferramentas que existem</h2>
 
          <p>
@@ -57,7 +95,7 @@
             escalada. O <a href="https://github.com/BishopFox/cloudfox">CloudFox</a>, da Bishop Fox, mapeia a
             superfície de ataque de uma conta a partir de credenciais comprometidas. O
             <a href="https://github.com/DataDog/stratus-red-team">Stratus Red Team</a>, da Datadog, emula técnicas
-            de ataque em cloud mapeadas ao MITRE ATT&amp;CK. Elas ganham suporte a serviços novos e a técnicas recém
+            de ataque em cloud mapeadas ao MITRE ATT&amp;CK, o catálogo público de técnicas de ataque. Elas ganham suporte a serviços novos e a técnicas recém
             publicadas pouco depois que eles aparecem.
             <br><br>
 
@@ -66,9 +104,8 @@
             Para quem defende e quer saber o acesso efetivo no IAM, as opções são mais fracas:
          </p>
          <ol>
-            <li>O <a href="https://github.com/prowler-cloud/prowler">Prowler</a> é o CSPM open source de referência
-               e cobre muita coisa: centenas de checagens de configuração em vários provedores (S3 público, security
-               groups abertos, criptografia, logging). As checagens de escalada olham uma política de cada vez,
+            <li>O <a href="https://github.com/prowler-cloud/prowler">Prowler</a> é o CSPM (cloud security posture management, ferramenta que audita a configuração de uma conta na nuvem) open source de referência
+               e cobre muita coisa: centenas de checagens de configuração em vários provedores (bucket S3 público, security groups, que são os firewalls das instâncias, abertos, criptografia, logging). As checagens de escalada olham uma política de cada vez,
                procurando combinações de ações perigosas, e não respondem a uma pergunta como "este principal,
                assumindo aquela role, chega a admin em dois passos?".</li>
             <li>O <a href="https://github.com/nccgroup/PMapper">PMapper</a>, da NCC Group, foi o primeiro a tratar
@@ -90,12 +127,11 @@
 
          <p>
             John Lambert, da Microsoft, tem uma frase conhecida: <i>"Defenders think in lists. Attackers think in
-            graphs. As long as this is true, attackers win."</i> O Active Directory passou por isso. O BloodHound
-            nasceu como ferramenta ofensiva e acabou adotado por times de defesa, porque um grafo de caminhos de ataque
+            graphs. As long as this is true, attackers win."</i> O Active Directory, o diretório de usuários e máquinas das redes Windows, passou por isso. O BloodHound, que desenha os caminhos de ataque dentro de um AD, nasceu como ferramenta ofensiva e acabou adotado por times de defesa, porque um grafo de caminhos de ataque
             mostra relações que uma lista de achados esconde.
             <br><br>
             IAM na AWS tem o mesmo formato. Numa lista aparece "a role X tem <i>iam:PassRole</i> em <i>*</i>", com
-            severidade média, no meio de outros duzentos itens. No grafo aparece "o usuário de CI pode criar uma
+            severidade média, no meio de outros duzentos itens. No grafo aparece "o usuário de CI (a automação que testa e publica o código) pode criar uma
             instância EC2 com a role Y, que pode anexar uma política a si mesma e vira admin da conta", com a
             sequência inteira e o lugar onde dá para cortá-la.
             <br><br>
@@ -129,9 +165,7 @@
             <b>Avaliação das políticas</b>
             <br><br>
             O núcleo é um avaliador que segue a lógica documentada da AWS: deny explícito em qualquer política, SCPs e
-            RCPs por nível de OU, permissions boundaries, políticas de identidade, trust policies e regras
-            cross-account, incluindo <i>NotAction</i>, <i>NotResource</i>, <i>NotPrincipal</i> e wildcards em ações e
-            ARNs. Cada <i>Allow</i> vem com um trace que diz qual statement decidiu. Condições que não dá para avaliar
+            RCPs por nível de OU, permissions boundaries, políticas de identidade, trust policies e regras cross-account, entre contas diferentes, incluindo <i>NotAction</i>, <i>NotResource</i>, <i>NotPrincipal</i> e wildcards (<i>*</i>) em ações e ARNs. Cada <i>Allow</i> vem com um trace que diz qual statement decidiu. Condições que não dá para avaliar
             estaticamente (MFA, IP de origem, horário) continuam no grafo: o passo é marcado como <i>conditional</i> e
             aparece tracejado.
             <br><br>
@@ -140,7 +174,7 @@
             <br><br>
             Os nós são principais (usuários, roles, grupos), mais um sumidouro por conta, o Tier 0, que representa
             admin efetivo. As arestas vêm de 39 regras: 30 caminhos de escalada (<i>EL-PE</i>), 6 erros de trust
-            (<i>EL-TR</i>, por exemplo OIDC do GitHub Actions sem condição em <i>sub</i>) e 3 diagnósticos de entrada
+            (<i>EL-TR</i>, por exemplo uma role que confia no OIDC do GitHub Actions, o login federado que deixa um workflow assumir a role sem chave guardada, mas sem condição em <i>sub</i>, o campo que diz qual repositório está pedindo, e aí qualquer repositório do GitHub consegue assumi-la) e 3 diagnósticos de entrada
             (<i>EL-PARSE</i>). Toda regra cita a documentação da AWS, o ID no pathfinding.cloud e as técnicas do MITRE
             ATT&amp;CK correspondentes. A versão atual cobre 33 dos 92 caminhos do catálogo.
             <br><br>
@@ -150,14 +184,14 @@
             Sobre o grafo, o escalint calcula os k menores caminhos de cada principal até o Tier 0, os tiers de
             privilégio, o raio de impacto (<i>blast radius</i>), ciclos de assume-role, choke points e um plano de
             correção guloso, isto é, uma sequência ordenada de mudanças que remove todos os caminhos. Para cada passo,
-            ele também diz quais eventos o CloudTrail registraria, ou se o passo é um ponto cego.
+            ele também diz quais eventos o CloudTrail, o log de auditoria das chamadas à API da AWS, registraria, ou se o passo é um ponto cego.
          </p>
 
          <br>
          <h2>A interface</h2>
 
          <p>
-            A UI é um app React em TypeScript estrito, com um renderer WebGL próprio, e vem embutida no binário. Ela
+            A UI é um app React em TypeScript estrito, com um renderer próprio em WebGL, a API de gráficos acelerados do navegador, e vem embutida no binário. Ela
             roda localmente com <i>escalint serve</i> (só em 127.0.0.1, com token de uso único) ou como um único
             arquivo HTML offline, gerado com <i>escalint report --html</i>. São nove visões:
          </p>
@@ -175,8 +209,7 @@
          <img src="../../img/articles/escalint/atlas-dark.png" alt="Visão Atlas do escalint: todos os principais da conta em um grafo WebGL">
          <p>
             Todo grafo tem uma tabela equivalente, a navegação funciona pelo teclado e as paletas são seguras para
-            daltônicos. O snapshot vem de uma conta que pode ter nomes e políticas hostis, então a UI usa CSP estrita e
-            nunca usa <i>innerHTML</i>. Para compartilhar um relatório, <i>--redact</i> troca todos os identificadores
+            daltônicos. O snapshot vem de uma conta que pode ter nomes e políticas hostis, então a UI usa CSP estrita (Content Security Policy, o cabeçalho que limita o que a página pode carregar e executar) e nunca usa <i>innerHTML</i>, que interpretaria um nome malicioso como HTML. Para compartilhar um relatório, <i>--redact</i> troca todos os identificadores
             por pseudônimos.
          </p>
          <img src="../../img/articles/escalint/fix-dark.png" alt="Visão Fix plan do escalint: mudanças ordenadas e os caminhos que restam após cada uma">
@@ -185,8 +218,7 @@
          <h2>Hands-on</h2>
 
          <p>
-            Os binários de release (Linux, macOS e Windows, amd64 e arm64) já trazem a UI embutida, são assinados com
-            cosign e têm atestado de proveniência do GitHub. Também há uma imagem distroless:
+            Os binários de release (Linux, macOS e Windows, amd64 e arm64) já trazem a UI embutida, são assinados com cosign, a ferramenta de assinatura do projeto Sigstore, e têm atestado de proveniência do GitHub, que prova de qual commit e de qual workflow saiu cada binário. Também há uma imagem de contêiner distroless, que traz só o binário, sem shell nem gerenciador de pacotes:
          </p>
          <pre class="code-block"><code># escolha a plataforma em https://github.com/brennocm/escalint/releases
 curl -sSLO https://github.com/brennocm/escalint/releases/download/v0.1.0/escalint_0.1.0_linux_amd64.tar.gz
@@ -236,7 +268,7 @@ arn:aws:iam::111111111111:role/tr002-ci-deploy (role, tier 3)
             O uso que mais me interessa é impedir que um caminho novo apareça sem ninguém perceber. O
             <i>escalint diff</i> compara dois snapshots e só falha com arestas, caminhos e achados adicionados. O
             repositório traz uma GitHub Action para um job diário: ela coleta com uma role só leitura via OIDC, compara
-            com o snapshot do dia anterior e envia o resultado em SARIF para o GitHub Code Scanning:
+            com o snapshot do dia anterior e envia o resultado em SARIF, o formato padrão de resultado de análise estática, para o GitHub Code Scanning, a aba de alertas de segurança do repositório:
          </p>
          <pre class="code-block"><code>escalint diff baseline.json snapshot.json --fail-on high
 escalint scan snapshot.json --format sarif --output escalint.sarif</code></pre>
@@ -260,9 +292,8 @@ escalint scan snapshot.json --format sarif --output escalint.sarif</code></pre>
          <h2>Limitações</h2>
 
          <p>
-            A v1 não modela session policies e session tags, políticas baseadas em recurso além da trust policy
-            (bucket policies do S3, key policies do KMS, Lambda, Secrets Manager), usuários root nem atribuições do
-            IAM Identity Center. Condições de requisição não são conhecidas estaticamente, então os passos afetados
+            A v1 não modela session policies e session tags (restrições e atributos passados no momento em que alguém assume uma role), políticas baseadas em recurso além da trust policy
+            (bucket policies do S3, o armazenamento de arquivos, key policies do KMS, o serviço de chaves, Lambda, Secrets Manager), o usuário root de cada conta nem as atribuições do IAM Identity Center, o login único da AWS. Condições de requisição não são conhecidas estaticamente, então os passos afetados
             ficam como <i>conditional</i>. A cobertura é de 33 dos 92 caminhos do pathfinding.cloud; a maioria dos que
             faltam passa uma role para outro serviço de computação e segue o mesmo molde das regras existentes. O
             inventário de recursos é regional, o plano de correção é guloso (pequeno, mas sem garantia de ser mínimo)
