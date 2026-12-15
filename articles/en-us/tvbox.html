@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../../assets/css/articles.css">
+   <link rel="stylesheet" href="../../assets/css/site.css">
+   <link rel="stylesheet" href="../../assets/css/post.css">
+   <link rel="icon" type="image/png" href="/img/home/favicon.png" />
+   <title>tvbox.</title>
+</head>
+
+<body>
+    <nav class="site-nav post-nav">
+        <p class="crumb"><a href="/index-en.html">brennocm</a><span aria-hidden="true">/</span><a href="/index-en.html#technical">articles</a><span aria-hidden="true">/</span><span aria-current="page">tvbox</span></p>
+        <p class="lang" aria-label="Language">
+            <a href="../pt-br/tvbox.html" lang="pt-BR">PT</a>
+            <span aria-hidden="true">/</span>
+            <a href="../en-us/tvbox.html" lang="en" aria-current="page">EN</a>
+        </p>
+    </nav>
+   <!-- Main Content -->
+   <main class="content">
+      <header class="article-header">
+         <h1>I set out to debloat a TV box and found a crypto miner</h1>
+         <p class="meta">
+            <time>Dec 15, 2026</time>
+         </p>
+      </header>
+      <section class="article-body">
+         <p>
+            I have a generic TV box, sold as a TX10 Pro, with an Allwinner H616. I use one app on it, and the plan was
+            to remove everything else so it would run lighter. Before disabling anything, I wanted to know what was
+            running. I found 17 packages signed with the same key that installed one another, a service talking to
+            servers in Singapore and a Monero miner ready to run.
+            <br><br>
+            The first session was long: an AI agent ran the commands over ADB and I approved each step. Two days later
+            I went through everything again, comparing the report with the actual command history and with the state
+            of the box. Part of what had been called a backdoor was test code from Android itself, and the "rollback"
+            script would have re-enabled the malware.
+         </p>
+
+         <h2>Concepts</h2>
+
+         <p>
+            <b>BadBox</b>
+            <br>
+            <br> Researchers use this name for a malware family that ships from the factory on cheap Android devices:
+            TV boxes, tablets, projectors. The device leaves the store with system apps that download other apps,
+            commit ad fraud, turn it into a residential proxy for third parties or mine cryptocurrency. Since the code
+            lives in the system image, a normal uninstall does not work.
+            <br>
+            <br>
+         </p>
+
+         <p>
+            <b>userdebug and test-keys</b>
+            <br>
+            <br> A consumer Android ships as a <i>user</i> build, signed with the vendor's private keys. A
+            <i>userdebug</i> build is an engineering build: it accepts <i>adb root</i> and sets
+            <i>ro.debuggable=1</i>. The <i>test-keys</i> are AOSP's public test keys. If the system was signed with
+            them, anyone can sign an APK that Android treats as a system app.
+            <br>
+            <br>
+         </p>
+
+         <p>
+            <b>disable-user</b>
+            <br>
+            <br> <i>pm disable-user --user 0 &lt;package&gt;</i> freezes an app without deleting anything. The state
+            is stored in <i>/data/system/users/0/package-restrictions.xml</i>, survives reboots and is undone with
+            <i>pm enable</i>. For system apps it is the safe path: uninstalling can break the boot and cannot be
+            undone without a reflash.
+         </p>
+
+         <br>
+         <h2>What the box exposed</h2>
+
+         <p>
+            A scan of the local network already showed two ports open to anyone: 5555 (ADB) and 14035, which
+            answered with a <i>&gt;&gt;&gt;</i> prompt. Inside, the profile was this:
+         </p>
+         <ol>
+            <li>ADB over TCP listening on <i>0.0.0.0:5555</i>, which is the only way to manage this box (its USB
+               port does not work for data);</li>
+            <li>a <i>userdebug</i> build with <i>test-keys</i> and <i>ro.debuggable=1</i>;</li>
+            <li><i>ro.crypto.state=unsupported</i>: storage is not encrypted;</li>
+            <li>the firmware claims to be "Android 11.1", but the SDK level is 29, which is Android 10. The kernel
+               is 4.9 and the image dates from August 2022;</li>
+            <li><i>/proc/meminfo</i> reports 64 GB of RAM. The box has less than 1 GB.</li>
+         </ol>
+
+         <br>
+         <h2>What was installed</h2>
+
+         <p>
+            The first sign was <i>com.androidsub.processes</i> using 91% of the CPU, with boot and "heartbeat"
+            receivers and two open ports. Grouping packages by signing certificate turned up a cluster of 17 apps
+            signed with the same key (<i>b4addb29…</i>), several of them holding system permissions such as
+            <i>INSTALL_PACKAGES</i>, <i>DELETE_PACKAGES</i>, <i>WRITE_SECURE_SETTINGS</i> and <i>REBOOT</i>. Some of
+            the names:
+         </p>
+         <ol>
+            <li><i>com.android.netservice</i> and <i>com.lssa.service</i>: installers, allowed to install and
+               remove packages;</li>
+            <li><i>com.soft.backup</i>: named like a backup tool, it worked as a dropper;</li>
+            <li><i>com.core.rss</i>: a foreground service keeping 10 to 20 TCP connections open at all times to VPSs
+               in Singapore (Alibaba/Tencent and BytePlus ranges). Its main class is
+               <i>com.example.szbxsdk.base.MyApp</i>;</li>
+            <li><i>com.google.android.platform.telemetry</i> and <i>com.google.android.providers.securelog</i>:
+               Google names, signed with the cluster's key;</li>
+            <li>the stock launcher, <i>com.droidlogic.mboxlauncher</i>, installed by <i>netservice</i>, packed
+               with the 360 Jiagu packer and full of ad caches.</li>
+         </ol>
+         <p>
+            Outside the apps, there were root-owned files in two places:
+         </p>
+         <pre class="code-block"><code>/data/local/tmp/aifd, meow19   static ELF packed with UPX
+/data/local/tmp/ppsdk1         TCP/UDP proxy (add_tcp_proxy, add_tcpudp_proxy)
+/data/local/tmp/gg.apk         "SystemService", com.n2.systemservice0644
+/data/adb/lolz28               full XMRig (RandomX, Monero)
+/data/adb/lolxdhaha            pty helper (/dev/ptmx)</code></pre>
+         <p>
+            Put together, the box had a proxy for third parties and a miner ready to run, the same behavior described
+            in the BadBox reports. I can't tell whether either of them ever ran.
+         </p>
+
+         <br>
+         <h2>Containment</h2>
+
+         <p>
+            The order was freeze first, delete later. The 17 cluster packages, the two fake "Google" apps and
+            <i>com.systemguard.android</i> went to <i>disable-user</i>. With that, <i>com.androidsub.processes</i>
+            died (from 91% to 0% CPU), its ports closed and the connections to Singapore dropped to zero. Only then
+            were the files in <i>/data/local/tmp</i> and <i>/data/adb</i> deleted. The box went through three power
+            cycles and nothing came back.
+            <br><br>
+            Then we swapped the launcher. The replacement is TV Launcher from F-Droid, plain Java and 1.1 MB. Before
+            installing it, we checked the v1, v2 and v3 signatures with <i>apksigner</i> and compared the hash of
+            the downloaded APK with the installed one. The swap followed a fixed order: set the new one as Home,
+            confirm it shows up on screen, and only then disable the old one. If the old launcher goes first, the
+            box can end up with no home screen, and the only way into it is over the network.
+            <br><br>
+            In the end, 34 packages were disabled: the malware, the old launcher and streaming apps I don't use. The
+            app I do use stayed on.
+         </p>
+
+         <br>
+         <h2>What the review corrected</h2>
+
+         <p>
+            The report from the first session was convincing and well formatted. In the review I read the command
+            history next to each claim, and four of them did not hold up.
+            <br><br>
+            <b>Port 14035 is not a backdoor</b>
+            <br><br>
+            Port 14035 came from the audio HAL process, and the code was in
+            <i>/vendor/lib/hw/sound_trigger.primary.cupid.so</i>, with the strings <i>"Zero models exist."</i> and
+            <i>"Bad command received: %s"</i>. Searching GitHub for those strings leads to AOSP, in
+            <i>hardware/libhardware/modules/soundtrigger/sound_trigger_hw.c</i>. It is the sound trigger stub, a fake
+            HAL that simulates voice command events for testing:
+         </p>
+         <pre class="code-block"><code>/* adb forward tcp:14035 tcp:14035
+ * telnet localhost 14035
+ * ls : Lists all models that have been loaded. */
+...
+self_info.sin_addr.s_addr = htonl(INADDR_ANY);
+self_info.sin_port = htons(14035);</code></pre>
+         <p>
+            The comment assumes access through <i>adb forward</i>, but the code binds to <i>INADDR_ANY</i>. On an
+            engineering build that ended up in a store, that exposes it to the whole network. The commands are
+            <i>ls</i>, <i>trig</i>, <i>update</i>, <i>clear</i> and <i>close</i>, and they only touch the stub's own
+            state, so nobody controls the box through it. Since <i>/vendor</i> is read-only, the port comes back on
+            every boot; an iptables rule handles it until the next reboot.
+            <br><br>
+            <b>The 64 GB don't explain the crashes</b>
+            <br><br>
+            The report treated the 64 GB <i>MemTotal</i> as corrupted kernel accounting and blamed it for the
+            crashes. The more likely reading is that the vendor faked the value, as cheap boxes often do, so the
+            system info screen shows a nice number. Before the session, the box did not crash. The crashes started
+            during the session, while the agent fired <i>dumpsys</i> calls back to back, each walking every package
+            on a machine with 970 MB, on top of cold reboots and a fresh <i>su</i> per command. The
+            <i>lowmemorykiller</i> logged <i>LOW_MEM_AND_THRASHING</i> in exactly that window. With the box back in
+            normal use the crashes stopped, and the reflash the report recommended for this reason is not needed.
+            <br><br>
+            <b>The "intruder's" key was mine</b>
+            <br><br>
+            The report said <i>/data/misc/adb/adb_keys</i> held a key from "a previous intruder with root".
+            Comparing the comment and the hash with the keys on my machines, both authorized keys were mine: one from
+            a manual test weeks earlier and one from the session itself.
+            <br><br>
+            <b>Not everything in "the rest of the cluster" was in the cluster</b>
+            <br><br>
+            Two TV apps listed as part of the malware don't carry the <i>b4addb29</i> signature. Disabling them
+            caused no harm, but the classification was wrong, and in a report that matters.
+         </p>
+
+         <br>
+         <h2>Mistakes made during the session</h2>
+
+         <p>
+            Three things went wrong during the first session, and none of them showed up in the final report.
+            <br><br>
+            Early on I said which app was the only one I used. It got disabled anyway, while an app with a similar
+            name that I don't use stayed on. This was fixed in the same session, but the agent acted before
+            confirming which of the two was mine.
+            <br><br>
+            After I warned that I could not lose network access, the agent set
+            <i>service.adb.tcp.port=127.0.0.1:5555</i> to "take ADB off the LAN". That value is not valid for the
+            property, and on the next <i>adbd</i> restart the box became unreachable until I turned ADB off and on
+            again from the TV's own menu. The script that did it, <i>_fin.sh</i>, was left in
+            <i>/data/local/tmp</i>.
+            <br><br>
+            <i>rollback-total.sh</i>, presented as the main rollback, re-enables the disabled packages in its "all"
+            mode, including <i>com.core.rss</i> and the rest of the cluster. <i>undo-tvbox.sh</i> does the same.
+            Anyone running either of them to "get back to normal" would re-enable the malware, because the previous
+            state they restore is the compromised box.
+         </p>
+
+         <br>
+         <h2>Two days later</h2>
+
+         <p>
+            In the review, the check inside the box ran as a single batch of read-only commands sent over stdin, so
+            it would not repeat the burst of commands that kept bringing the box down:
+         </p>
+         <pre class="code-block"><code>for p in com.core.rss com.androidsub.processes com.android.netservice ...; do
+  if pm list packages -d | grep -qx "package:$p"; then s=disabled
+  elif pm list packages | grep -qx "package:$p"; then s=ENABLED
+  else s=missing; fi
+  echo "  $s  $p"
+done
+ls -la /data/local/tmp /data/adb
+ps -A -o USER,PID,NAME | grep -iE 'lol|xmrig|aifd|meow|ppsdk|androidsub|core.rss'
+ss -tn state established | awk 'NR&gt;1{print $4}' | sed 's/:[0-9]*$//' | sort | uniq -c</code></pre>
+         <p>
+            The 22 malware and C2 packages were still disabled, <i>/data/adb</i> was empty, no suspicious process
+            was running and no new app had been installed since the cleanup. Outbound connections went to encrypted
+            DNS (Google, Cloudflare, Quad9) and to Google Play Services, none to Singapore. The box was stable, with
+            the new launcher and my app working.
+         </p>
+
+         <br>
+         <h2>Limitations</h2>
+
+         <p>
+            This is containment, and the box is still infected. The cluster's APKs are still on the box, only
+            frozen. A factory reset wipes <i>package-restrictions.xml</i>, and the ones that ship in the system image
+            start running again. The firmware is still <i>userdebug</i> with <i>test-keys</i> and no encryption, and
+            the 14035 stub comes back on every boot. Network ADB stays open, because without it there is no way to
+            manage the box. Removing all of that takes clean firmware, and finding a trustworthy build for this
+            model is hard.
+            <br><br>
+            What you can do is treat the box as an untrusted device: no personal accounts on it and, if possible, a
+            network separate from the rest of the house. The router also accepted UPnP port mappings without
+            authentication, which is worth turning off on any network with a device like this.
+         </p>
+
+         <br>
+         <h2>Final thoughts</h2>
+
+         <p>
+            Finding the malware took little effort: APK signatures, <i>ss</i>, <i>ps</i> and a look at
+            <i>/data/local/tmp</i> were enough. The mistakes came from judgment over a session that lasted hours:
+            calling a port a backdoor without reading the code that opens it, calling the owner's own key an
+            intruder's, not noticing that the pace of commands was crashing the box, and writing a rollback that
+            brings the malware back.
+            <br><br>
+            If I started over, I would do three things from the beginning: a read-only inventory before any change,
+            small batches with a verified reboot between them, and a list of what must never be touched (the owner's
+            app, network access and the packages the boot depends on). On an Android 15 emulator, a debloat done
+            without that list disabled <i>com.android.sdksandbox</i>, and <i>system_server</i> started crashing
+            every five seconds with "There should exactly one sdk sandbox package; found 0". That one is for another
+            post.
+         </p>
+      </section>
+   </main>
+   <br>
+   <footer>
+      <p>&copy; 20∞</p>
+   </footer>
+    <script src="../../assets/js/article-toc.js" defer></script>
+</body>
+
+</html>
