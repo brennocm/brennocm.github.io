@@ -24,23 +24,6 @@
         <h1>Brenno M.</h1>
         <p class="roles-line">Security Engineer, Information Security Researcher</p>
         <p class="intro-text">Sou um engenheiro de cibersegurança apaixonado por proteger a internet, sendo obcecado por encontrar vulnerabilidades e ajudar organizações a fortalecer suas defesas. Fora do trabalho, sou um grande admirador da literatura clássica, me tornando um leitor assíduo das obras ocidentais. Meus livros favoritos são: "A morte de Ivan Ilitch", "Os Sofrimentos do Jovem Werther", "Felicidade Conjugal" e "Dom Casmurro".</p>
-        <figure class="career-map" aria-label="Linha do tempo da carreira">
-        <ol class="cm-list">
-            <li><a class="cm-row cm-row--now" href="#xp-the-tor-project-operador-de-bridge-tor" aria-label="Operador de Bridge Tor, Tor Project: set 2026 – presente"><span class="cm-years">2026–hoje</span><span class="cm-what"><span class="cm-org">Tor Project</span><span class="cm-role">Operador de Bridge Tor</span></span></a></li>
-            <li><a class="cm-row cm-row--now" href="#xp-hackersonsteroids-pesquisador-de-seguran-a-ctf-p" aria-label="Pesquisador de Segurança &amp; CTF Player, hackersOnSteroids: ago 2026 – presente"><span class="cm-years">2026–hoje</span><span class="cm-what"><span class="cm-org">hackersOnSteroids</span><span class="cm-role">Pesquisador de Segurança &amp; CTF Player</span></span></a></li>
-            <li><a class="cm-row cm-row--now" href="#xp-serasa-experian-engenheiro-de-ciberseguran-a" aria-label="Engenheiro de Cibersegurança, Serasa Experian: jun 2025 – presente"><span class="cm-years">2025–hoje</span><span class="cm-what"><span class="cm-org">Serasa Experian</span><span class="cm-role">Engenheiro de Cibersegurança</span></span></a></li>
-            <li><a class="cm-row cm-row--now" href="#xp-lics-pesquisador-l-der-de-ciberseguran-a" aria-label="Pesquisador Líder de Cibersegurança, LICS: fev 2025 – dez 2026"><span class="cm-years">2025–2026</span><span class="cm-what"><span class="cm-org">LICS</span><span class="cm-role">Pesquisador Líder de Cibersegurança</span></span></a></li>
-            <li><a class="cm-row" href="#xp-darede-analista-de-defesa-cibern-tica-soc" aria-label="Analista de Defesa Cibernética | SOC, Darede: mai 2023 – dez 2024"><span class="cm-years">2023–2024</span><span class="cm-what"><span class="cm-org">Darede</span><span class="cm-role">Analista de Defesa Cibernética | SOC</span></span></a></li>
-            <li><a class="cm-row" href="#xp-lbu-pesquisador-de-seguran-a-web3" aria-label="Pesquisador de Segurança Web3, LBU: fev 2023 – dez 2023"><span class="cm-years">2023</span><span class="cm-what"><span class="cm-org">LBU</span><span class="cm-role">Pesquisador de Segurança Web3</span></span></a></li>
-            <li><a class="cm-row" href="#xp-funda-o-estudar-programa-multiplicadores-vendedo" aria-label="Programa &quot;Multiplicadores&quot; | Vendedor Voluntário, Fundação Estudar: mai 2022 – ago 2022"><span class="cm-years">2022</span><span class="cm-what"><span class="cm-org">Fundação Estudar</span><span class="cm-role">Programa &quot;Multiplicadores&quot; | Vendedor Voluntário</span></span></a></li>
-            <li><a class="cm-row cm-row--now" href="#xp-universidade-estadual-de-campinas-unicamp-tecn-l" aria-label="Tecnólogo em Análise e Desenvolvimento de Sistemas, UNICAMP: mar 2022 – jul 2027"><span class="cm-years">2022–2027</span><span class="cm-what"><span class="cm-org">UNICAMP</span><span class="cm-role">Tecnólogo em Análise e Desenvolvimento de Sistemas</span></span></a></li>
-            <li><a class="cm-row" href="#xp-universidade-estadual-de-campinas-unicamp-curso" aria-label="Curso Superior de Formação Interdisciplinar (ProFIS), ProFIS: mar 2020 – abr 2021"><span class="cm-years">2020–2021</span><span class="cm-what"><span class="cm-org">ProFIS</span><span class="cm-role">Curso Superior de Formação Interdisciplinar (ProFIS)</span></span></a></li>
-        </ol>
-        <figcaption>
-            <span class="cm-key">em andamento</span>
-            <span>Clique em uma experiência para ver os detalhes.</span>
-        </figcaption>
-    </figure>
     </header>
     <main class="cv">
 <section>
@@ -195,26 +178,6 @@
                 setTimeout(function () { btn.textContent = label; btn.classList.remove('is-done'); }, 1600);
             });
         });
-    })();
-
-    // marca no mapa a experiência que está na tela: a última cujo topo já passou de 1/3 da tela
-    (function () {
-        var roles = Array.prototype.slice.call(document.querySelectorAll('.role[id]'));
-        var rows = {};
-        document.querySelectorAll('.cm-row').forEach(function (r) { rows[r.getAttribute('href').slice(1)] = r; });
-        var current = null, queued = false;
-        function update() {
-            queued = false;
-            var line = window.innerHeight / 3, best = null;
-            roles.forEach(function (el) { if (el.getBoundingClientRect().top <= line) best = el.id; });
-            if (roles.length && roles[roles.length - 1].getBoundingClientRect().bottom < line) best = null;
-            if (best === current) return;
-            if (current && rows[current]) rows[current].classList.remove('is-current');
-            current = best;
-            if (current && rows[current]) rows[current].classList.add('is-current');
-        }
-        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-        update();
     })();
 </script>
 </body>
