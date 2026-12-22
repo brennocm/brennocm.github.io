@@ -144,3 +144,16 @@
     color: var(--ink);
     text-decoration-color: currentColor;
 }
+
+.disclosures {
+    border-top: 1px solid var(--rule);
+}
+
+.d-product {
+    padding: 0 0.4375rem;
+    border: 1px solid var(--chip-border);
+    border-radius: 4px;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}

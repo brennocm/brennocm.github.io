@@ -22,18 +22,16 @@
     <div class="layout">
     <header class="intro">
         <h1>Disclosures</h1>
-        <p class="intro-text">Vulnerabilidades que encontrei e reportei por divulgação coordenada, todas já corrigidas. Notas CVSS 4.0, datas e títulos vêm dos registros CVE publicados pelas CNAs.</p>
+        <p class="intro-text">Vulnerabilidades que encontrei e reportei por divulgação coordenada, todas já corrigidas, da mais crítica para a menos crítica. Notas CVSS 4.0, datas e títulos vêm dos registros CVE publicados pelas CNAs.</p>
         <p class="intro-links"><a href="about-me.html">Sobre</a></p>
     </header>
     <main>
-        <section class="d-group">
-            <h2>pretix</h2>
-            <p class="d-group-desc">Sistema de venda de ingressos · CNA: pretix GmbH</p>
-            <ol class="disclosures">
+        <ol class="disclosures">
             <li class="disclosure" id="cve-2026-148587">
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148587" target="_blank" rel="noopener">CVE-2026-148587</a>
                     <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N">Medium · 5.9</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Tokens OAuth continuavam ativos após desativar o usuário</h3>
                 <p class="d-desc">Desativar uma conta não revogava os tokens OAuth já emitidos para ela, que seguiam com acesso à API.</p>
@@ -44,16 +42,29 @@
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148588" target="_blank" rel="noopener">CVE-2026-148588</a>
                     <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N">Medium · 5.9</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Tokens OAuth com acesso a dados de outros organizadores</h3>
                 <p class="d-desc">O escopo de organizador escolhido na autorização de um app OAuth não era aplicado em todas as rotas, e o token alcançava dados de organizadores que não tinha recebido.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Publicado 10 dez 2026</time></span><span class="meta-item">Corrigido em 2026.10.1</span></p>
                 <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148588" target="_blank" rel="noopener">Registro CVE</a></p>
             </li>
+            <li class="disclosure" id="cve-2026-151339">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
+                    <span class="d-product" title="Extensão PluggableAuth · CNA: Wikimedia Foundation">MediaWiki</span>
+                </div>
+                <h3>Open redirect após o login</h3>
+                <p class="d-desc">Com <code>auth_for=img_auth</code>, o parâmetro <code>returntourl</code> aceitava qualquer URL: um link de login preparado mandava o usuário, já autenticado, para um site do atacante.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Publicado 16 dez 2026</time></span><span class="meta-item">Corrigido em PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
+                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">Registro CVE</a></p>
+            </li>
             <li class="disclosure" id="cve-2026-154256">
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE-2026-154256</a>
                     <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:U">Low · 2.1</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Segredo do pedido exposto no redirecionamento de pagamento</h3>
                 <p class="d-desc">Trocar um add-on deixava um pedido pago como pendente, e o redirecionamento de pagamento que vinha em seguida expunha o link secreto do pedido principal.</p>
@@ -64,6 +75,7 @@
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148668" target="_blank" rel="noopener">CVE-2026-148668</a>
                     <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 2.1</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Tokens só-leitura com acesso a tokens de criação de dispositivos</h3>
                 <p class="d-desc">Um token OAuth só de leitura conseguia ler os tokens de inicialização de dispositivos, que servem para registrar novos dispositivos.</p>
@@ -74,6 +86,7 @@
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148590" target="_blank" rel="noopener">CVE-2026-148590</a>
                     <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 2.1</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Checagem de permissão incompleta em exportações agendadas</h3>
                 <p class="d-desc">Correção incompleta de uma CVE anterior: deixar a lista de eventos em branco numa exportação agendada do organizador pulava a checagem de permissão por evento.</p>
@@ -84,6 +97,7 @@
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-131172" target="_blank" rel="noopener">CVE-2026-131172</a>
                     <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 1.3</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Exposição de e-mails de usuários do painel</h3>
                 <p class="d-desc">Os logs de gerenciamento de equipes permitiam descobrir o e-mail de usuários do painel administrativo.</p>
@@ -94,30 +108,14 @@
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148586" target="_blank" rel="noopener">CVE-2026-148586</a>
                     <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 1.2</span>
+                    <span class="d-product" title="Sistema de venda de ingressos · CNA: pretix GmbH">pretix</span>
                 </div>
                 <h3>Falta de checagem de permissão na prévia do check-in em lote</h3>
                 <p class="d-desc">A prévia da ação de check-in em lote não checava a permissão do usuário e mostrava dados de check-in que ele não deveria ver.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Publicado 10 dez 2026</time></span><span class="meta-item">Corrigido em 2026.10.1</span></p>
                 <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148586" target="_blank" rel="noopener">Registro CVE</a></p>
             </li>
-            </ol>
-        </section>
-        <section class="d-group">
-            <h2>MediaWiki</h2>
-            <p class="d-group-desc">Extensão PluggableAuth · CNA: Wikimedia Foundation</p>
-            <ol class="disclosures">
-            <li class="disclosure" id="cve-2026-151339">
-                <div class="d-head">
-                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
-                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
-                </div>
-                <h3>Open redirect após o login</h3>
-                <p class="d-desc">Com <code>auth_for=img_auth</code>, o parâmetro <code>returntourl</code> aceitava qualquer URL: um link de login preparado mandava o usuário, já autenticado, para um site do atacante.</p>
-                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Publicado 16 dez 2026</time></span><span class="meta-item">Corrigido em PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
-                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">Registro CVE</a></p>
-            </li>
-            </ol>
-        </section>
+        </ol>
     </main>
     </div>
 </div>
