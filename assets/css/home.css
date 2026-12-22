@@ -79,8 +79,8 @@
     transition: color 150ms var(--ease);
 }
 
-/* pontilhado entre o ID e o produto */
-.cves a::after {
+/* pontilhado entre o ID e o produto (só nos itens, não no título) */
+.cves li a::after {
     content: "";
     order: 1;
     flex: 1;
@@ -103,6 +103,20 @@
     letter-spacing: 0.02em;
 }
 
+/* nota CVSS 4.0, alinhada à direita; a cor diz a severidade */
+.cve-score {
+    order: 3;
+    min-width: 1.75rem;
+    font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.cve-score--medium { color: #c9a13b; }
+.cve-score--high { color: #f0883e; }
+.cve-score--critical { color: #f85149; }
+
 .cves a:hover,
 .cves a:focus-visible {
     color: var(--ink);
@@ -113,8 +127,8 @@
     color: var(--signal);
 }
 
-.cves a:hover::after,
-.cves a:focus-visible::after {
+.cves li a:hover::after,
+.cves li a:focus-visible::after {
     border-bottom-color: var(--ink-faint);
 }
 
