@@ -27,35 +27,9 @@
     </header>
     <main>
         <section class="d-group">
-            <h2>MediaWiki</h2>
-            <p class="d-group-desc">PluggableAuth extension · CNA: Wikimedia Foundation</p>
-            <ol class="disclosures">
-            <li class="disclosure" id="cve-2026-151339">
-                <div class="d-head">
-                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
-                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
-                </div>
-                <h3>Open redirect after login</h3>
-                <p class="d-desc">With <code>auth_for=img_auth</code>, the <code>returntourl</code> parameter accepted any URL: a crafted login link sent the freshly logged-in user to an attacker's site.</p>
-                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Published Dec 16, 2026</time></span><span class="meta-item">Fixed in PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
-                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE record</a></p>
-            </li>
-            </ol>
-        </section>
-        <section class="d-group">
             <h2>pretix</h2>
             <p class="d-group-desc">Ticketing system · CNA: pretix GmbH</p>
             <ol class="disclosures">
-            <li class="disclosure" id="cve-2026-154256">
-                <div class="d-head">
-                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE-2026-154256</a>
-                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:U">Low · 2.1</span>
-                </div>
-                <h3>Order secret exposed in the payment redirect</h3>
-                <p class="d-desc">Changing an add-on turned a paid order back into pending, and the payment redirect that followed exposed the secret link to the parent order.</p>
-                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-18">Published Dec 18, 2026</time></span><span class="meta-item">Fixed in 2026.10.2</span></p>
-                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261218-release-2026-10-2-adyen/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE record</a></p>
-            </li>
             <li class="disclosure" id="cve-2026-148587">
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148587" target="_blank" rel="noopener">CVE-2026-148587</a>
@@ -75,6 +49,16 @@
                 <p class="d-desc">The organizer scope chosen when authorizing an OAuth app was not enforced on every route, so the token reached data of organizers it was never granted.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
                 <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148588" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-154256">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE-2026-154256</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:U">Low · 2.1</span>
+                </div>
+                <h3>Order secret exposed in the payment redirect</h3>
+                <p class="d-desc">Changing an add-on turned a paid order back into pending, and the payment redirect that followed exposed the secret link to the parent order.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-18">Published Dec 18, 2026</time></span><span class="meta-item">Fixed in 2026.10.2</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261218-release-2026-10-2-adyen/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE record</a></p>
             </li>
             <li class="disclosure" id="cve-2026-148668">
                 <div class="d-head">
@@ -115,6 +99,22 @@
                 <p class="d-desc">The preview of the bulk check-in action did not check the user's permission and showed check-in data they should not see.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
                 <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148586" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            </ol>
+        </section>
+        <section class="d-group">
+            <h2>MediaWiki</h2>
+            <p class="d-group-desc">PluggableAuth extension · CNA: Wikimedia Foundation</p>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-151339">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
+                </div>
+                <h3>Open redirect after login</h3>
+                <p class="d-desc">With <code>auth_for=img_auth</code>, the <code>returntourl</code> parameter accepted any URL: a crafted login link sent the freshly logged-in user to an attacker's site.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Published Dec 16, 2026</time></span><span class="meta-item">Fixed in PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
+                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE record</a></p>
             </li>
             </ol>
         </section>

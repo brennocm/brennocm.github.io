@@ -27,35 +27,9 @@
     </header>
     <main>
         <section class="d-group">
-            <h2>MediaWiki</h2>
-            <p class="d-group-desc">Extensão PluggableAuth · CNA: Wikimedia Foundation</p>
-            <ol class="disclosures">
-            <li class="disclosure" id="cve-2026-151339">
-                <div class="d-head">
-                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
-                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
-                </div>
-                <h3>Open redirect após o login</h3>
-                <p class="d-desc">Com <code>auth_for=img_auth</code>, o parâmetro <code>returntourl</code> aceitava qualquer URL: um link de login preparado mandava o usuário, já autenticado, para um site do atacante.</p>
-                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Publicado 16 dez 2026</time></span><span class="meta-item">Corrigido em PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
-                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">Registro CVE</a></p>
-            </li>
-            </ol>
-        </section>
-        <section class="d-group">
             <h2>pretix</h2>
             <p class="d-group-desc">Sistema de venda de ingressos · CNA: pretix GmbH</p>
             <ol class="disclosures">
-            <li class="disclosure" id="cve-2026-154256">
-                <div class="d-head">
-                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE-2026-154256</a>
-                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:U">Low · 2.1</span>
-                </div>
-                <h3>Segredo do pedido exposto no redirecionamento de pagamento</h3>
-                <p class="d-desc">Trocar um add-on deixava um pedido pago como pendente, e o redirecionamento de pagamento que vinha em seguida expunha o link secreto do pedido principal.</p>
-                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-18">Publicado 18 dez 2026</time></span><span class="meta-item">Corrigido em 2026.10.2</span></p>
-                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261218-release-2026-10-2-adyen/" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">Registro CVE</a></p>
-            </li>
             <li class="disclosure" id="cve-2026-148587">
                 <div class="d-head">
                     <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148587" target="_blank" rel="noopener">CVE-2026-148587</a>
@@ -75,6 +49,16 @@
                 <p class="d-desc">O escopo de organizador escolhido na autorização de um app OAuth não era aplicado em todas as rotas, e o token alcançava dados de organizadores que não tinha recebido.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Publicado 10 dez 2026</time></span><span class="meta-item">Corrigido em 2026.10.1</span></p>
                 <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148588" target="_blank" rel="noopener">Registro CVE</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-154256">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE-2026-154256</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:U">Low · 2.1</span>
+                </div>
+                <h3>Segredo do pedido exposto no redirecionamento de pagamento</h3>
+                <p class="d-desc">Trocar um add-on deixava um pedido pago como pendente, e o redirecionamento de pagamento que vinha em seguida expunha o link secreto do pedido principal.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-18">Publicado 18 dez 2026</time></span><span class="meta-item">Corrigido em 2026.10.2</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261218-release-2026-10-2-adyen/" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">Registro CVE</a></p>
             </li>
             <li class="disclosure" id="cve-2026-148668">
                 <div class="d-head">
@@ -115,6 +99,22 @@
                 <p class="d-desc">A prévia da ação de check-in em lote não checava a permissão do usuário e mostrava dados de check-in que ele não deveria ver.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Publicado 10 dez 2026</time></span><span class="meta-item">Corrigido em 2026.10.1</span></p>
                 <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148586" target="_blank" rel="noopener">Registro CVE</a></p>
+            </li>
+            </ol>
+        </section>
+        <section class="d-group">
+            <h2>MediaWiki</h2>
+            <p class="d-group-desc">Extensão PluggableAuth · CNA: Wikimedia Foundation</p>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-151339">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
+                </div>
+                <h3>Open redirect após o login</h3>
+                <p class="d-desc">Com <code>auth_for=img_auth</code>, o parâmetro <code>returntourl</code> aceitava qualquer URL: um link de login preparado mandava o usuário, já autenticado, para um site do atacante.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Publicado 16 dez 2026</time></span><span class="meta-item">Corrigido em PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
+                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">Registro CVE</a></p>
             </li>
             </ol>
         </section>
