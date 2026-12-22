@@ -30,10 +30,18 @@
 
 .d-group-desc {
     margin: 0.25rem 0 0;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--rule);
     color: var(--ink-faint);
     font-size: var(--type-small);
+}
+
+/* pequeno "sobre" da organização, abaixo do nome */
+.d-group-about {
+    margin: 0.75rem 0 0;
+    padding: 0 0 1rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
 }
 
 .disclosures {
@@ -145,15 +153,3 @@
     text-decoration-color: currentColor;
 }
 
-.disclosures {
-    border-top: 1px solid var(--rule);
-}
-
-.d-product {
-    padding: 0 0.4375rem;
-    border: 1px solid var(--chip-border);
-    border-radius: 4px;
-    color: var(--ink-muted);
-    font-size: 0.75rem;
-    line-height: 1.5;
-}
