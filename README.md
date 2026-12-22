@@ -1,6 +1,6 @@
 # brennocm.github.io
 
-Source of [brennocm.github.io](https://brennocm.github.io): articles, certification reviews, projects and a few browser tools on information security. Every page exists in Portuguese and English.
+Source of [brennocm.com](https://brennocm.com) (served by GitHub Pages from this repository): articles, certification reviews, projects and a few browser tools on information security. Every page exists in Portuguese and English.
 
 The site is static HTML, CSS and JavaScript with no build step and no framework, published by GitHub Pages from the `main` branch.
 
