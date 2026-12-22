@@ -234,3 +234,17 @@
 .mail-btn.is-done {
     color: var(--signal);
 }
+
+.cv h2 .h2-more {
+    float: right;
+    margin-top: 0.3rem;
+    color: var(--ink-faint);
+    font-size: var(--type-small);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-decoration: none;
+}
+
+.cv h2 .h2-more:hover {
+    color: var(--ink);
+}

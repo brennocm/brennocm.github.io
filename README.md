@@ -12,6 +12,7 @@ The site is static HTML, CSS and JavaScript with no build step and no framework,
 | `articles/pt-br/`, `articles/en-us/` | 17 articles: write-ups, certification reviews (eJPT, CAP, CBP, CNSP, Security+, CCSP-AWS) and project deep dives |
 | `projects.html`, `projects-en.html` | Projects, each with a summary, screenshot and links |
 | `about-me.html`, `about-me-en.html` | About and résumé |
+| `disclosures.html`, `disclosures-en.html` | CVEs I reported, grouped by project, with CVSS 4.0 from the CVE records |
 | `tools/` | Browser tools that process everything locally |
 | `assets/`, `img/` | Styles, scripts and images |
 

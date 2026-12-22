@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/disclosures.css">
+    <link rel="icon" type="image/png" href="/img/home/favicon.png" />
+    <title>disclosures.</title>
+</head>
+<body>
+<div class="page">
+    <nav class="site-nav">
+        <p class="crumb"><a href="index-en.html">brennocm</a><span aria-hidden="true">/</span><span aria-current="page">disclosures</span></p>
+        <p class="lang" aria-label="Language">
+            <a href="disclosures.html" lang="pt-BR" >PT</a>
+            <span aria-hidden="true">/</span>
+            <a href="disclosures-en.html" lang="en" aria-current="page">EN</a>
+        </p>
+    </nav>
+    <div class="layout">
+    <header class="intro">
+        <h1>Disclosures</h1>
+        <p class="intro-text">Vulnerabilities I found and reported through coordinated disclosure, all of them fixed. CVSS 4.0 scores, dates and titles come from the CVE records published by the CNAs.</p>
+        <p class="intro-links"><a href="about-me-en.html">About</a></p>
+    </header>
+    <main>
+        <section class="d-group">
+            <h2>MediaWiki</h2>
+            <p class="d-group-desc">PluggableAuth extension · CNA: Wikimedia Foundation</p>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-151339">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE-2026-151339</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N">Medium · 5.1</span>
+                </div>
+                <h3>Open redirect after login</h3>
+                <p class="d-desc">With <code>auth_for=img_auth</code>, the <code>returntourl</code> parameter accepted any URL: a crafted login link sent the freshly logged-in user to an attacker's site.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Published Dec 16, 2026</time></span><span class="meta-item">Fixed in PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
+                <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            </ol>
+        </section>
+        <section class="d-group">
+            <h2>pretix</h2>
+            <p class="d-group-desc">Ticketing system · CNA: pretix GmbH</p>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-154256">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE-2026-154256</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:U">Low · 2.1</span>
+                </div>
+                <h3>Order secret exposed in the payment redirect</h3>
+                <p class="d-desc">Changing an add-on turned a paid order back into pending, and the payment redirect that followed exposed the secret link to the parent order.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-18">Published Dec 18, 2026</time></span><span class="meta-item">Fixed in 2026.10.2</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261218-release-2026-10-2-adyen/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154256" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-148587">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148587" target="_blank" rel="noopener">CVE-2026-148587</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N">Medium · 5.9</span>
+                </div>
+                <h3>OAuth tokens stayed active after the user was disabled</h3>
+                <p class="d-desc">Disabling an account did not revoke the OAuth tokens already issued to it, which kept their API access.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148587" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-148588">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148588" target="_blank" rel="noopener">CVE-2026-148588</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N">Medium · 5.9</span>
+                </div>
+                <h3>OAuth tokens reaching data of other organizers</h3>
+                <p class="d-desc">The organizer scope chosen when authorizing an OAuth app was not enforced on every route, so the token reached data of organizers it was never granted.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148588" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-148668">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148668" target="_blank" rel="noopener">CVE-2026-148668</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 2.1</span>
+                </div>
+                <h3>Read-only tokens with access to device creation tokens</h3>
+                <p class="d-desc">A read-only OAuth token could read device initialization tokens, which are used to register new devices.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148668" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-148590">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148590" target="_blank" rel="noopener">CVE-2026-148590</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 2.1</span>
+                </div>
+                <h3>Incomplete permission check in scheduled exports</h3>
+                <p class="d-desc">Incomplete fix of an earlier CVE: leaving the event list empty in a scheduled organizer export skipped the per-event permission check.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148590" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-131172">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-131172" target="_blank" rel="noopener">CVE-2026-131172</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 1.3</span>
+                </div>
+                <h3>Disclosure of backend users' e-mail addresses</h3>
+                <p class="d-desc">The team management logs could reveal the e-mail addresses of backend users.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-131172" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-148586">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-148586" target="_blank" rel="noopener">CVE-2026-148586</a>
+                    <span class="sev sev--low" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U">Low · 1.2</span>
+                </div>
+                <h3>Missing permission check on the bulk check-in preview</h3>
+                <p class="d-desc">The preview of the bulk check-in action did not check the user's permission and showed check-in data they should not see.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-10">Published Dec 10, 2026</time></span><span class="meta-item">Fixed in 2026.10.1</span></p>
+                <p class="d-links"><a href="https://pretix.eu/about/en/blog/20261210-release-2026-10-1/" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-148586" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            </ol>
+        </section>
+    </main>
+    </div>
+</div>
+</body>
+</html>

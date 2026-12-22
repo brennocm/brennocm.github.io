@@ -24,6 +24,12 @@
     height: 1.25rem;
 }
 
+.nav-links {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+}
+
 /* CVEs: lista discreta abaixo dos perfis, no formato de sumário (ID ···· produto) */
 
 .cves {
@@ -45,6 +51,15 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.cves h2 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cves h2 a:hover {
+    color: var(--ink);
 }
 
 .cves ul {
