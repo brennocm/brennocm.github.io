@@ -22,7 +22,7 @@
     <div class="layout">
     <header class="intro">
         <h1>Disclosures</h1>
-        <p class="intro-text">Vulnerabilities I found and reported through coordinated disclosure, all of them fixed, grouped by project and most severe first. CVSS 4.0 scores, dates and titles come from the CVE records published by the CNAs.</p>
+        <p class="intro-text">Vulnerabilities I found and reported through coordinated disclosure, all of them fixed, grouped by project and most severe first. CVSS 4.0 scores (3.1 for Velociraptor), dates and titles come from the CVE records published by the CNAs.</p>
         <p class="intro-links"><a href="about-me-en.html">About</a></p>
     </header>
     <main>
@@ -127,6 +127,38 @@
                 <p class="d-desc">With <code>auth_for=img_auth</code>, the <code>returntourl</code> parameter accepted any URL: a crafted login link sent the freshly logged-in user to an attacker's site.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Published Dec 16, 2026</time></span><span class="meta-item">Fixed in PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
                 <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            </ol>
+        </section>
+        <section class="d-group" id="velociraptor">
+            <header class="d-org">
+                <div class="d-org-top">
+                    <h2>Velociraptor</h2>
+                    <a class="d-org-site" href="https://www.velociraptor-docs.org/" target="_blank" rel="noopener">velociraptor-docs.org <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="d-org-meta">Digital forensics and incident response<span aria-hidden="true"> · </span>CNA · Rapid7</p>
+                <p class="d-org-about">Open-source digital forensics and incident response platform maintained by Rapid7. Security teams use Velociraptor to query, collect and monitor data on many machines at once, with a query language of its own, VQL.</p>
+            </header>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-155410">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-155410" target="_blank" rel="noopener">CVE-2026-155410</a>
+                    <span class="sev sev--medium" title="CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N">Medium · 4.3</span>
+                </div>
+                <h3>Server-side requests without the network permission (SSRF)</h3>
+                <p class="d-desc">The <code>starl()</code> function did not check permissions: a user without <code>NETWORK</code>, such as an analyst, could make the server send HTTP requests and read the responses.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-28">Published Dec 28, 2026</time></span><span class="meta-item">Fixed in 0.77.6</span></p>
+                <p class="d-links"><a href="https://www.velociraptor-docs.org/announcements/advisories/v0.77/cve-2026-155410/" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-155410" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-155411">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-155411" target="_blank" rel="noopener">CVE-2026-155411</a>
+                    <span class="sev sev--medium" title="CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N">Medium · 4.3</span>
+                </div>
+                <h3>Queries and logs of other organizations exposed</h3>
+                <p class="d-desc">The <code>trace()</code> function did not check permissions: any user able to run VQL could read recent queries and server logs from every organization on the server.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-28">Published Dec 28, 2026</time></span><span class="meta-item">Fixed in 0.77.6</span></p>
+                <p class="d-links"><a href="https://www.velociraptor-docs.org/announcements/advisories/v0.77/cve-2026-155411/" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-155411" target="_blank" rel="noopener">CVE record</a></p>
             </li>
             </ol>
         </section>

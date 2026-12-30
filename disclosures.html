@@ -22,7 +22,7 @@
     <div class="layout">
     <header class="intro">
         <h1>Pesquisa</h1>
-        <p class="intro-text">Vulnerabilidades que encontrei e reportei por divulgação coordenada, todas já corrigidas, agrupadas por projeto e da mais crítica para a menos crítica. Notas CVSS 4.0, datas e títulos vêm dos registros CVE publicados pelas CNAs.</p>
+        <p class="intro-text">Vulnerabilidades que encontrei e reportei por divulgação coordenada, todas já corrigidas, agrupadas por projeto e da mais crítica para a menos crítica. Notas CVSS 4.0 (3.1 no Velociraptor), datas e títulos vêm dos registros CVE publicados pelas CNAs.</p>
         <p class="intro-links"><a href="about-me.html">Sobre</a></p>
     </header>
     <main>
@@ -127,6 +127,38 @@
                 <p class="d-desc">Com <code>auth_for=img_auth</code>, o parâmetro <code>returntourl</code> aceitava qualquer URL: um link de login preparado mandava o usuário, já autenticado, para um site do atacante.</p>
                 <p class="d-meta"><span class="meta-item"><time datetime="2026-12-16">Publicado 16 dez 2026</time></span><span class="meta-item">Corrigido em PluggableAuth 7.6.3</span><span class="meta-item">CWE-601</span></p>
                 <p class="d-links"><a href="https://phabricator.wikimedia.org/T447070" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151339" target="_blank" rel="noopener">Registro CVE</a></p>
+            </li>
+            </ol>
+        </section>
+        <section class="d-group" id="velociraptor">
+            <header class="d-org">
+                <div class="d-org-top">
+                    <h2>Velociraptor</h2>
+                    <a class="d-org-site" href="https://www.velociraptor-docs.org/" target="_blank" rel="noopener">velociraptor-docs.org <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="d-org-meta">Forense digital e resposta a incidentes<span aria-hidden="true"> · </span>CNA · Rapid7</p>
+                <p class="d-org-about">Plataforma de código aberto para forense digital e resposta a incidentes, mantida pela Rapid7. Equipes de segurança usam o Velociraptor para consultar, coletar e monitorar dados de muitas máquinas ao mesmo tempo, com uma linguagem de consulta própria, a VQL.</p>
+            </header>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-155410">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-155410" target="_blank" rel="noopener">CVE-2026-155410</a>
+                    <span class="sev sev--medium" title="CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N">Medium · 4.3</span>
+                </div>
+                <h3>Requisições pelo servidor sem a permissão de rede (SSRF)</h3>
+                <p class="d-desc">A função <code>starl()</code> não verificava permissões: um usuário sem <code>NETWORK</code>, como um analista, conseguia fazer o servidor enviar requisições HTTP e ler as respostas.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-28">Publicado 28 dez 2026</time></span><span class="meta-item">Corrigido em 0.77.6</span></p>
+                <p class="d-links"><a href="https://www.velociraptor-docs.org/announcements/advisories/v0.77/cve-2026-155410/" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-155410" target="_blank" rel="noopener">Registro CVE</a></p>
+            </li>
+            <li class="disclosure" id="cve-2026-155411">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-155411" target="_blank" rel="noopener">CVE-2026-155411</a>
+                    <span class="sev sev--medium" title="CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N">Medium · 4.3</span>
+                </div>
+                <h3>Exposição de consultas e logs de outras organizações</h3>
+                <p class="d-desc">A função <code>trace()</code> não verificava permissões: qualquer usuário capaz de rodar VQL conseguia ler consultas recentes e logs do servidor de todas as organizações.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-12-28">Publicado 28 dez 2026</time></span><span class="meta-item">Corrigido em 0.77.6</span></p>
+                <p class="d-links"><a href="https://www.velociraptor-docs.org/announcements/advisories/v0.77/cve-2026-155411/" target="_blank" rel="noopener">Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-155411" target="_blank" rel="noopener">Registro CVE</a></p>
             </li>
             </ol>
         </section>
