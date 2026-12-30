@@ -18,7 +18,7 @@
 }
 
 .d-group + .d-group {
-    margin-top: 3.5rem;
+    margin-top: 4.5rem;
 }
 
 /* cabeçalho da organização: plano, como os títulos do Sobre (linha fina embaixo do nome) */
@@ -59,33 +59,47 @@
 
 .d-org-about {
     margin: 0.375rem 0 0;
-    padding-bottom: 0.25rem;
-    color: var(--ink-muted);
+    color: var(--ink-faint);
+    font-size: var(--type-small);
     text-wrap: pretty;
 }
 
 .disclosures {
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     padding: 0;
-    border-top: 1px solid var(--rule);
     list-style: none;
 }
 
+/* CVE em duas colunas, como as datas da home: o número à esquerda e o texto
+   recuado, para a lista não se confundir com o cabeçalho do projeto */
 .disclosure {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    padding: 1.5rem 0;
     scroll-margin-top: 1.5rem;
+}
+
+.disclosure > * {
+    grid-column: 2;
+}
+
+.disclosure + .disclosure {
+    border-top: 1px solid var(--rule);
 }
 
 .disclosure:target h3 {
     color: var(--signal);
 }
 
-.d-head {
+.disclosure > .d-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.75rem;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-top: 0.125rem;
 }
 
 .d-id {
@@ -125,7 +139,7 @@
 .sev--critical::before { background: #f85149; }
 
 .disclosure h3 {
-    margin: 0.375rem 0 0;
+    margin: 0;
     font-size: var(--type-title);
     font-weight: 600;
     line-height: 1.35;
@@ -174,3 +188,33 @@
     text-decoration-color: currentColor;
 }
 
+/* tela estreita: uma coluna, com a lista recuada por uma linha fina */
+@media (max-width: 560px) {
+    .disclosures {
+        padding-left: 1rem;
+        border-left: 1px solid var(--rule);
+    }
+
+    .disclosure {
+        display: block;
+    }
+
+    .disclosure:first-child {
+        padding-top: 0.25rem;
+    }
+
+    .disclosure:last-child {
+        padding-bottom: 0.25rem;
+    }
+
+    .disclosure > .d-head {
+        flex-flow: row wrap;
+        align-items: baseline;
+        gap: 0.25rem 0.75rem;
+        padding-top: 0;
+    }
+
+    .disclosure h3 {
+        margin-top: 0.375rem;
+    }
+}
