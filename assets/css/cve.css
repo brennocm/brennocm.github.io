@@ -1,0 +1,29 @@
+/* Ficha das páginas de CVE. O resto vem de articles.css e post.css. */
+
+.cve-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 1.75rem 0 2rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+
+.cve-facts dt {
+    color: var(--ink-faint);
+    font-size: 0.8125rem;
+}
+
+.cve-facts dd {
+    margin: 0.125rem 0 0;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* No celular o número da CVE não cabe ao lado do idioma; ele já aparece sob o título. */
+@media (max-width: 480px) {
+    .crumb > :nth-last-child(-n+2) {
+        display: none;
+    }
+}

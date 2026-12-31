@@ -35,13 +35,6 @@
 .cves {
     max-width: 17rem;
     margin: 2rem 0 0;
-    opacity: 0.55;
-    transition: opacity 200ms var(--ease);
-}
-
-.cves:hover,
-.cves:focus-within {
-    opacity: 1;
 }
 
 .cves h2 {

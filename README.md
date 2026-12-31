@@ -9,10 +9,11 @@ The site is static HTML, CSS and JavaScript with no build step and no framework,
 | Path | What it is |
 | --- | --- |
 | `index.html`, `index-pt.html` | Home page with the article list |
-| `articles/pt-br/`, `articles/en-us/` | 17 articles: write-ups, certification reviews (eJPT, CAP, CBP, CNSP, Security+, CCSP-AWS) and project deep dives |
+| `articles/pt-br/`, `articles/en-us/` | 15 articles, 6 certification reviews (eJPT, CAP, CBP, CNSP, Security+, CCSP-AWS), 42 CTF write-ups and career guides |
 | `projects.html`, `projects-pt.html` | Projects, each with a summary, screenshot and links |
 | `about-me.html`, `about-me-pt.html` | About and résumé |
 | `disclosures.html`, `disclosures-pt.html` | CVEs I reported, grouped by project, with CVSS 4.0 (3.1 for Velociraptor) from the CVE records |
+| `cve/` | One page per CVE: cause, impact and fix |
 | `tools/` | Browser tools that process everything locally |
 | `assets/`, `img/` | Styles, scripts and images |
 | `sitemap.xml`, `robots.txt` | For search engines |
