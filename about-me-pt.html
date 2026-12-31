@@ -153,14 +153,26 @@
 <h2>Contato</h2>
 <div class="mail">
     <span class="mail-prompt" aria-hidden="true">~$</span>
-    <a class="mail-link" href="mailto:contact@brennocm.com" aria-label="contact@brennocm.com">contact@brennocm.com</a>
-    <button type="button" class="mail-btn" data-mail="contact@brennocm.com" data-copied="copiado">copiar</button>
+    <a class="mail-link" data-u="tcatnoc" data-d="moc.mconnerb">Ative o JavaScript para ver o endereço</a>
+    <button type="button" class="mail-btn" data-copied="copiado">copiar</button>
 </div>
 </section>
     </main>
     </div>
 </div>
 <script>
+    // contato: o endereço não fica no HTML, para não ser coletado por robôs de spam
+    (function () {
+        var link = document.querySelector('.mail-link');
+        if (!link) return;
+        var mail = [link.dataset.u, link.dataset.d].map(function (s) {
+            return s.split('').reverse().join('');
+        }).join(String.fromCharCode(64));
+        link.textContent = mail;
+        link.href = 'mail' + 'to:' + mail;
+        link.setAttribute('aria-label', mail);
+    })();
+
     // contato: ao passar o mouse, o e-mail "decifra" da esquerda para a direita
     (function () {
         var link = document.querySelector('.mail-link');
@@ -190,7 +202,7 @@
         if (!btn || !navigator.clipboard) { if (btn) btn.hidden = true; return; }
         var label = btn.textContent;
         btn.addEventListener('click', function () {
-            navigator.clipboard.writeText(btn.dataset.mail).then(function () {
+            navigator.clipboard.writeText(document.querySelector('.mail-link').getAttribute('aria-label')).then(function () {
                 btn.textContent = btn.dataset.copied;
                 btn.classList.add('is-done');
                 setTimeout(function () { btn.textContent = label; btn.classList.remove('is-done'); }, 1600);
