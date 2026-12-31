@@ -26,6 +26,28 @@
         <p class="intro-links"><a href="about-me-en.html">About</a></p>
     </header>
     <main>
+        <section class="d-group" id="ntfy">
+            <header class="d-org">
+                <div class="d-org-top">
+                    <h2>ntfy</h2>
+                    <a class="d-org-site" href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy.sh <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="d-org-meta">Push notifications<span aria-hidden="true"> · </span>CNA · VulnCheck</p>
+                <p class="d-org-about">Open-source service for sending push notifications to phones and desktops through plain HTTP requests, on the public server or a self-hosted one.</p>
+            </header>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-138048">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-138048" target="_blank" rel="noopener">CVE-2026-138048</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N">Medium · 6.9</span>
+                </div>
+                <h3>Server-side requests to attacker-chosen hosts (SSRF)</h3>
+                <p class="d-desc">The Web Push endpoint allow-list accepted <code>#</code> or <code>?</code> inside the host: a crafted endpoint passed validation and made the server send POST requests to another host, with no login.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-11-27">Published Nov 27, 2026</time></span><span class="meta-item">Fixed in 2.38.3</span><span class="meta-item">CWE-918</span><span class="meta-item">Shared credit</span></p>
+                <p class="d-links"><a href="https://docs.ntfy.sh/releases/#ntfy-server-v2383" target="_blank" rel="noopener">Release notes</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-138048" target="_blank" rel="noopener">CVE record</a></p>
+            </li>
+            </ol>
+        </section>
         <section class="d-group" id="pretix">
             <header class="d-org">
                 <div class="d-org-top">

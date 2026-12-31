@@ -26,6 +26,28 @@
         <p class="intro-links"><a href="about-me.html">Sobre</a></p>
     </header>
     <main>
+        <section class="d-group" id="ntfy">
+            <header class="d-org">
+                <div class="d-org-top">
+                    <h2>ntfy</h2>
+                    <a class="d-org-site" href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy.sh <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="d-org-meta">Notificações push<span aria-hidden="true"> · </span>CNA · VulnCheck</p>
+                <p class="d-org-about">Serviço de código aberto para enviar notificações push ao celular e ao computador por requisições HTTP simples, com servidor público ou hospedado pelo próprio usuário.</p>
+            </header>
+            <ol class="disclosures">
+            <li class="disclosure" id="cve-2026-138048">
+                <div class="d-head">
+                    <a class="d-id" href="https://www.cve.org/CVERecord?id=CVE-2026-138048" target="_blank" rel="noopener">CVE-2026-138048</a>
+                    <span class="sev sev--medium" title="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N">Medium · 6.9</span>
+                </div>
+                <h3>Requisições do servidor para hosts escolhidos pelo atacante (SSRF)</h3>
+                <p class="d-desc">A lista de endereços permitidos do Web Push aceitava <code>#</code> ou <code>?</code> no meio do host: um endpoint preparado passava na validação e fazia o servidor enviar requisições POST a outro host, sem login.</p>
+                <p class="d-meta"><span class="meta-item"><time datetime="2026-11-27">Publicado 27 nov 2026</time></span><span class="meta-item">Corrigido em 2.38.3</span><span class="meta-item">CWE-918</span><span class="meta-item">Crédito compartilhado</span></p>
+                <p class="d-links"><a href="https://docs.ntfy.sh/releases/#ntfy-server-v2383" target="_blank" rel="noopener">Notas da versão</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-138048" target="_blank" rel="noopener">Registro CVE</a></p>
+            </li>
+            </ol>
+        </section>
         <section class="d-group" id="pretix">
             <header class="d-org">
                 <div class="d-org-top">
