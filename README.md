@@ -8,13 +8,16 @@ The site is static HTML, CSS and JavaScript with no build step and no framework,
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `index-en.html` | Home page with the article list |
+| `index.html`, `index-pt.html` | Home page with the article list |
 | `articles/pt-br/`, `articles/en-us/` | 17 articles: write-ups, certification reviews (eJPT, CAP, CBP, CNSP, Security+, CCSP-AWS) and project deep dives |
-| `projects.html`, `projects-en.html` | Projects, each with a summary, screenshot and links |
-| `about-me.html`, `about-me-en.html` | About and résumé |
-| `disclosures.html`, `disclosures-en.html` | CVEs I reported, grouped by project, with CVSS 4.0 (3.1 for Velociraptor) from the CVE records |
+| `projects.html`, `projects-pt.html` | Projects, each with a summary, screenshot and links |
+| `about-me.html`, `about-me-pt.html` | About and résumé |
+| `disclosures.html`, `disclosures-pt.html` | CVEs I reported, grouped by project, with CVSS 4.0 (3.1 for Velociraptor) from the CVE records |
 | `tools/` | Browser tools that process everything locally |
 | `assets/`, `img/` | Styles, scripts and images |
+| `sitemap.xml`, `robots.txt` | For search engines |
+
+English is the default language: `page.html` is in English and `page-pt.html` in Portuguese. The old `page-en.html` addresses only redirect. A new page needs its own title, description, canonical and `hreflang` tags (copy them from a similar page) and an entry in `sitemap.xml`.
 
 ### Tools
 

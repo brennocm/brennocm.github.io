@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-br" data-theme="dark" data-lang="pt-BR">
+<html lang="en-US" data-theme="dark" data-lang="en-US">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>safecheck.</title>
+    <title>SafeCheck: password strength checker | brennocm</title>
+    <link rel="canonical" href="https://brennocm.com/tools/safecheck.html">
+    <link rel="alternate" hreflang="en" href="https://brennocm.com/tools/safecheck.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/tools/safecheck-pt.html">
+    <link rel="alternate" hreflang="x-default" href="https://brennocm.com/tools/safecheck.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="brennocm">
+    <meta property="og:title" content="SafeCheck: password strength checker">
+    <meta property="og:description" content="Analyze your password strength and entropy with detailed technical feedback. 100% local processing - your password never leaves the browser.">
+    <meta property="og:url" content="https://brennocm.com/tools/safecheck.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://brennocm.com/img/og.png">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="description"
-        content="Analise a força e entropia da sua senha com feedback técnico detalhado. 100% processamento local - sua senha nunca sai do navegador.">
+        content="Analyze your password strength and entropy with detailed technical feedback. 100% local processing - your password never leaves the browser.">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
@@ -22,16 +34,16 @@
     <!-- Header -->
     <header class="header">
         <nav class="breadcrumb">
-            <a href="../index.html">
+            <a href="/">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M19 12H5M12 19l-7-7 7-7" />
                 </svg>
-                <span>Voltar</span>
+                <span>Back</span>
             </a>
         </nav>
         <div class="header-controls">
             <div class="language-toggle">
-                <a href="safecheck.html" class="active" title="Português (Brasil)">
+                <a href="safecheck-pt.html" title="Português (Brasil)">
                     <svg viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg">
                         <rect width="72" height="48" fill="#009c3b" />
                         <polygon points="36,4 68,24 36,44 4,24" fill="#ffdf00" />
@@ -44,7 +56,7 @@
                         <circle cx="42" cy="28" r="0.6" fill="#fff" />
                     </svg>
                 </a>
-                <a href="safecheck-en.html" title="English (US)">
+                <a href="safecheck.html" class="active" title="English (US)">
                     <svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
                         <rect width="36" height="24" fill="#fff" />
                         <rect width="36" height="1.85" y="0" fill="#b22234" />
@@ -71,7 +83,7 @@
                 </svg>
                 SafeCheck
             </h1>
-            <p>Analise a força e entropia da sua senha com feedback técnico detalhado</p>
+            <p>Analyze your password strength and entropy with detailed technical feedback</p>
 
             <!-- Privacy Badge -->
             <div class="privacy-badge">
@@ -79,7 +91,7 @@
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     <path d="M9 12l2 2 4-4" />
                 </svg>
-                <span>Sua senha nunca sai do seu navegador. O processamento é 100% local.</span>
+                <span>Your password never leaves your browser. Processing is 100% local.</span>
             </div>
         </div>
 
@@ -91,12 +103,12 @@
                         <path
                             d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
                     </svg>
-                    <span>Digite sua senha para análise</span>
+                    <span>Enter your password for analysis</span>
                 </label>
                 <div class="password-input-wrapper">
-                    <input type="password" id="passwordInput" class="password-input" placeholder="Digite uma senha..."
+                    <input type="password" id="passwordInput" class="password-input" placeholder="Type a password..."
                         autocomplete="off" spellcheck="false">
-                    <button type="button" id="toggleVisibility" class="toggle-visibility" aria-label="Mostrar senha">
+                    <button type="button" id="toggleVisibility" class="toggle-visibility" aria-label="Show password">
                         <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                             <circle cx="12" cy="12" r="3" />
@@ -121,8 +133,8 @@
                     <div class="gauge-center"></div>
                 </div>
                 <div class="gauge-labels">
-                    <span>Fraca</span>
-                    <span>Forte</span>
+                    <span>Weak</span>
+                    <span>Strong</span>
                 </div>
                 <div class="strength-label" id="strengthLabel">-</div>
                 <div class="strength-score" id="strengthScore"></div>
@@ -139,12 +151,11 @@
                             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                         </svg>
                     </div>
-                    <span class="result-card-title">Entropia</span>
+                    <span class="result-card-title">Entropy</span>
                 </div>
                 <div class="result-card-content">
                     <div class="entropy-value" id="entropyValue">0 <span>bits</span></div>
-                    <p class="entropy-description" id="entropyDesc">Quanto maior a entropia, mais difícil de adivinhar.
-                    </p>
+                    <p class="entropy-description" id="entropyDesc">The higher the entropy, the harder to guess.</p>
                 </div>
             </div>
 
@@ -157,7 +168,7 @@
                             <polyline points="12 6 12 12 16 14" />
                         </svg>
                     </div>
-                    <span class="result-card-title">Tempo de Quebra</span>
+                    <span class="result-card-title">Crack Time</span>
                 </div>
                 <div class="result-card-content">
                     <div class="crack-time-list" id="crackTimeList">
@@ -178,7 +189,7 @@
                 </div>
                 <div class="result-card-content">
                     <div class="feedback-list" id="feedbackList">
-                        <p class="no-feedback">Nenhuma sugestão - senha parece boa!</p>
+                        <p class="no-feedback">No suggestions - password looks good!</p>
                     </div>
                 </div>
             </div>
@@ -186,7 +197,7 @@
 
         <!-- Guide Section -->
         <section class="guide-section">
-            <h2 class="guide-title">Guia de Segurança de Senhas</h2>
+            <h2 class="guide-title">Password Security Guide</h2>
 
             <div class="guide-card">
                 <h3>
@@ -194,12 +205,12 @@
                         <circle cx="12" cy="12" r="10" />
                         <path d="M12 16v-4M12 8h.01" />
                     </svg>
-                    O que é Entropia?
+                    What is Entropy?
                 </h3>
                 <p>
-                    Entropia é uma medida matemática da aleatoriedade de uma senha, expressa em bits.
-                    Cada bit adicional dobra o número de tentativas necessárias para um atacante
-                    adivinhar a senha por força bruta.
+                    Entropy is a mathematical measure of password randomness, expressed in bits.
+                    Each additional bit doubles the number of attempts needed for an attacker
+                    to brute-force guess the password.
                 </p>
             </div>
 
@@ -209,14 +220,14 @@
                         <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
                         <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
-                    Níveis de Entropia
+                    Entropy Levels
                 </h3>
                 <ul>
-                    <li>&lt; 28 bits: Muito fraca - pode ser quebrada instantaneamente</li>
-                    <li>28-35 bits: Fraca - vulnerável a ataques básicos</li>
-                    <li>36-59 bits: Razoável - resistente a ataques online</li>
-                    <li>60-127 bits: Forte - segura para maioria dos usos</li>
-                    <li>128+ bits: Muito forte - praticamente impossível de quebrar</li>
+                    <li>&lt; 28 bits: Very weak - can be cracked instantly</li>
+                    <li>28-35 bits: Weak - vulnerable to basic attacks</li>
+                    <li>36-59 bits: Fair - resistant to online attacks</li>
+                    <li>60-127 bits: Strong - secure for most uses</li>
+                    <li>128+ bits: Very strong - practically impossible to crack</li>
                 </ul>
             </div>
 
@@ -226,14 +237,14 @@
                         <polygon
                             points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                     </svg>
-                    Dicas para Senhas Fortes
+                    Tips for Strong Passwords
                 </h3>
                 <ul>
-                    <li>Use frases em vez de palavras únicas (ex: "café-gelado-segunda-feira")</li>
-                    <li>Evite informações pessoais como datas de nascimento ou nomes</li>
-                    <li>Não reutilize senhas entre diferentes serviços</li>
-                    <li>Considere usar um gerenciador de senhas</li>
-                    <li>Ative autenticação de dois fatores quando disponível</li>
+                    <li>Use phrases instead of single words (e.g., "cold-coffee-monday-morning")</li>
+                    <li>Avoid personal information like birthdays or names</li>
+                    <li>Never reuse passwords across different services</li>
+                    <li>Consider using a password manager</li>
+                    <li>Enable two-factor authentication when available</li>
                 </ul>
             </div>
         </section>

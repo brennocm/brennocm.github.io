@@ -9,12 +9,26 @@
    <link rel="stylesheet" href="../../../../assets/css/site.css">
    <link rel="stylesheet" href="../../../../assets/css/post.css">
    <link rel="icon" type="image/png" href="/img/home/favicon.png" />
-   <title>startup.</title>
+   <title>Startup (TryHackMe) write-up | brennocm</title>
+   <meta name="description" content="Startup uses a writable FTP directory mapped to the web (PHP web shell upload), analysis of a pcap to recover a password, and escalation via a script…">
+   <link rel="canonical" href="https://brennocm.com/articles/en-us/writeups/tryhackme/startup.html">
+   <link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/writeups/tryhackme/startup.html">
+   <link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/writeups/tryhackme/startup.html">
+   <link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/writeups/tryhackme/startup.html">
+   <meta property="og:type" content="article">
+   <meta property="og:site_name" content="brennocm">
+   <meta property="og:title" content="Startup (TryHackMe) write-up">
+   <meta property="og:description" content="Startup uses a writable FTP directory mapped to the web (PHP web shell upload), analysis of a pcap to recover a password, and escalation via a script…">
+   <meta property="og:url" content="https://brennocm.com/articles/en-us/writeups/tryhackme/startup.html">
+   <meta property="og:locale" content="en_US">
+   <meta property="og:image" content="https://brennocm.com/img/og.png">
+   <meta name="twitter:card" content="summary_large_image">
+   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Startup (TryHackMe) write-up", "description": "Startup uses a writable FTP directory mapped to the web (PHP web shell upload), analysis of a pcap to recover a password, and escalation via a script…", "url": "https://brennocm.com/articles/en-us/writeups/tryhackme/startup.html", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://brennocm.com/#person", "name": "Brenno Miranda", "alternateName": "brennocm", "url": "https://brennocm.com/"}}</script>
 </head>
 
 <body>
     <nav class="site-nav post-nav">
-        <p class="crumb"><a href="/index-en.html">brennocm</a><span aria-hidden="true">/</span><a href="/index-en.html#writeups">write-ups</a><span aria-hidden="true">/</span><a href="/index-en.html#writeups">tryhackme</a><span aria-hidden="true">/</span><span aria-current="page">startup</span></p>
+        <p class="crumb"><a href="/">brennocm</a><span aria-hidden="true">/</span><a href="/#writeups">write-ups</a><span aria-hidden="true">/</span><a href="/#writeups">tryhackme</a><span aria-hidden="true">/</span><span aria-current="page">startup</span></p>
         <p class="lang" aria-label="Language">
             <a href="../../../pt-br/writeups/tryhackme/startup.html" lang="pt-BR">PT</a>
             <span aria-hidden="true">/</span>

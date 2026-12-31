@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="icon" type="image/png" href="/img/home/favicon.png" />
+    <title>Brenno Miranda (brennocm) | Segurança ofensiva e CVEs</title>
+    <meta name="description" content="Engenheiro de cibersegurança. CVEs publicadas, artigos sobre Android, nuvem e privacidade, reviews de certificações e write-ups de Hack The Box e TryHackMe.">
+    <link rel="canonical" href="https://brennocm.com/index-pt.html">
+    <link rel="alternate" hreflang="en" href="https://brennocm.com/">
+    <link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/index-pt.html">
+    <link rel="alternate" hreflang="x-default" href="https://brennocm.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="brennocm">
+    <meta property="og:title" content="Brenno Miranda (brennocm) | Segurança ofensiva e CVEs">
+    <meta property="og:description" content="Engenheiro de cibersegurança. CVEs publicadas, artigos sobre Android, nuvem e privacidade, reviews de certificações e write-ups de Hack The Box e TryHackMe.">
+    <meta property="og:url" content="https://brennocm.com/index-pt.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:image" content="https://brennocm.com/img/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://brennocm.com/#website", "name": "brennocm", "url": "https://brennocm.com/", "inLanguage": ["en", "pt-BR"], "publisher": {"@id": "https://brennocm.com/#person"}}, {"@type": "Person", "@id": "https://brennocm.com/#person", "name": "Brenno Miranda", "alternateName": "brennocm", "url": "https://brennocm.com/", "jobTitle": "Engenheiro de cibersegurança", "sameAs": ["https://github.com/brennocm", "https://www.linkedin.com/in/brennocm/", "https://huggingface.co/brennocm", "https://app.hackthebox.com/public/users/1394828", "https://tryhackme.com/p/brennocm"]}]}</script>
+</head>
+
+<body>
+    <div class="page">
+        <nav class="site-nav">
+            <p class="nav-links"><a href="about-me-pt.html">Sobre</a><a href="disclosures-pt.html">Pesquisa</a></p>
+            <p class="lang" aria-label="Idioma">
+                <a href="index-pt.html" lang="pt-BR" aria-current="page">PT</a>
+                <span aria-hidden="true">/</span>
+                <a href="/" lang="en">EN</a>
+            </p>
+        </nav>
+
+        <div class="layout">
+        <header class="intro">
+            <h1><a href="https://youtu.be/OtUgra5BtwI?si=fY86QZqPCy_Cxb6B&amp;amp;t=0" target="_blank" rel="noopener" data-text="Brenno M.">Brenno M.</a></h1>
+            <p class="intro-text">Engenheiro de cibersegurança apaixonado por tornar a internet um lugar mais seguro.</p>
+            <nav class="profiles" aria-label="Perfis">
+                <!-- Ícones: Font Awesome Free (CC BY 4.0) e Simple Icons (CC0) -->
+                <a href="https://www.linkedin.com/in/brennocm/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M196.3 512h-92.9V212.9h92.9zm-46.5-339.9c-29.7 0-53.8-24.6-53.8-54.3c0-14.3 5.7-27.9 15.8-38s23.8-15.8 38-15.8s27.9 5.7 38 15.8s15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3M543.9 512h-92.7V366.4c0-34.7-.7-79.2-48.3-79.2c-48.3 0-55.7 37.7-55.7 76.7V512h-92.8V212.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3c94 0 111.3 61.9 111.3 142.3V512z"/></svg></a>
+                <a href="http://github.com/brennocm" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M280.5 426.5c-66-8-112.5-55.5-112.5-117c0-25 9-52 24-70c-6.5-16.5-5.5-51.5 2-66c20-2.5 47 8 63 22.5c19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22c7 13.5 8 48.5 1.5 65.5c16 19 24.5 44.5 24.5 70.5c0 61.5-46.5 108-113.5 116.5c17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C505 523.5 576 433 576 321c0-141.5-115-257-256.5-257S64 179.5 64 321c0 111 70.5 203 165.5 237.5c13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5c-33 0-52.5-18-66.5-51.5c-5.5-13.5-11.5-21.5-23-23c-6-.5-8-3-8-6c0-6 10-10.5 20-10.5c14.5 0 27 9 40 27.5c10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></a>
+                <a href="https://huggingface.co/brennocm" title="Hugging Face" aria-label="Hugging Face"><svg viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M318.8 72.2c130 0 235.4 105.8 235.4 236.3c0 17.7-1.9 35-5.6 51.7c-1.4 6.5-3.1 12.8-5.1 19.1c6.5-.6 13 .6 18.7 3.5c12.6 6.5 20.2 21.7 18.2 35.7c-.7 4.9-2.4 9.4-4.8 13.5c5.2 4.2 9 10.1 10.8 17.1c1.4 5.5 2.9 17.1-4.8 28.9c5.8 9.2 6.6 20.6 2.2 30.6c-6.2 14.1-21.7 25.3-51.7 37.3c-32.5 13-67.1 21.9-102.3 21.9c-32 0-55.9-8.9-71-26.4c-13 2.2-26.3 3.4-40 3.4c-12.7 0-25.2-1-37.3-2.9c-15.1 17.2-38.8 25.9-70.6 25.9c-35.1 0-70-9-102.4-21.9c-30-12-45.5-23.1-51.7-37.3c-4.4-9.9-3.6-21.4 2.2-30.6c-7.7-11.9-6.3-23.4-4.8-28.9c1.8-7 5.7-12.9 10.8-17.1q-3.75-6.15-4.8-13.5c-1.5-10.4 2-20.7 9.7-29.2C76 382.6 85 379 94.1 379.1c-1.9-6.1-3.6-12.4-5-18.7c-3.7-16.7-5.7-34-5.7-51.8c0-130.5 105.4-236.3 235.4-236.3zM149.5 375c-13-8.2-22.1-3.6-19 13.4s57.2 58.2 52 67.2c-5.2 8.8-23.5-10.1-23.8-10.5c0 0-58.2-53.1-70.8-39.3s9.6 25.4 41.3 44.7s34.2 24.4 29.7 31.7s-74.5-52-81.1-26.8c-6.5 25.1 71.4 32.4 66.7 49.8c-4.8 17.4-54.9-32.8-65.2-13.3c-10.3 19.6 70.8 42.6 71.4 42.7c26.2 6.8 92.6 21.3 115.9-12.9c16.7-24.6 15.6-43.1-7.4-66.1s-36.3-56.7-36.3-56.7c0-.2-5-19.5-16.3-17.8c-11.4 1.8-19.7 31 4.1 48.9s-4.7 30-13.9 13.3c-9.2-16.8-34.2-59.9-47.1-68.2zm360.6 13.4c3.1-17-6.1-21.6-19-13.4c-13 8.3-37.9 51.4-47.1 68.2s-37.7 4.6-13.9-13.3s15.4-47.1 4.1-48.9s-16.3 17.8-16.3 17.8c-.1.2-13.4 33.7-36.3 56.7s-24.1 41.5-7.4 66.1c23.2 34.2 89.7 19.7 115.9 12.9c1.5-.4 81.6-23.3 71.4-42.7c-10.3-19.5-60.4 30.6-65.3 13.3c-4.8-17.3 73.2-24.6 66.7-49.8c-6.6-25.1-76.6 34.1-81.1 26.8s-2-12.4 29.7-31.7s54-30.9 41.3-44.7S482 445 482 445c-.4.4-18.6 19.3-23.8 10.5c-5.3-8.9 48.9-50.1 52-67.2zM318.8 96.6c-116.6 0-211.1 94.9-211.1 211.9c0 17.1 2 33.8 5.8 49.7c0-.1.1-.1.2-.2c6.1-7.4 14.9-11.4 24.7-11.4c17.7 0 31.1 11.9 41.5 24.9c6.8-9.4 17.1-15 27.9-15c20.7 0 33.2 18.1 37.9 34.3c2.3 5.5 13.6 30.5 30.4 47.4c25.7 25.8 32.2 52.4 19.4 80.9c16 1.8 32.8 1.7 49.2-.3c-12.5-28.4-6-54.9 19.6-80.6c16.9-16.9 28.1-41.9 30.5-47.4c4.7-16.2 17.2-34.3 37.9-34.3c10.9 0 21.2 5.6 27.9 15c10.4-13 23.8-24.9 41.5-24.9c8.7 0 16.6 3.1 22.5 8.9c5-22 6.4-45.8 4.1-68.7C517.9 179.9 428 96.5 318.7 96.5zm1.5 234.2c43.6 0 79-42 79-14.5c0 27.4-19.2 80.9-78.8 80.9c-19.2 0-34.2-5.5-45.8-13.9c-23.2-19.4-33.4-48.2-33.4-66.9c0-27.4 35.4 14.5 79 14.5zm-13.3 25c-8.2 2.4-15.5 6.8-21.5 12.6c22 12.8 50.4 12.9 71.7-1.3c-5.5-4.9-12-8.7-19.1-11c-5.1-1.6-10.4 15.8-16 15.8c-5.2 0-10.3-17.6-15.1-16.2zm-127.9-76.3c-10.9 0-19.8-8.9-19.8-19.8s8.9-19.8 19.8-19.8s19.8 8.9 19.8 19.8s-8.9 19.8-19.8 19.8m282.4 0c-10.9 0-19.8-8.9-19.8-19.8s8.9-19.8 19.8-19.8s19.8 8.9 19.8 19.8s-8.9 19.8-19.8 19.8m-244-55.4c7.9-14.9 26.3-20.5 41.1-12.6s20.4 26.4 12.6 41.2c-3.7 7-15.5-4.4-22.4-1.9c-7.7 2.7-10.8 18.7-18.6 14.6c-14.8-7.9-20.4-26.4-12.6-41.2zm164.4-12.6c14.8-7.9 33.2-2.3 41.1 12.6s2.2 33.3-12.6 41.2c-7.8 4.2-10.9-11.8-18.7-14.6c-6.9-2.4-18.7 9-22.4 1.9c-7.9-14.9-2.2-33.3 12.6-41.2z"/></svg></a>
+                <a href="https://app.hackthebox.com/public/users/1394828" title="HackTheBox" aria-label="HackTheBox"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m22.51 6.457l.001-.013a.9.9 0 0 0-.271-.638l-.027-.024q-.028-.025-.057-.048q-.03-.022-.06-.04l-.029-.02l-9.61-5.547a.89.89 0 0 0-.922.004L1.933 5.674l-.03.02l-.023.014l-.02.015a1 1 0 0 0-.147.134l-.003.003a.9.9 0 0 0-.221.584v.014l-.001.027v11.07c0 .328.18.63.469.784l9.599 5.542l.023.011a1 1 0 0 0 .166.07l.04.01l.072.015l.035.006a.8.8 0 0 0 .216 0q.018-.002.035-.006l.072-.014l.04-.012l.064-.022a1 1 0 0 0 .102-.047l.023-.011l9.599-5.542a.89.89 0 0 0 .469-.784V6.478zM5.255 6.082l6.537-3.774a.42.42 0 0 1 .418 0l6.537 3.774a.418.418 0 0 1 0 .725l-6.537 3.774a.42.42 0 0 1-.418 0L5.254 6.807a.418.418 0 0 1 0-.725m5.614 14.345a.417.417 0 0 1-.626.361l-6.524-3.766a.42.42 0 0 1-.209-.361V9.127a.417.417 0 0 1 .626-.361l6.524 3.766a.42.42 0 0 1 .209.362zm9.623-3.766a.42.42 0 0 1-.209.36l-6.524 3.767a.417.417 0 0 1-.626-.36v-7.533c0-.15.08-.287.209-.362l6.524-3.766a.417.417 0 0 1 .626.36z"/></svg></a>
+                <a href="https://tryhackme.com/p/brennocm" title="TryHackMe" aria-label="TryHackMe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.705 0C7.54 0 4.902 2.285 4.349 5.291a4.525 4.525 0 0 0-4.107 4.5a4.525 4.525 0 0 0 4.52 4.52h6.761a.625.625 0 1 0 0-1.25H4.761a3.273 3.273 0 0 1-3.27-3.27A3.273 3.273 0 0 1 6.59 7.08a.625.625 0 0 0 .7-1.035a4.5 4.5 0 0 0-1.68-.69a5.22 5.22 0 0 1 5.096-4.104a5.22 5.22 0 0 1 5.174 4.57a5 5 0 0 0-.488.305a.625.625 0 1 0 .731 1.013a3.25 3.25 0 0 1 1.912-.616a3.28 3.28 0 0 1 3.203 2.61a.625.625 0 0 0 1.225-.251a4.53 4.53 0 0 0-4.428-3.61a4.5 4.5 0 0 0-.958.105C16.556 2.328 13.9 0 10.705 0m5.192 10.64a.9.9 0 0 0-.462.108a.9.9 0 0 0-.313.29a1.3 1.3 0 0 0-.175.427a2.4 2.4 0 0 0-.054.514q0 .271.054.517q.055.246.175.43a.9.9 0 0 0 .313.297q.19.11.462.11q.27 0 .46-.11a.9.9 0 0 0 .309-.296q.12-.185.173-.431q.054-.246.054-.517q0-.27-.054-.514a1.3 1.3 0 0 0-.173-.426a.9.9 0 0 0-.309-.291a.9.9 0 0 0-.46-.108m6.486 0a.9.9 0 0 0-.462.108a.9.9 0 0 0-.313.29a1.3 1.3 0 0 0-.175.427a2.4 2.4 0 0 0-.053.514q0 .271.053.517q.055.246.175.43a.9.9 0 0 0 .313.297q.19.11.462.11q.27 0 .46-.11a.9.9 0 0 0 .31-.296q.117-.185.172-.431t.054-.517q0-.27-.054-.514a1.3 1.3 0 0 0-.173-.426a.9.9 0 0 0-.308-.291a.9.9 0 0 0-.461-.108m-8.537.068l-.84.618l.313.43l.476-.368v1.877h.603v-2.557zm6.486 0l-.841.618l.314.43l.477-.368v1.877h.603v-2.557zm-4.435.445q.119 0 .193.084q.074.085.114.21q.039.125.054.269a2.5 2.5 0 0 1 0 .533q-.015.145-.054.27a.6.6 0 0 1-.114.21a.24.24 0 0 1-.193.085a.25.25 0 0 1-.195-.086a.6.6 0 0 1-.118-.209a1.3 1.3 0 0 1-.056-.27a2.7 2.7 0 0 1 0-.533q.015-.144.056-.27a.6.6 0 0 1 .118-.209a.25.25 0 0 1 .195-.084m6.486 0q.12 0 .193.084q.074.085.114.21t.054.269a2.5 2.5 0 0 1 0 .533q-.014.145-.054.27a.6.6 0 0 1-.114.21a.24.24 0 0 1-.193.085a.25.25 0 0 1-.195-.086a.6.6 0 0 1-.117-.209a1.3 1.3 0 0 1-.056-.27a2.6 2.6 0 0 1 0-.533q.014-.144.056-.27a.6.6 0 0 1 .117-.209a.25.25 0 0 1 .195-.084m-2.191 3.51a.93.93 0 0 0-.463.109a.9.9 0 0 0-.312.291q-.12.182-.175.426a2.4 2.4 0 0 0-.054.514q0 .27.054.516t.175.432a.9.9 0 0 0 .312.296a.9.9 0 0 0 .463.11q.27 0 .46-.11a.9.9 0 0 0 .308-.296a1.3 1.3 0 0 0 .174-.432q.054-.245.054-.516q0-.27-.054-.514a1.3 1.3 0 0 0-.174-.426a.9.9 0 0 0-.309-.291a.9.9 0 0 0-.46-.108zm-6.402.07l-.841.617l.314.43l.476-.369v1.878h.604v-2.557zm2.125 0l-.841.617l.314.43l.477-.369v1.878h.603v-2.557zm2.116 0l-.84.617l.313.43l.477-.369v1.878h.603v-2.557zm2.16.443q.12 0 .194.085a.6.6 0 0 1 .114.21q.04.124.053.269a2.6 2.6 0 0 1 0 .532a1.3 1.3 0 0 1-.053.27a.6.6 0 0 1-.114.21a.24.24 0 0 1-.193.085a.25.25 0 0 1-.196-.085a.6.6 0 0 1-.117-.21a1.3 1.3 0 0 1-.056-.27a2.6 2.6 0 0 1 0-.532q.014-.145.056-.27a.6.6 0 0 1 .117-.209a.25.25 0 0 1 .196-.085zm-6.729 3.073a.7.7 0 0 0-.335.078a.66.66 0 0 0-.227.211a.9.9 0 0 0-.127.31q-.04.177-.04.373c0 .196.013.256.04.375a.9.9 0 0 0 .127.313a.65.65 0 0 0 .227.215q.138.08.335.08a.66.66 0 0 0 .334-.08a.65.65 0 0 0 .225-.215q.086-.135.125-.313a2 2 0 0 0 .04-.375q0-.195-.04-.373a.9.9 0 0 0-.125-.31a.66.66 0 0 0-.225-.21a.7.7 0 0 0-.334-.08zm3.086 0a.7.7 0 0 0-.336.078a.66.66 0 0 0-.226.211a.9.9 0 0 0-.127.31a1.7 1.7 0 0 0-.04.373q0 .197.04.375a.9.9 0 0 0 .127.313q.088.135.226.215q.14.08.336.08a.66.66 0 0 0 .334-.08a.65.65 0 0 0 .224-.215q.087-.135.126-.313a1.75 1.75 0 0 0 0-.748a1 1 0 0 0-.126-.31a.66.66 0 0 0-.224-.21a.7.7 0 0 0-.334-.08zm5.108 0a.7.7 0 0 0-.336.078a.66.66 0 0 0-.226.211a.9.9 0 0 0-.127.31q-.04.177-.04.373c0 .196.013.256.04.375a.9.9 0 0 0 .127.313q.087.135.226.215q.14.08.336.08t.334-.08a.65.65 0 0 0 .224-.215q.087-.135.126-.313a2 2 0 0 0 .04-.375q0-.195-.04-.373a1 1 0 0 0-.126-.31a.66.66 0 0 0-.224-.21a.7.7 0 0 0-.334-.08zm-6.658.05l-.61.448l.227.311l.346-.266v1.362h.438v-1.856zm3.068 0l-.61.448l.227.311l.346-.266v1.362h.438v-1.856zm5.108 0l-.611.448l.228.311l.346-.266v1.362h.438v-1.856zm-9.712.322q.087 0 .14.062a.4.4 0 0 1 .083.151a1 1 0 0 1 .04.196a2 2 0 0 1 0 .386a1 1 0 0 1-.04.197a.4.4 0 0 1-.083.152a.18.18 0 0 1-.14.061a.18.18 0 0 1-.141-.06a.4.4 0 0 1-.085-.153a1 1 0 0 1-.041-.197a2 2 0 0 1 0-.386a1 1 0 0 1 .04-.196a.4.4 0 0 1 .086-.151a.18.18 0 0 1 .141-.062m3.086 0q.086 0 .14.062a.4.4 0 0 1 .082.151a1 1 0 0 1 .04.196a2 2 0 0 1 0 .386a1 1 0 0 1-.04.197a.4.4 0 0 1-.082.152a.18.18 0 0 1-.14.061a.18.18 0 0 1-.141-.06a.4.4 0 0 1-.086-.153a1 1 0 0 1-.04-.197a2 2 0 0 1-.011-.195q0-.086.01-.191a1 1 0 0 1 .041-.196a.4.4 0 0 1 .086-.151a.18.18 0 0 1 .141-.062m5.108 0q.087 0 .14.062a.4.4 0 0 1 .082.151a1 1 0 0 1 .04.196a2 2 0 0 1 0 .386a1 1 0 0 1-.04.197a.4.4 0 0 1-.082.152a.18.18 0 0 1-.14.061a.18.18 0 0 1-.142-.06a.4.4 0 0 1-.085-.153a1 1 0 0 1-.04-.197a2 2 0 0 1-.011-.195q0-.086.01-.191a1 1 0 0 1 .04-.196a.5.5 0 0 1 .086-.151a.18.18 0 0 1 .142-.062m-1.684 1.814a.7.7 0 0 0-.336.079a.66.66 0 0 0-.227.21a.9.9 0 0 0-.127.31a1.7 1.7 0 0 0 0 .748a1 1 0 0 0 .127.314q.088.135.227.215q.14.08.336.08a.66.66 0 0 0 .334-.08a.65.65 0 0 0 .224-.215q.087-.135.126-.314a1.7 1.7 0 0 0-.001-.747a.9.9 0 0 0-.125-.31a.65.65 0 0 0-.224-.211a.7.7 0 0 0-.334-.079m3.063 0a.7.7 0 0 0-.336.079a.7.7 0 0 0-.227.21a.9.9 0 0 0-.127.31a1.7 1.7 0 0 0 0 .748a.9.9 0 0 0 .127.314a.66.66 0 0 0 .227.215q.138.08.336.08a.65.65 0 0 0 .334-.08a.65.65 0 0 0 .223-.215q.087-.135.126-.314a1.7 1.7 0 0 0 0-.747a.9.9 0 0 0-.126-.31a.65.65 0 0 0-.223-.211a.7.7 0 0 0-.334-.079m-1.545.05l-.611.448l.228.312l.346-.267v1.363h.438v-1.856zm-1.518.323q.086 0 .14.061a.4.4 0 0 1 .082.152a1 1 0 0 1 .04.195a2 2 0 0 1 0 .387a1 1 0 0 1-.04.197a.4.4 0 0 1-.082.152a.18.18 0 0 1-.14.06a.18.18 0 0 1-.142-.06a.4.4 0 0 1-.085-.152a1 1 0 0 1-.04-.197a2 2 0 0 1-.011-.195q0-.087.01-.192a1 1 0 0 1 .041-.195q.03-.09.085-.152a.18.18 0 0 1 .142-.061m3.063 0q.086 0 .14.061a.4.4 0 0 1 .082.152a1 1 0 0 1 .04.195a2 2 0 0 1 0 .387a1 1 0 0 1-.04.197a.4.4 0 0 1-.083.152a.18.18 0 0 1-.14.06a.18.18 0 0 1-.141-.06a.4.4 0 0 1-.085-.152a1 1 0 0 1-.04-.197a2 2 0 0 1 0-.387a1 1 0 0 1 .04-.195q.03-.09.085-.152a.18.18 0 0 1 .142-.061m-9.713.185a.5.5 0 0 0-.232.055a.46.46 0 0 0-.157.146a.6.6 0 0 0-.089.215a1.2 1.2 0 0 0-.027.259q0 .135.027.26a.7.7 0 0 0 .089.216q.06.094.157.149a.46.46 0 0 0 .232.056q.136-.001.231-.056a.45.45 0 0 0 .156-.149a.7.7 0 0 0 .087-.217a1.2 1.2 0 0 0 0-.518a.7.7 0 0 0-.087-.215a.45.45 0 0 0-.156-.146a.46.46 0 0 0-.23-.055zm1.052.035l-.423.31l.158.217l.24-.185v.944h.303v-1.286zm-1.052.224q.06 0 .097.042a.3.3 0 0 1 .057.105a.7.7 0 0 1 .028.136q.006.073.007.133q0 .06-.007.135a.7.7 0 0 1-.028.136a.3.3 0 0 1-.057.105a.12.12 0 0 1-.097.043a.13.13 0 0 1-.098-.043a.3.3 0 0 1-.059-.105a.6.6 0 0 1-.028-.136a1.4 1.4 0 0 1 0-.268a.6.6 0 0 1 .028-.136a.3.3 0 0 1 .06-.105a.13.13 0 0 1 .097-.042m3.775 1.394a.46.46 0 0 0-.232.054a.45.45 0 0 0-.157.146a.6.6 0 0 0-.088.214a1.2 1.2 0 0 0 0 .519a.6.6 0 0 0 .088.217a.46.46 0 0 0 .157.15a.46.46 0 0 0 .232.054a.45.45 0 0 0 .232-.055a.45.45 0 0 0 .155-.149a.7.7 0 0 0 .087-.217a1.2 1.2 0 0 0 0-.519a.6.6 0 0 0-.087-.214a.45.45 0 0 0-.155-.146a.46.46 0 0 0-.232-.054m1.052.034l-.423.31l.158.216l.24-.185v.945h.303V22.68zm-1.052.223q.06 0 .098.043a.3.3 0 0 1 .057.105a.6.6 0 0 1 .027.135a1.3 1.3 0 0 1 0 .268a.7.7 0 0 1-.027.137a.3.3 0 0 1-.057.105a.12.12 0 0 1-.098.042a.13.13 0 0 1-.098-.042a.3.3 0 0 1-.059-.105a.6.6 0 0 1-.028-.137a1.4 1.4 0 0 1 0-.268a.6.6 0 0 1 .028-.135a.3.3 0 0 1 .06-.105a.12.12 0 0 1 .097-.043"/></svg></a>
+            </nav>
+            <section class="cves" aria-label="CVEs publicadas">
+                <h2><a href="disclosures-pt.html">CVEs publicadas</a></h2>
+                <ul>
+                <li><a href="disclosures-pt.html#cve-2026-138048" title="SSRF via Web Push endpoint allow-list bypass"><span class="cve-id">CVE-2026-138048</span><span class="cve-product">ntfy</span><span class="cve-score cve-score--medium">6.9</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-148587" title="Improper OAuth token invalidation"><span class="cve-id">CVE-2026-148587</span><span class="cve-product">pretix</span><span class="cve-score cve-score--medium">5.9</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-148588" title="Broken access control in OAuth apps (organizer scope not enforced)"><span class="cve-id">CVE-2026-148588</span><span class="cve-product">pretix</span><span class="cve-score cve-score--medium">5.9</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-151339" title="Open redirect after login in PluggableAuth"><span class="cve-id">CVE-2026-151339</span><span class="cve-product">MediaWiki</span><span class="cve-score cve-score--medium">5.1</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-155410" title="SSRF in starl() due to missing permission check"><span class="cve-id">CVE-2026-155410</span><span class="cve-product">Velociraptor</span><span class="cve-score cve-score--medium">4.3</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-155411" title="Cross-organization query and log disclosure via trace()"><span class="cve-id">CVE-2026-155411</span><span class="cve-product">Velociraptor</span><span class="cve-score cve-score--medium">4.3</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-154256" title="Order secret exposed in payment redirect after add-on change"><span class="cve-id">CVE-2026-154256</span><span class="cve-product">pretix</span><span class="cve-score cve-score--low">2.1</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-148668" title="Read-only tokens exposing device initialization tokens"><span class="cve-id">CVE-2026-148668</span><span class="cve-product">pretix</span><span class="cve-score cve-score--low">2.1</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-148590" title="Incomplete authorization fix in scheduled exports"><span class="cve-id">CVE-2026-148590</span><span class="cve-product">pretix</span><span class="cve-score cve-score--low">2.1</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-131172" title="User email leak in team management logs"><span class="cve-id">CVE-2026-131172</span><span class="cve-product">pretix</span><span class="cve-score cve-score--low">1.3</span></a></li>
+                <li><a href="disclosures-pt.html#cve-2026-148586" title="Information disclosure via bulk check-in preview"><span class="cve-id">CVE-2026-148586</span><span class="cve-product">pretix</span><span class="cve-score cve-score--low">1.2</span></a></li>
+                </ul>
+            </section>
+        </header>
+
+        <main>
+            <div class="filters" role="group" aria-label="Filtrar textos">
+                <button type="button" data-filter="recent" aria-pressed="true">Recentes</button>
+                <button type="button" data-filter="technical" aria-pressed="false">Artigos <span class="count">15</span></button>
+                <button type="button" data-filter="writeups" aria-pressed="false">Write-ups <span class="count">42</span></button>
+                <button type="button" data-filter="reviews" aria-pressed="false">Reviews de certificações <span class="count">6</span></button>
+                <button type="button" data-filter="career" aria-pressed="false">Dicas de carreira <span class="count">4</span></button>
+                <a href="projects-pt.html">Projetos <span class="count">25</span></a>
+            </div>
+
+            <ol class="entries" id="entries">
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/tvbox.html">
+                    <time datetime="2026-12-15">15 dez 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Fui fazer debloat numa TV box e achei um minerador</span>
+                        <span class="entry-desc">Um cluster de 17 apps com a mesma assinatura, um C2 em Singapura e um XMRig numa TV box de fábrica, e como foi feita a contenção sem quebrar a box.</span>
+                        <span class="entry-tags"><span class="tag">Android</span><span class="tag">Malware</span><span class="tag">Forense</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/iris.html">
+                    <time datetime="2026-12-01">1 dez 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Iris: um SDK de autoproteção para Android que não decide nada</span>
+                        <span class="entry-desc">Detecta root, Frida e reempacotamento, assina o relatório com key attestation e deixa a decisão para um verificador em Go.</span>
+                        <span class="entry-tags"><span class="tag">Mobile</span><span class="tag">Android</span><span class="tag">AppSec</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/keyguardian-crypto.html">
+                    <time datetime="2026-11-24">24 nov 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">KeyGuardian: consertando a criptografia do meu próprio cofre</span>
+                        <span class="entry-desc">A chave-mestra virava a chave AES direto. Agora é PBKDF2 com AES-GCM, e os cofres antigos migram no primeiro desbloqueio.</span>
+                        <span class="entry-tags"><span class="tag">Cryptography</span><span class="tag">Flutter</span><span class="tag">AppSec</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/pii-br.html">
+                    <time datetime="2026-11-23">23 nov 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">PII-BR: detecção de dados pessoais em português para a LGPD</span>
+                        <span class="entry-desc">Pacote Python que junta regras com dígito verificador e um modelo BERTimbau para achar e mascarar CPF, CNPJ, nomes e endereços.</span>
+                        <span class="entry-tags"><span class="tag">Privacy</span><span class="tag">Python</span><span class="tag">ML</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/lethe.html">
+                    <time datetime="2026-11-16">16 nov 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">lethe: monitor de OpSec para VPN e Tor</span>
+                        <span class="entry-desc">Monitor em Go que vigia as interfaces de saída, detecta tráfego fora do túnel e bloqueia o vazamento com nftables.</span>
+                        <span class="entry-tags"><span class="tag">Privacy</span><span class="tag">OPSEC</span><span class="tag">Go</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/uncrackable.html">
+                    <time datetime="2026-11-09">9 nov 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">OWASP UnCrackable: engenharia reversa dos níveis 1 a 3 no Android</span>
+                        <span class="entry-desc">Root, anti-debug, detecção de Frida e um segredo ofuscado em código nativo, resolvidos com jadx, objdump e Unicorn.</span>
+                        <span class="entry-tags"><span class="tag">Mobile</span><span class="tag">Android</span><span class="tag">Reverse Engineering</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/escalint.html">
+                    <time datetime="2026-10-23">23 out 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">escalint: caminhos de escalada em IAM AWS, de forma visual</span>
+                        <span class="entry-desc">Ferramenta em Go que avalia políticas IAM como a AWS, monta um grafo de quem pode agir como quem e mostra cada caminho até admin.</span>
+                        <span class="entry-tags"><span class="tag">AWS</span><span class="tag">IAM</span><span class="tag">Go</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/chainlink-security.html">
+                    <time datetime="2026-10-22">22 out 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">oraclint e oraclewatch: segurança de oráculos Chainlink</span>
+                        <span class="entry-desc">Linter estático para nós Chainlink e monitor de Data Feeds do lado consumidor, ambos em Go.</span>
+                        <span class="entry-tags"><span class="tag">Web3</span><span class="tag">Go</span><span class="tag">DevSecOps</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/blindsight.html">
+                    <time datetime="2026-10-10">10 out 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">blindsight: verificação offline de transações Safe</span>
+                        <span class="entry-desc">Verificador offline em Rust que recalcula os hashes EIP-712 de transações Safe e detecta payloads capazes de tomar a multisig.</span>
+                        <span class="entry-tags"><span class="tag">Web3</span><span class="tag">Rust</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/tor-bridge.html">
+                    <time datetime="2026-09-14">14 set 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Criação de uma bridge Tor</span>
+                        <span class="entry-desc">Implantação de uma bridge obfs4 em Docker, com monitoramento, alertas e hardening de host.</span>
+                        <span class="entry-tags"><span class="tag">Privacy</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="reviews">
+                <a href="articles/pt-br/secplus-review.html">
+                    <time datetime="2026-09-06">06 set 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">CompTIA Security+ (SY0-701) Review</span>
+                        <span class="entry-desc">Referência de estudo para a Security+, da CompTIA.</span>
+                        <span class="entry-tags"><span class="tag">Cybersecurity</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="reviews">
+                <a href="articles/pt-br/ejpt-review.html">
+                    <time datetime="2026-03-29">29 mar 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Junior Penetration Tester (eJPT) Review</span>
+                        <span class="entry-desc">Referência de estudo para a eJPT, da INE Security.</span>
+                        <span class="entry-tags"><span class="tag">Pentest</span><span class="tag">Offsec</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/oci-secops.html">
+                    <time datetime="2026-03-20">20 mar 2026</time>
+                    <span class="entry-body">
+                        <span class="entry-title">OCI-SecOps: infraestrutura de segurança automatizada</span>
+                        <span class="entry-desc">Toolkit de orquestração de infraestrutura para pentest e CI/CD de segurança no OCI Always Free.</span>
+                        <span class="entry-tags"><span class="tag">Pentest</span><span class="tag">Cloud</span><span class="tag">DevSecOps</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="career">
+                <a href="articles/pt-br/tips/suggested-courses.html">
+                    <time datetime="2025-10-14">14 out 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Sugestões de conteúdo</span>
+                        <span class="entry-desc">Curadoria de cursos, certificações e materiais de estudo de instituições reconhecidas.</span>
+                        <span class="entry-tags"><span class="tag">Estudos</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="career">
+                <a href="articles/pt-br/tips/redteam-roadmap.html">
+                    <time datetime="2025-08-20">20 ago 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Red Team Roadmap</span>
+                        <span class="entry-desc">Roadmap interativo em ordem de dependência</span>
+                        <span class="entry-tags"><span class="tag">Red Team</span><span class="tag">Roadmap</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="reviews">
+                <a href="articles/pt-br/cbp-review.html">
+                    <time datetime="2025-04-11">11 abr 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Certified Blockchain Practitioner (CBP) Review</span>
+                        <span class="entry-desc">Referência de estudo para a CBP, da The SecOps Group.</span>
+                        <span class="entry-tags"><span class="tag">Blockchain</span><span class="tag">Web3</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="reviews">
+                <a href="articles/pt-br/ccsp-aws-review.html">
+                    <time datetime="2025-04-07">07 abr 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Certified Cloud Security Practitioner – AWS Review</span>
+                        <span class="entry-desc">Referência de estudo para a CCSP-AWS, da The SecOps Group.</span>
+                        <span class="entry-tags"><span class="tag">AWS</span><span class="tag">Cloud Security</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="reviews">
+                <a href="articles/pt-br/cnsp-review.html">
+                    <time datetime="2025-03-31">31 mar 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Certified Network Security Practitioner Review</span>
+                        <span class="entry-desc">Referência de estudo para a CNSP, da The SecOps Group.</span>
+                        <span class="entry-tags"><span class="tag">Network Security</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="reviews">
+                <a href="articles/pt-br/cap-review.html">
+                    <time datetime="2025-01-21">21 jan 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Certified AppSec Practitioner (CAP) Review</span>
+                        <span class="entry-desc">Referência de estudo para a CAP, da The SecOps Group.</span>
+                        <span class="entry-tags"><span class="tag">Web Security</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="career">
+                <a href="articles/pt-br/tips/privacy.html">
+                    <time datetime="2025-01-20">20 jan 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Guia de privacidade</span>
+                        <span class="entry-desc">Ferramentas e práticas para proteger sua privacidade online e adotar um estilo de vida
+                                        digital seguro.</span>
+                        <span class="entry-tags"><span class="tag">Privacy</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/own-vpn.html">
+                    <time datetime="2025-01-10">10 jan 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Criação de VPN própria</span>
+                        <span class="entry-desc">Criação e configuração de uma VPN confeccionada a partir de um servidor próprio.</span>
+                        <span class="entry-tags"><span class="tag">OPSEC</span><span class="tag">Privacy</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="career">
+                <a href="articles/pt-br/tips/hacking.html">
+                    <time datetime="2025-01-10">10 jan 2025</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Offsec Roadmap</span>
+                        <span class="entry-desc">Guia completo para construir fundamentos sólidos e se especializar em segurança ofensiva.</span>
+                        <span class="entry-tags"><span class="tag">Offsec</span><span class="tag">Roadmap</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/proxychains-use.html">
+                    <time datetime="2024-12-30">30 dez 2024</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Utilização do Proxychains</span>
+                        <span class="entry-desc">Ferramenta que redireciona o tráfego de programas para um ou mais proxies.</span>
+                        <span class="entry-tags"><span class="tag">Privacy</span><span class="tag">OPSEC</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/opsec-environment.html">
+                    <time datetime="2024-12-18">18 dez 2024</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Configuração de ambiente OPSEC</span>
+                        <span class="entry-desc">Configuração de um ambiente Windows voltado à privacidade por meio do Whonix.</span>
+                        <span class="entry-tags"><span class="tag">OPSEC</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="entry" data-category="technical">
+                <a href="articles/pt-br/creating-tor-website.html">
+                    <time datetime="2024-12-05">05 dez 2024</time>
+                    <span class="entry-body">
+                        <span class="entry-title">Criação de sites na rede Tor</span>
+                        <span class="entry-desc">Configuração de um website estático na rede Tor.</span>
+                        <span class="entry-tags"><span class="tag">Tor</span><span class="tag">Hidden Services</span><span class="tag">Deep Web</span></span>
+                    </span>
+                </a>
+            </li>
+            </ol>
+
+            <section class="writeups" id="writeups" data-category="writeups" aria-label="Write-ups">
+        <details class="wu-folder">
+            <summary><span>HackTheBox</span><span class="count">27</span></summary>
+            <details class="wu-folder wu-folder--nested">
+                <summary><span>Machines</span><span class="count">13</span></summary>
+                <ul class="wu-list">
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/beep.html"><span class="wu-name">Beep</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/blocky.html"><span class="wu-name">Blocky</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/blue.html"><span class="wu-name">Blue</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/devel.html"><span class="wu-name">Devel</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/irked.html"><span class="wu-name">Irked</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/jerry.html"><span class="wu-name">Jerry</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/knife.html"><span class="wu-name">Knife</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/kobold.html"><span class="wu-name">Kobold</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/lame.html"><span class="wu-name">Lame</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/legacy.html"><span class="wu-name">Legacy</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/optimum.html"><span class="wu-name">Optimum</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/reactor.html"><span class="wu-name">Reactor</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/machines/sense.html"><span class="wu-name">Sense</span><span class="wu-diff">Easy</span></a></li>
+                </ul>
+            </details>
+            <details class="wu-folder wu-folder--nested">
+                <summary><span>Starting Point</span><span class="count">14</span></summary>
+                <ul class="wu-list">
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/meow.html"><span class="wu-name">Meow</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/fawn.html"><span class="wu-name">Fawn</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/dancing.html"><span class="wu-name">Dancing</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/redeemer.html"><span class="wu-name">Redeemer</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/explosion.html"><span class="wu-name">Explosion</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/preignition.html"><span class="wu-name">Preignition</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/mongod.html"><span class="wu-name">Mongod</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/synced.html"><span class="wu-name">Synced</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/appointment.html"><span class="wu-name">Appointment</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/sequel.html"><span class="wu-name">Sequel</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/crocodile.html"><span class="wu-name">Crocodile</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/responder.html"><span class="wu-name">Responder</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/three.html"><span class="wu-name">Three</span><span class="wu-diff">Very Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/hackthebox/starting-point/archetype.html"><span class="wu-name">Archetype</span><span class="wu-diff">Very Easy</span></a></li>
+                </ul>
+            </details>
+        </details>
+        <details class="wu-folder">
+            <summary><span>TryHackMe</span><span class="count">15</span></summary>
+            <ul class="wu-list">
+                    <li><a href="articles/pt-br/writeups/tryhackme/relevant.html"><span class="wu-name">Relevant</span><span class="wu-diff">Medium</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/olympus.html"><span class="wu-name">Olympus</span><span class="wu-diff">Medium</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/blueprint.html"><span class="wu-name">Blueprint</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/team.html"><span class="wu-name">Team</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/wgel.html"><span class="wu-name">Wgel CTF</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/startup.html"><span class="wu-name">Startup</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/basic-pentesting.html"><span class="wu-name">Basic Pentesting</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/bounty-hacker.html"><span class="wu-name">Bounty Hacker</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/blog.html"><span class="wu-name">Blog</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/ignite.html"><span class="wu-name">Ignite</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/cyberheroes.html"><span class="wu-name">CyberHeroes</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/brooklyn-nine-nine.html"><span class="wu-name">Brooklyn Nine Nine</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/agent-sudo.html"><span class="wu-name">Agent Sudo</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/kenobi.html"><span class="wu-name">Kenobi</span><span class="wu-diff">Easy</span></a></li>
+                    <li><a href="articles/pt-br/writeups/tryhackme/blue.html"><span class="wu-name">Blue</span><span class="wu-diff">Easy</span></a></li>
+            </ul>
+        </details>
+            </section>
+        </main>
+        </div>
+
+        <!--
+                    Ei, você aí lendo o código-fonte.
+
+                    Se chegou até aqui, já começou o recon. Bom instinto.
+                    As ferramentas online saíram do menu, mas não do servidor:
+                    continuam em /tools para quem sabe onde olhar.
+
+                    Y3VyaW9zaWRhZGUgbsOjbyDDqSBjcmltZS4=
+
+                    b.
+                -->
+
+        <!-- Ferramentas online: fora do menu por enquanto
+                <div class="category" id="tools-category">
+                    <div class="category-header" onclick="toggleCategory('tools')">
+                        <div class="category-title">
+                            <span>Ferramentas Online</span>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="category-count">5 itens</span>
+                                <span class="category-arrow">▼</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-content" id="tools-content">
+                        <div class="category-inner">
+                            <article class="post" onclick="openArticle('tools/intelquery.html', event)">
+                                <div>
+                                    <h2>IntelQuery: Gerador de Dorks</h2>
+                                    <p>Gerador de Google Dorks para reconhecimento e pesquisa OSINT.</p>
+                                    <div class="post-tags">
+                                        <span class="tag">OSINT</span>
+                                        <span class="tag">Recon</span>
+                                        <span class="tag">Google Dorks</span>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="post" onclick="openArticle('tools/basemetric.html', event)">
+                                <div>
+                                    <h2>BaseMetric: Calculadora CVSS</h2>
+                                    <p>Calculadora interativa de CVSS v3.1.</p>
+                                    <div class="post-tags">
+                                        <span class="tag">CVSS</span>
+                                        <span class="tag">Vulnerabilidades</span>
+                                        <span class="tag">Pentest</span>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="post" onclick="openArticle('tools/safecheck.html', event)">
+                                <div>
+                                    <h2>SafeCheck: Analisador de Senhas</h2>
+                                    <p>Analise força, entropia e tempo de quebra de senhas com feedback educativo.</p>
+                                    <div class="post-tags">
+                                        <span class="tag">Segurança</span>
+                                        <span class="tag">Senhas</span>
+                                        <span class="tag">Entropia</span>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="post" onclick="openArticle('tools/jwt-sentinel.html', event)">
+                                <div>
+                                    <h2>JWT Sentinel: Decodificador JWT</h2>
+                                    <p>Decodifique e analise tokens JWT com segurança.</p>
+                                    <div class="post-tags">
+                                        <span class="tag">JWT</span>
+                                        <span class="tag">Tokens</span>
+                                        <span class="tag">Segurança</span>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="post" onclick="openArticle('tools/picinfo.html', event)">
+                                <div>
+                                    <h2>PicInfo: Extrator de Metadados</h2>
+                                    <p>Extraia e analise metadados EXIF de imagens.</p>
+                                    <div class="post-tags">
+                                        <span class="tag">EXIF</span>
+                                        <span class="tag">Metadados</span>
+                                        <span class="tag">Privacidade</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+                -->
+    </div>
+
+    <script>
+        (function () {
+            var RECENT = 8;
+            var buttons = document.querySelectorAll('.filters button');
+            var entries = document.querySelectorAll('#entries .entry');
+            var writeups = document.getElementById('writeups');
+            var list = document.getElementById('entries');
+
+            function show(filter) {
+                var shown = 0;
+                entries.forEach(function (li) {
+                    var visible = filter === 'recent' ? shown < RECENT : li.dataset.category === filter;
+                    li.hidden = !visible;
+                    if (visible) shown++;
+                });
+                list.hidden = filter === 'writeups';
+                writeups.hidden = filter !== 'writeups';
+                buttons.forEach(function (b) {
+                    b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+                });
+            }
+
+            buttons.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var f = b.dataset.filter;
+                    history.replaceState(null, '', f === 'recent' ? location.pathname : '#' + f);
+                    show(f);
+                });
+            });
+
+            function fromHash() {
+                var h = location.hash.slice(1);
+                var known = Array.prototype.some.call(buttons, function (b) { return b.dataset.filter === h; });
+                show(known ? h : 'recent');
+            }
+
+            // links para "#career" etc. com a home já aberta, e o botão voltar
+            window.addEventListener('hashchange', fromHash);
+            fromHash();
+        })();
+    </script>
+</body>
+
+</html>

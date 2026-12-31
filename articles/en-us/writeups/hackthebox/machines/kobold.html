@@ -9,12 +9,26 @@
    <link rel="stylesheet" href="../../../../../assets/css/site.css">
    <link rel="stylesheet" href="../../../../../assets/css/post.css">
    <link rel="icon" type="image/png" href="/img/home/favicon.png" />
-   <title>kobold.</title>
+   <title>Kobold (Hack The Box) write-up | brennocm</title>
+   <meta name="description" content="Kobold exploits an unauthenticated RCE in a management tool (MCPJam Inspector, CVE-2026-23744) exposed on a high port, and escalates to root by abusing…">
+   <link rel="canonical" href="https://brennocm.com/articles/en-us/writeups/hackthebox/machines/kobold.html">
+   <link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/writeups/hackthebox/machines/kobold.html">
+   <link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/writeups/hackthebox/machines/kobold.html">
+   <link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/writeups/hackthebox/machines/kobold.html">
+   <meta property="og:type" content="article">
+   <meta property="og:site_name" content="brennocm">
+   <meta property="og:title" content="Kobold (Hack The Box) write-up">
+   <meta property="og:description" content="Kobold exploits an unauthenticated RCE in a management tool (MCPJam Inspector, CVE-2026-23744) exposed on a high port, and escalates to root by abusing…">
+   <meta property="og:url" content="https://brennocm.com/articles/en-us/writeups/hackthebox/machines/kobold.html">
+   <meta property="og:locale" content="en_US">
+   <meta property="og:image" content="https://brennocm.com/img/og.png">
+   <meta name="twitter:card" content="summary_large_image">
+   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kobold (Hack The Box) write-up", "description": "Kobold exploits an unauthenticated RCE in a management tool (MCPJam Inspector, CVE-2026-23744) exposed on a high port, and escalates to root by abusing…", "url": "https://brennocm.com/articles/en-us/writeups/hackthebox/machines/kobold.html", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://brennocm.com/#person", "name": "Brenno Miranda", "alternateName": "brennocm", "url": "https://brennocm.com/"}}</script>
 </head>
 
 <body>
     <nav class="site-nav post-nav">
-        <p class="crumb"><a href="/index-en.html">brennocm</a><span aria-hidden="true">/</span><a href="/index-en.html#writeups">write-ups</a><span aria-hidden="true">/</span><a href="/index-en.html#writeups">hackthebox</a><span aria-hidden="true">/</span><a href="/index-en.html#writeups">machines</a><span aria-hidden="true">/</span><span aria-current="page">kobold</span></p>
+        <p class="crumb"><a href="/">brennocm</a><span aria-hidden="true">/</span><a href="/#writeups">write-ups</a><span aria-hidden="true">/</span><a href="/#writeups">hackthebox</a><span aria-hidden="true">/</span><a href="/#writeups">machines</a><span aria-hidden="true">/</span><span aria-current="page">kobold</span></p>
         <p class="lang" aria-label="Language">
             <a href="../../../../pt-br/writeups/hackthebox/machines/kobold.html" lang="pt-BR">PT</a>
             <span aria-hidden="true">/</span>
