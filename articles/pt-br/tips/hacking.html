@@ -12,6 +12,9 @@
     <title>Offsec Roadmap | brennocm</title>
     <meta name="description" content="Guia completo para construir fundamentos sólidos e se especializar em segurança ofensiva.">
     <link rel="canonical" href="https://brennocm.com/articles/pt-br/tips/hacking.html">
+    <link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/hacking.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/hacking.html">
+    <link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/tips/hacking.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="brennocm">
     <meta property="og:title" content="Offsec Roadmap">
@@ -27,7 +30,9 @@
     <nav class="site-nav post-nav">
         <p class="crumb"><a href="/index-pt.html">brennocm</a><span aria-hidden="true">/</span><a href="/index-pt.html#career">carreira</a><span aria-hidden="true">/</span><span aria-current="page">offsec</span></p>
         <p class="lang" aria-label="Idioma">
-            
+            <a href="../../en-us/tips/hacking.html" lang="en">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="../../pt-br/tips/hacking.html" lang="pt-BR" aria-current="page">PT</a>
         </p>
     </nav>
 
@@ -151,7 +156,7 @@
                 </ul>
                 <p>Sugestão de exercícios:</p>
                 <ul>
-                    <li>Estudar casos de buffer overflow (por exemplo, CVE-2017-5638)</li>
+                    <li>Estudar casos de buffer overflow (por exemplo, CVE-2021-3156, no sudo)</li>
                 </ul>
                 <h3 id="sistemas-operacionais">Sistemas Operacionais</h3>
                 <p>O estudo aprofundado de sistemas operacionais (SO) é crucial para entender como os sistemas interagem com
@@ -207,7 +212,7 @@
                 <ul>
                     <li>Monitorar processos no Linux com comandos como top e ps</li>
                 </ul>
-                <h4>4. Gerenciamento de Processos </h4>
+                <h4>4. Gerenciamento de Memória </h4>
                 <p>Explorar como o SO gerencia a memória e entender conceitos como alocação e virtualização</p>
                 <ul>
                     <li>Memória física vs. memória virtual</li>
@@ -284,7 +289,6 @@
                     <li>O que é uma rede de computadores</li>
                     <li>Tipos de redes: LAN, WAN, MAN, PAN</li>
                     <li>Modelos de comunicação: cliente-servidor e peer-to-peer</li>
-                    <li>Operadores aritméticos, relacionais e lógicos</li>
                     <li>Topologias de rede: estrela, barramento, anel, mesh</li>
                 </ul>
                 <p>Sugestão de exercícios:</p>
@@ -493,12 +497,12 @@
                             dados em C - Canal "Programe seu futuro"</a>
                     </li>
                     <li>Entendendo Algoritmos: Um Guia Ilustrado Para Programadores e Outros Curiosos - Aditya Y. Bhargava</li>
-                    <li>Estruturas de Dados Usando C - Andrew Stuart Tanenbaum</li>
+                    <li>Estruturas de Dados Usando C - Aaron M. Tenenbaum</li>
                 </ul>
                 <h4>1. Fundamentos de Estruturas de Dados</h4>
                 <p>Compreender o que são estruturas de dados e sua importância</p>
                 <ul>
-                    <li>Definição e tipos: estruturadas (arrays, listas) vs. não estruturadas (grafos)</li>
+                    <li>Definição e tipos: lineares (arrays, listas) vs. não lineares (árvores, grafos)</li>
                     <li>Complexidade de tempo e espaço (Big-O Notation)</li>
                     <li>Operações básicas: inserção, remoção, busca</li>
                 </ul>
@@ -1651,17 +1655,17 @@
                 <p>Mapear relações e identificar caminhos de ataque em um ambiente de Active Directory.</p>
                 <ul>
                     <li>Instalação e configuração do BloodHound</li>
-                    <li>Coleta de dados para análise gráfica</li>
+                    <li>Coleta de dados com SharpHound para análise gráfica</li>
                     <li>Identificação de Trust Relationships e caminhos para escalar privilégios</li>
                 </ul>
                 <p>Sugestão de exercícios:</p>
                 <ul>
                     <li>Executar a coleta de dados com SharpHound e importar para o BloodHound</li>
-                    <li>Identificar possíveis caminhos de ataque em um ambiente simulado</li>
+                    <li>Mapear possíveis caminhos de ataque até uma conta administrativa em um ambiente simulado</li>
                 </ul>
 
                 <h4>4. Realizando Movimentos Laterais no Domínio</h4>
-                <p>Explorar máquinas e usuários no mesmo domínio para expandir o controle.</p>
+                <p>Explorar máquinas e usuários no mesmo domínio para expandir o controle e alcançar recursos críticos.</p>
                 <ul>
                     <li>Métodos de movimento lateral: PsExec, WMIExec, SMBExec</li>
                     <li>Exploração de credenciais em memória e sessões ativas</li>
@@ -1671,34 +1675,9 @@
                 <ul>
                     <li>Usar WMIExec para acessar outra máquina no domínio</li>
                     <li>Simular o uso de SMBExec para explorar recursos compartilhados no domínio</li>
-                </ul>
-                <h4>5. Aprendendo e Utilizando BloodHound</h4>
-                <p>Mapear relações e identificar caminhos de ataque em um ambiente de Active Directory.</p>
-                <ul>
-                    <li>Instalação e configuração do BloodHound</li>
-                    <li>Coleta de dados com SharpHound para análise gráfica</li>
-                    <li>Identificação de relações de confiança (Trust Relationships) e caminhos para escalar privilégios</li>
-                </ul>
-                <p>Sugestão de exercícios:</p>
-                <ul>
-                    <li>Executar a coleta de dados com SharpHound e importar no BloodHound</li>
-                    <li>Mapear possíveis caminhos de ataque até uma conta administrativa</li>
-                </ul>
-
-                <h4>6. Realizando Movimentos Laterais no Domínio</h4>
-                <p>Explorar máquinas e usuários no mesmo domínio para expandir controle e alcançar recursos críticos.</p>
-                <ul>
-                    <li>Métodos de movimento lateral: PsExec, WMIExec, SMBExec</li>
-                    <li>Exploração de credenciais em memória e sessões ativas</li>
-                    <li>Ferramentas: CrackMapExec, Impacket</li>
-                </ul>
-                <p>Sugestão de exercícios:</p>
-                <ul>
-                    <li>Simular o uso de WMIExec para acessar outro host no domínio</li>
                     <li>Identificar credenciais disponíveis usando CrackMapExec</li>
                 </ul>
-
-                <h4>7. Entendendo o Protocolo Kerberos e Seus Tickets</h4>
+                <h4>5. Entendendo o Protocolo Kerberos e Seus Tickets</h4>
                 <p>Compreender o funcionamento do protocolo Kerberos e suas vulnerabilidades.</p>
                 <ul>
                     <li>Conceitos básicos: TGT (Ticket Granting Ticket) e TGS (Ticket Granting Service)</li>
@@ -1711,7 +1690,7 @@
                     <li>Decodificar tickets Kerberos e analisar seu conteúdo</li>
                 </ul>
 
-                <h4>8. Utilizando o Mimikatz e Seus Módulos</h4>
+                <h4>6. Utilizando o Mimikatz e Seus Módulos</h4>
                 <p>Usar o Mimikatz para capturar credenciais e explorar vulnerabilidades no domínio.</p>
                 <ul>
                     <li>Dumping de credenciais na memória</li>
@@ -1724,7 +1703,7 @@
                     <li>Simular a extração de hashes NTLM e usá-los para autenticação</li>
                 </ul>
 
-                <h4>9. Ataques ao Protocolo Kerberos - Golden/Silver Ticket e Kerberoasting</h4>
+                <h4>7. Ataques ao Protocolo Kerberos - Golden/Silver Ticket e Kerberoasting</h4>
                 <p>Explorar vulnerabilidades avançadas do protocolo Kerberos para comprometer o domínio.</p>
                 <ul>
                     <li>Golden Ticket: Criação de um TGT falso</li>
@@ -1738,7 +1717,7 @@
                     <li>Gerar um Golden Ticket para acessar recursos administrativos no domínio</li>
                 </ul>
 
-                <h4>10. Escalando Privilégios no Domínio e Entre Florestas</h4>
+                <h4>8. Escalando Privilégios no Domínio e Entre Florestas</h4>
                 <p>Obter controle total do domínio e explorar relações entre florestas para escalar privilégios.</p>
                 <ul>
                     <li>Escalada de privilégios: Exploração de GPOs, ACLs e permissões mal configuradas</li>

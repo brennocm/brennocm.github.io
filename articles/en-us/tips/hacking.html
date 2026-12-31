@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../assets/css/articles.css">
+    <link rel="stylesheet" href="../../../assets/css/site.css">
+    <link rel="stylesheet" href="../../../assets/css/post.css">
+    <link rel="icon" type="image/png" href="/img/home/favicon.png" />
+    <title>Offsec Roadmap | brennocm</title>
+    <meta name="description" content="Complete guide to building solid foundations and specializing in offensive security.">
+    <link rel="canonical" href="https://brennocm.com/articles/en-us/tips/hacking.html">
+    <link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/hacking.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/hacking.html">
+    <link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/tips/hacking.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="brennocm">
+    <meta property="og:title" content="Offsec Roadmap">
+    <meta property="og:description" content="Complete guide to building solid foundations and specializing in offensive security.">
+    <meta property="og:url" content="https://brennocm.com/articles/en-us/tips/hacking.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://brennocm.com/img/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Offsec Roadmap", "description": "Complete guide to building solid foundations and specializing in offensive security.", "url": "https://brennocm.com/articles/en-us/tips/hacking.html", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://brennocm.com/#person", "name": "Brenno Miranda", "alternateName": "brennocm", "url": "https://brennocm.com/"}, "datePublished": "2025-01-10"}</script>
+</head>
+
+<body class="guide">
+    <nav class="site-nav post-nav">
+        <p class="crumb"><a href="/">brennocm</a><span aria-hidden="true">/</span><a href="/#career">career</a><span aria-hidden="true">/</span><span aria-current="page">offsec</span></p>
+        <p class="lang" aria-label="Language">
+            <a href="../../en-us/tips/hacking.html" lang="en" aria-current="page">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="../../pt-br/tips/hacking.html" lang="pt-BR">PT</a>
+        </p>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+        <header class="article-header">
+            <h1>Offsec Roadmap</h1>
+            <p class="meta">
+                <time>Jan 10, 2025</time>
+            </p>
+        </header>
+        <nav class="toc">
+            <h2>Contents</h2>
+            <ul>
+                <li><a href="#building-foundations">Building Foundations</a>
+                    <ul>
+                        <li><a href="#computer-organization">Computer Organization</a></li>
+                        <li><a href="#operating-systems">Operating Systems</a></li>
+                        <li><a href="#computer-networks">Computer Networks</a></li>
+                        <li><a href="#c-programming">C Programming</a></li>
+                        <li><a href="#data-structures-in-c">Data Structures in C</a></li>
+                        <li><a href="#programming-paradigms">Programming Paradigms</a></li>
+                        <li><a href="#information-security">Information Security</a></li>
+                    </ul>
+                </li>
+                <li><a href="#specializing-in-web-hacking">Specializing in Web Hacking</a>
+                    <ul>
+                        <li><a href="#web-development">Web Development</a></li>
+                        <li><a href="#databases">Databases</a></li>
+                        <li><a href="#web-security">Web Security</a></li>
+                        <li><a href="#certifications">Certifications</a></li>
+                    </ul>
+                </li>
+                <li><a href="#specializing-in-infrastructure-hacking">Specializing in Infrastructure Hacking</a>
+                    <ul>
+                        <li><a href="#active-directory">Active Directory</a></li>
+                        <li><a href="#exploitation">Exploitation</a></li>
+                        <li><a href="#post-exploitation">Post-Exploitation</a></li>
+                        <li><a href="#certifications-2">Certifications</a></li>
+                    </ul>
+                </li>
+                <li><a href="#specializing-in-mobile">Specializing in Mobile</a>
+                    <ul>
+                        <li><a href="#android">Android</a></li>
+                        <li><a href="#apk-reverse-engineering">APK Reverse Engineering</a></li>
+                        <li><a href="#hooking">Hooking</a></li>
+                        <li><a href="#detecting-app-protections">Detecting App Protections</a></li>
+                        <li><a href="#vulnerabilities-in-android-applications">Vulnerabilities in Android Applications</a></li>
+                        <li><a href="#certifications-3">Certifications</a></li>
+                    </ul>
+                </li>
+                    <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </nav>
+        <section class="article-body">
+                <p>The hacker philosophy goes beyond simple technical skill or the stereotype of an isolated individual in front of a computer trying to break into systems. It is an ethos, a mindset that values creativity, constant learning and the use of knowledge to explore and improve the world around us: being a hacker is a way of facing challenges, questioning established structures and finding innovative solutions, often in spaces where others see only limitations. At the center of this attitude is insatiable curiosity, because hackers are not satisfied with using technology superficially; they want to understand how something works, take it apart and, often, rebuild it in a better way, in a pursuit that goes beyond the technical field and extends to areas such as art, science, ethics and culture.</p>
+                <p>That same curiosity defines the relationship with tools. Network scanners, automated exploits and pentest frameworks are useful and can save time, but they are instruments designed for specific tasks, and using them effectively requires understanding what is happening behind the interfaces and commands. Running tools without understanding how they work is like flying a plane without knowing anything about aviation: it may look impressive for a moment, but it won't take you far. That is why the path below starts with the foundations of computing, which support everything that comes after.</p>
+
+                <h2 id="building-foundations">Building Foundations</h2>
+                <h3 id="computer-organization">Computer Organization</h3>
+                <p>Computer organization is the basis for understanding how systems operate, process information and interact with hardware. For hacking, this knowledge is essential to exploit vulnerabilities and understand the inner workings of systems.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLxI8Can9yAHdG-xUDj6i-HGB7IAsAU-t1">Structured Computer Organization - Univesp (in Portuguese)</a>
+                    </li>
+                    <li>Structured Computer Organization - Andrew Stuart Tanenbaum</li>
+                    <li>Computer Organization and Architecture - William Stallings</li>
+                </ul>
+                <h4>1. Fundamentals of Computer Organization</h4>
+                <p>Understand how computers process information and the basic concepts of hardware and architecture.</p>
+                <ul>
+                    <li>Basic structure of a computer (CPU, memory, storage, I/O)</li>
+                    <li>Von Neumann and Harvard architectures</li>
+                    <li>Data representation in binary and hexadecimal</li>
+                    <li>Types of number systems (two's complement, floating point)</li>
+                    <li>Logical and arithmetic operations</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Convert numbers between binary, hexadecimal and decimal</li>
+                    <li>Create basic circuits such as adders and multipliers using simulators.</li>
+                </ul>
+                <h4>2. Processors and CPU Architecture</h4>
+                <p>Understand how the processor executes instructions and how this affects vulnerability exploitation.
+                </p>
+                <ul>
+                    <li>Fetch, decode and execute cycle</li>
+                    <li>Registers, cache and memory hierarchy</li>
+                    <li>RISC vs. CISC architectures</li>
+                    <li>Processor operating modes (user, kernel)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Analyze the impact of cache on performance (tests with tools such as perf on Linux)</li>
+                </ul>
+                <h4>3. Memory and Storage</h4>
+                <p> Understand how memory works, how the operating system manages it and the possibilities for exploitation.</p>
+                <ul>
+                    <li>Types of memory: RAM, ROM, cache, secondary storage</li>
+                    <li>Memory virtualization and page mapping</li>
+                    <li>Stack and heap (static and dynamic allocation)</li>
+                    <li>Buffer overflows and how to exploit memory vulnerabilities</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Study buffer overflow cases (for example, CVE-2021-3156, in sudo)</li>
+                </ul>
+                <h3 id="operating-systems">Operating Systems</h3>
+                <p>An in-depth study of operating systems (OS) is crucial to understand how systems interact with hardware and programs, making it possible to exploit vulnerabilities, create exploits and protect environments.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLxI8Can9yAHeK7GUEGxMsqoPRmJKwI9Jw">Operating Systems - Univesp (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLdsnXVqbHDUd17xLINVEXhJ32RxbzCEWV">Operating Systems - Fábio Akita (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@Diolinux/videos">Diolinux channel (in Portuguese)</a>
+                    </li>
+                    <li>Modern Operating Systems - Andrew Stuart Tanenbaum</li>
+                    <li>Operating Systems: Design and Implementation - Andrew Stuart Tanenbaum</li>
+                </ul>
+                <h4>1. Introduction to Operating Systems </h4>
+                <p>Understand what an operating system is, its function and main components</p>
+                <ul>
+                    <li>What an OS is and why it is needed</li>
+                    <li>Main functions: process, memory, device and file management</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Use different operating systems (Linux, Windows, macOS)</li>
+                    <li>Set up virtual machines with VirtualBox or VMware</li>
+                </ul>
+                <h4>2. OS Structure and Architecture </h4>
+                <p>Understand how operating systems are structured internally</p>
+                <ul>
+                    <li>Types of architecture: monolithic, microkernel, exokernel</li>
+                    <li>Kernel modules and drivers</li>
+                    <li>System calls (syscalls)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Explore system calls on Linux using commands such as strace</li>
+                </ul>
+                <h4>3. Process Management </h4>
+                <p>Understand how the operating system handles processes and threads</p>
+                <ul>
+                    <li>Difference between processes and threads</li>
+                    <li>Process states: creation, running, waiting, termination</li>
+                    <li>Inter-process communication (IPC): pipes, queues, shared memory</li>
+                    <li>Process scheduling</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Monitor processes on Linux with commands such as top and ps</li>
+                </ul>
+                <h4>4. Memory Management </h4>
+                <p>Explore how the OS manages memory and understand concepts such as allocation and virtualization</p>
+                <ul>
+                    <li>Physical vs. virtual memory</li>
+                    <li>Paging, segmentation and page mapping</li>
+                    <li>Heap and stack management</li>
+                    <li>Swapping and memory hierarchy</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Use tools such as vmstat and free to monitor memory usage</li>
+                </ul>
+                <h4>5. File Systems </h4>
+                <p>Understand how OSs manage and organize data on disk</p>
+                <ul>
+                    <li>File system structures: FAT, NTFS, ext4</li>
+                    <li>Directory and permission management</li>
+                    <li>Journaled vs. non-journaled file systems</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Mount and unmount file systems on Linux</li>
+                    <li>Explore file permissions using chmod and chown</li>
+                </ul>
+                <h4>6. Input/Output Management </h4>
+                <p>Understand how the OS interacts with hardware devices</p>
+                <ul>
+                    <li>I/O device management</li>
+                    <li>DMA (Direct Memory Access) and its risks</li>
+                    <li>Drivers: how they work and how to create exploits for vulnerable drivers</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Analyze connected devices with lsblk, dmesg and lspci</li>
+                    <li>Test vulnerable drivers in a virtualized environment</li>
+                </ul>
+                <h4>7. Operating System Security </h4>
+                <p>Learn the security techniques implemented in OSs and how to overcome them</p>
+                <ul>
+                    <li>Mitigation techniques: ASLR, DEP, SELinux</li>
+                    <li>Security models in Windows and Linux</li>
+                    <li>Configuring permissions and security policies</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Configure and analyze SELinux or AppArmor policies</li>
+                    <li>Study and reproduce ASLR bypass exploits</li>
+                </ul>
+                <h3 id="computer-networks">Computer Networks</h3>
+                <p>Studying computer networks is essential to understand how devices communicate and share data.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLxI8Can9yAHc-_dZ6nsfoon08i2-4OvEk">Computer Networks - Univesp (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLAp37wMSBouB__-47L4Y8jSsIUzqJIIMz">Hands-on Packet Tracer Classes - Hardware Redes Brasil (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLdsnXVqbHDUcTGjNZuRYCVj3AZtdt6oG7">Introduction to Networks - Fabio Akita (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.netacad.com/">Cisco Networking Academy</a>
+                    </li>
+                    <li>Computer Networking: A Top-Down Approach - Jim Kurose, Keith Ross</li>
+                    <li>Computer Networks - Andrew Stuart Tanenbaum</li>
+                </ul>
+                <h4>1. Networking Fundamentals</h4>
+                <p>Understand the basic concepts and essential terminology</p>
+                <ul>
+                    <li>What a computer network is</li>
+                    <li>Types of networks: LAN, WAN, MAN, PAN</li>
+                    <li>Communication models: client-server and peer-to-peer</li>
+                    <li>Network topologies: star, bus, ring, mesh</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a simple local network with two devices</li>
+                    <li>Try basic commands such as ping and tracert/traceroute</li>
+                </ul>
+                <h4>2. Reference Models (OSI and TCP/IP)</h4>
+                <p>Understand how data is transmitted between devices</p>
+                <ul>
+                    <li>OSI model (layers: physical, data link, network, transport, session, presentation, application).</li>
+                    <li>TCP/IP model (simplified layers)</li>
+                    <li>Comparison between OSI and TCP/IP</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Identify layers when analyzing network traffic</li>
+                    <li>Map protocols to their respective layers (e.g., HTTP at the application layer, TCP at the transport layer).</li>
+                </ul>
+                <h4>3. Addressing and Protocols</h4>
+                <p>Learn how devices identify and communicate with each other </p>
+                <ul>
+                    <li>IP addressing (IPv4 and IPv6)</li>
+                    <li>Subnets and network masks</li>
+                    <li>Common protocols: TCP, UDP, ICMP, ARP, DNS</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Configure static and dynamic IP addresses on devices</li>
+                    <li>Use tools such as nslookup, dig and ipconfig/ifconfig</li>
+                </ul>
+                <h4>4. Physical and Data Link Layers</h4>
+                <p>Understand how data is physically transmitted and the access protocols.</p>
+                <ul>
+                    <li>Transmission media: cables, optical fiber, wireless networks.</li>
+                    <li>Ethernet and Wi-Fi.</li>
+                    <li>Switching and MAC addressing.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Test physical connections with Ethernet cables.</li>
+                    <li>Set up Wi-Fi networks on a router.</li>
+                </ul>
+                <h4>5. Routing and Switching</h4>
+                <p>Learn how data is forwarded within and between networks.</p>
+                <ul>
+                    <li>Routers and switches: functions and differences</li>
+                    <li>Routing protocols: RIP, OSPF, BGP</li>
+                    <li>NAT and PAT (Port Address Translation)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Configure a static route on a router</li>
+                    <li>Simulate dynamic routing with OSPF using Packet Tracer</li>
+                </ul>
+                <h4>6. Network Security</h4>
+                <p>Understand the main threats and how to protect networks.</p>
+                <ul>
+                    <li>Firewalls, IDS and IPS</li>
+                    <li>VPNs and traffic encryption</li>
+                    <li>Common attacks: DDoS, spoofing, MITM (Man-in-the-Middle)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Configure a basic firewall (iptables on Linux)</li>
+                </ul>
+                <h4>7. Network Monitoring and Analysis</h4>
+                <p>Learn to capture and analyze traffic for troubleshooting and security</p>
+                <ul>
+                    <li>Monitoring tools (e.g., Wireshark, tcpdump, Nmap)</li>
+                    <li>Packet and network log analysis</li>
+                    <li>Anomaly detection</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Capture and analyze DNS and HTTP traffic with Wireshark</li>
+                    <li>Use Nmap to scan for open ports on a local network</li>
+                </ul>
+                <h3 id="c-programming">C Programming</h3>
+                <p>C is one of the most important and influential programming languages in computing, offering a solid basis for understanding operating systems, software development and low-level concepts such as memory management.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLa75BYTPDNKZWYypgOFEsX3H2Mg-SzuLW">C Language - "De aluno para aluno" channel (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLIfZMtpPYFP5qaS2RFQxcNVkmJLGQwyKE">Modern C Programming - Mente Binária (in Portuguese)</a>
+                    </li>
+                    <li>C: The Complete Reference - Herbert Schildt</li>
+                    <li>C How to Program - Harvey Deitel, Paul Deitel</li>
+                </ul>
+                <h4>1. C Language Fundamentals</h4>
+                <p>Become familiar with the syntax and basic structure of the language</p>
+                <ul>
+                    <li>History and characteristics of the C language</li>
+                    <li>Basic syntax: structure of a C program</li>
+                    <li>Data types (int, char, float, double)</li>
+                    <li>Arithmetic, relational and logical operators</li>
+                    <li>Standard input and output: printf and scanf</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Write simple programs such as "Hello World" and basic calculators</li>
+                    <li>Practice reading data from the keyboard and writing output</li>
+                </ul>
+                <h4>2. Control Flow in C</h4>
+                <p>Learn how to control program flow with decision and loop structures</p>
+                <ul>
+                    <li>Conditional structures: if, else if, else, switch</li>
+                    <li>Loop structures: for, while, do-while</li>
+                    <li>Break and continue</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create programs that use loops, such as multiplication tables</li>
+                    <li>Implement an interactive menu with the switch statement</li>
+                </ul>
+                <h4>3. Functions</h4>
+                <p>Understand the concept of modularity and code reuse</p>
+                <ul>
+                    <li>Function declaration and definition</li>
+                    <li>Parameters and return values</li>
+                    <li>Variable scope and lifetime (local and global).</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Write functions for simple mathematical calculations</li>
+                    <li>Implement modular programs by splitting functionality into several functions</li>
+                </ul>
+                <h4>4. Arrays and Strings</h4>
+                <p>Manipulate collections of data and work with text</p>
+                <ul>
+                    <li>One-dimensional and multidimensional arrays</li>
+                    <li>String manipulation using character arrays</li>
+                    <li>Standard string functions: strlen, strcpy, strcmp, etc.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create programs to find the largest and smallest number in an array</li>
+                    <li>Implement a program that reverses a string</li>
+                </ul>
+                <h4>5. Pointers</h4>
+                <p>Master one of the most powerful and complex concepts in C.</p>
+                <ul>
+                    <li>Pointer declaration and initialization</li>
+                    <li>The & (address-of) and * (dereference) operators</li>
+                    <li>Pointers and arrays</li>
+                    <li>Function pointers</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create programs that use pointers to manipulate arrays</li>
+                    <li>Implement a function that swaps the values of two variables using pointers</li>
+                </ul>
+                <h4>6. Structures and Unions</h4>
+                <p>Work with custom data types.</p>
+                <ul>
+                    <li>Declaring and using structures (struct)</li>
+                    <li>Nested structures</li>
+                    <li>Unions (union): memory sharing</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a structure to store a student's data (name, age, grades)</li>
+                    <li>Implement a program that uses unions to represent data of different types</li>
+                </ul>
+                <h4>7. Memory Management</h4>
+                <p>Learn to allocate and free memory dynamically.</p>
+                <ul>
+                    <li>Memory allocation functions: malloc, calloc, realloc, free</li>
+                    <li>Memory management and leaks</li>
+                    <li>Stack vs. heap</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a program that dynamically allocates memory for an array</li>
+                    <li>Test for memory leaks using tools such as valgrind</li>
+                </ul>
+                <h4>8. File Handling</h4>
+                <p>Learn to work with file input/output.</p>
+                <ul>
+                    <li>Opening, reading, writing and closing files</li>
+                    <li>Opening modes (r, w, a, etc.)</li>
+                    <li>Standard functions: fopen, fclose, fprintf, fscanf, fgets, fputs</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a program that reads and writes data in text files</li>
+                    <li>Implement a simple user registration system stored in files</li>
+                </ul>
+                <h3 id="data-structures-in-c">Data Structures in C</h3>
+                <p>Data structures are fundamental pillars for solving computational problems efficiently.
+                </p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://leetcode.com/">LeetCode - Online coding platform</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLqJK4Oyr5WSjQ584hwqaHJYDpDcYqS-HK">Data Structures in C - "Programe seu futuro" channel (in Portuguese)</a>
+                    </li>
+                    <li>Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People - Aditya Y. Bhargava</li>
+                    <li>Data Structures Using C - Aaron M. Tenenbaum</li>
+                </ul>
+                <h4>1. Data Structure Fundamentals</h4>
+                <p>Understand what data structures are and why they matter</p>
+                <ul>
+                    <li>Definition and types: linear (arrays, lists) vs. non-linear (trees, graphs)</li>
+                    <li>Time and space complexity (Big-O Notation)</li>
+                    <li>Basic operations: insertion, removal, search</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement functions to measure the complexity of basic algorithms</li>
+                    <li>Compare execution times of different approaches to the same problem</li>
+                </ul>
+                <h4>2. Arrays and Strings</h4>
+                <p>Work with static linear collections</p>
+                <ul>
+                    <li>Arrays: one-dimensional and multidimensional</li>
+                    <li>Strings as character arrays</li>
+                    <li>Operations: insertion, removal, search, sorting</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create string manipulation functions (e.g., reversing, checking for palindromes)</li>
+                </ul>
+                <h4>3. Linked Lists</h4>
+                <p>Introduce dynamic structures that use pointers or references</p>
+                <ul>
+                    <li>Singly linked list</li>
+                    <li>Doubly linked list</li>
+                    <li>Circular list</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a singly linked list with insertion and deletion</li>
+                    <li>Create a function to reverse a linked list</li>
+                </ul>
+                <h4>4. Stacks and Queues</h4>
+                <p>Learn linear structures with specific restrictions</p>
+                <ul>
+                    <li>Stacks: LIFO (Last In, First Out)</li>
+                    <li>Queues: FIFO (First In, First Out)</li>
+                    <li>Circular queue and deques (Double-Ended Queues)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a stack using arrays and linked lists</li>
+                    <li>Solve problems such as checking for balanced parentheses (using a stack)</li>
+                </ul>
+                <h4>5. Trees</h4>
+                <p>Work with hierarchical structures</p>
+                <ul>
+                    <li>Binary trees and binary search trees (BST)</li>
+                    <li>Traversals: pre-order, in-order, post-order</li>
+                    <li>Balanced trees (AVL, Red-Black Tree)</li>
+                    <li>Heap (Min-Heap, Max-Heap)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a binary tree with insertion and search</li>
+                    <li>Solve sorting problems using heapsort</li>
+                </ul>
+                <h4>6. Graphs</h4>
+                <p>Understand structures that represent connections and networks</p>
+                <ul>
+                    <li>Representations: adjacency list and adjacency matrix</li>
+                    <li>Types of graphs: directed, undirected, weighted</li>
+                    <li>Basic algorithms: DFS (Depth-First Search) and BFS (Breadth-First Search)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement DFS and BFS for graph exploration</li>
+                    <li>Solve connectivity and shortest path problems (e.g., Dijkstra)</li>
+                </ul>
+                <h4>7. Hash Tables</h4>
+                <p>Learn efficient storage and search techniques</p>
+                <ul>
+                    <li>Hash functions and collision resolution</li>
+                    <li>Chaining and open addressing</li>
+                    <li>Applications: dictionaries, frequency counting</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a hash table with chaining</li>
+                    <li>Solve word counting problems using hash tables</li>
+                </ul>
+                <h3 id="programming-paradigms">Programming Paradigms</h3>
+                <p>Programming paradigms are styles or approaches to solving computational problems and building software. Studying different paradigms helps expand your ability to think about problems in innovative ways and choose the right approach for each situation.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLsri1g4fxrjuf6UCYHqCmqsfXR4gofAFH">Programming Paradigms - João P. Leite (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a
+                            href="https://www.editorasynapse.org/wp-content/uploads/2021/03/paradigmas_programacao_uma_introducao_V0.pdf">Paradigmas de programação: Uma introdução - Various authors (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/watch?v=MI9cdxETA4c">Python? Java? Rust? What's the Difference? | Discussing Languages - Fábio Akita (in Portuguese)</a>
+                    </li>
+                </ul>
+                <h4>1. Fundamentals of Programming Paradigms</h4>
+                <p>Understand the concept of paradigms and why they matter</p>
+                <ul>
+                    <li>What a programming paradigm is</li>
+                    <li>Differences between paradigms: imperative, declarative, functional, object-oriented, logic</li>
+                    <li>Multi-paradigm languages (e.g., Python, JavaScript).</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Identify paradigms supported by languages you know</li>
+                    <li>Explore simple code examples in different paradigms</li>
+                </ul>
+                <h4>2. Imperative Paradigm</h4>
+                <p>Study the most fundamental approach to programming</p>
+                <ul>
+                    <li>Programming based on sequential commands</li>
+                    <li>Explicit control of program state</li>
+                    <li>Common structures: loops, conditionals, variables</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement basic algorithms (e.g., summing numbers, sorting)</li>
+                    <li>Work with global and local variables</li>
+                </ul>
+                <h4>3. Object-Oriented Paradigm (OOP)</h4>
+                <p>Learn to model systems based on objects that interact with each other</p>
+                <ul>
+                    <li>Classes, objects, methods, encapsulation</li>
+                    <li>Inheritance, polymorphism, abstraction</li>
+                    <li>Design patterns (e.g., Singleton, Factory)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a simple system using classes and inheritance (e.g., a registration system)</li>
+                    <li>Implement basic design patterns</li>
+                </ul>
+                <h4>4. Functional Paradigm</h4>
+                <p>Understand programming with pure functions and no shared state</p>
+                <ul>
+                    <li>Pure functions, immutability, referential transparency</li>
+                    <li>Recursion, higher-order functions</li>
+                    <li>Monads and function composition</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement recursive functions to calculate factorial or Fibonacci</li>
+                    <li>Solve problems using map, filter and reduce</li>
+                </ul>
+                <h4>5. Declarative Paradigm</h4>
+                <p>Learn to describe what should be done without specifying how</p>
+                <ul>
+                    <li>Focus on the "what" instead of the "how"</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Write complex SQL queries to manipulate data</li>
+                </ul>
+                <h4>6. Logic Paradigm</h4>
+                <p>Explore programming based on logic and inference</p>
+                <ul>
+                    <li>Defining facts, rules and queries</li>
+                    <li>Logical resolution and rule-based systems</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a basic inference system in Prolog (e.g., genealogy)</li>
+                </ul>
+                <h4>7. Structured Paradigm</h4>
+                <p>Understand the basis of programming organized into blocks and functions</p>
+                <ul>
+                    <li>Programming based on sequences, decisions and loops</li>
+                    <li>Modularity with functions</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement control structures (if-else, for, while) in an optimized way</li>
+                </ul>
+                <h4>8. Event-Driven Paradigm</h4>
+                <p>Learn to work with systems that respond to events</p>
+                <ul>
+                    <li>Asynchronous event handling</li>
+                    <li>Event loops, callbacks</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create an interactive browser application using JavaScript</li>
+                </ul>
+                <h4>9. Parallel and Concurrent Paradigm</h4>
+                <p>Learn to create programs that use multiple threads or processes</p>
+                <ul>
+                    <li>Multithreading, concurrency and parallelism</li>
+                    <li>Managing shared resources (locks, semaphores)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a program that sums numbers in parallel</li>
+                </ul>
+                <h4>10. Multi-Paradigm Languages</h4>
+                <p>Explore languages that support multiple paradigms</p>
+                <ul>
+                    <li>Combining programming styles in a single language, e.g., Python, JavaScript, Scala</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a program that uses object orientation and functional programming</li>
+                </ul>
+                <h3 id="information-security">Information Security</h3>
+                <p> Deep knowledge of the pillars of information security is indispensable for any ethical hacker or professional who wants to play an effective role in defending and exploiting systems. These pillars provide the theoretical and practical foundations needed to understand, assess and protect complex, constantly evolving infrastructures. A hacker who masters the concepts of the data life cycle, confidentiality, integrity and availability (CIA Triad) and frameworks such as the NIST Cybersecurity Framework, the US standards institute's guide to organizing security management, can understand in depth how systems interact. This makes it possible to identify non-obvious vulnerabilities and predict the impact of possible attacks on different layers of the infrastructure.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlaTyjolzCFC6IjLzO8O0XV">Information Security Course - Module 00 - Curso em Vídeo (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLAp37wMSBouB70jGTeT0JjW_LNC_JBHCo">Information Security Course - Hardware Redes Brasil (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PL41yJfzZogTTYLBnaF-7C73DD8IR1-nlA">Papo de Hacker - Guia Anônima (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@tecsecpodcast/videos">TecSec Podcast (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLZNetSgF1oyxQmxoBbJc3IiqaBV0EfnR1">Café Seguro Podcast (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@alcyjones/videos">True Hacking channel (in Portuguese)</a>
+                    </li>
+                </ul>
+                <h4>1. Data Life Cycle</h4>
+                <p>Understand how data flows within the organization and how it is protected at each stage.</p>
+                <ul>
+                    <li>Discovery: Identify critical data</li>
+                    <li>Classification: Define sensitivity levels</li>
+                    <li>Processing: Ensure security during use</li>
+                    <li>Storage: Physical and logical data protection</li>
+                    <li>Disposal: Secure destruction techniques</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Classify a fictional organization's dataset into sensitivity levels</li>
+                </ul>
+
+                <h4>2. Key Information Security Concepts</h4>
+                <p>Understand the fundamentals of information security.</p>
+                <ul>
+                    <li>Confidentiality, Integrity and Availability (CIA Triad)</li>
+                    <li>Risks, threats and vulnerabilities</li>
+                    <li>Security policies and governance</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Identify risks and vulnerabilities in a fictional scenario</li>
+                </ul>
+
+                <h4>3. People, Processes and Technologies</h4>
+                <p>Balance the three pillars for an integrated approach to security.</p>
+                <ul>
+                    <li>User training and awareness</li>
+                    <li>Developing robust security processes</li>
+                    <li>Implementing technologies such as firewalls, antivirus and monitoring systems</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Draw up a basic security training plan for employees of a fictional company</li>
+                </ul>
+
+                <h4>4. Confidentiality, Integrity and Availability (CIA Triad)</h4>
+                <p>Ensure the essential triad of information security.</p>
+                <ul>
+                    <li>Confidentiality: Encryption, access control</li>
+                    <li>Integrity: Hashing, audit logs</li>
+                    <li>Availability: Load balancing, redundancy</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate implementing encryption to protect data in transit</li>
+                </ul>
+
+                <h4>5. Malicious Code (Malware)</h4>
+                <p>Identify and mitigate threats caused by malware.</p>
+                <ul>
+                    <li>Types of malware: Viruses, worms, ransomware, trojans</li>
+                    <li>Detection tools: Antivirus, EDR</li>
+                    <li>Preventive practices: Updates, backups, email controls</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Analyze a fictional ransomware attack scenario and propose countermeasures</li>
+                </ul>
+
+                <h4>6. Risk Management</h4>
+                <p>Minimize the impact of threats through risk assessment and mitigation.</p>
+                <ul>
+                    <li>Risk identification: Mapping assets and threats</li>
+                    <li>Impact analysis: Assess financial and operational consequences</li>
+                    <li>Planning: Applying controls, contingency plans</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a risk management plan for a fictional organization</li>
+                </ul>
+
+                <h4>7. Information Security Models and Frameworks</h4>
+                <p>Apply reference frameworks for governance and controls.</p>
+                <ul>
+                    <li>COBIT: Corporate IT governance</li>
+                    <li>ISO/IEC 27001: Implementing security management systems</li>
+                    <li>PCI-DSS: Data security requirements for financial transactions</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Compare the requirements of ISO/IEC 27001 and COBIT in a case study</li>
+                </ul>
+
+                <h4>8. Cyber Kill Chain</h4>
+                <p>Identify and interrupt the cyberattack cycle.</p>
+                <ul>
+                    <li>Stages: Reconnaissance, intrusion, exploitation, exfiltration</li>
+                    <li>Defense tools: SIEM, IDS/IPS</li>
+                    <li>Mitigation strategies: Proactive blocking and continuous monitoring</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Map the stages of a fictional attack using the Cyber Kill Chain</li>
+                </ul>
+
+                <h4>9. MITRE ATT&CK</h4>
+                <p>Understand attack tactics, techniques and procedures (TTPs).</p>
+                <ul>
+                    <li>Tactics structure: Reconnaissance, execution, persistence</li>
+                    <li>Vulnerability mapping: Attack simulation</li>
+                    <li>Tools: Caldera, ATT&CK Navigator</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate a vulnerability analysis using the ATT&CK Navigator</li>
+                </ul>
+
+                <h4>10. Critical Security Controls (CIS Controls)</h4>
+                <p>Implement prioritized controls to reduce cyberattack risk.</p>
+                <ul>
+                    <li>Inventory and control of hardware and software assets</li>
+                    <li>Configuration management: Secure defaults</li>
+                    <li>Continuous monitoring: Anomaly detection</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement the first five CIS critical controls in a fictional scenario</li>
+                </ul>
+
+                <h4>11. NIST Cybersecurity Framework (CSF)</h4>
+                <p>Adopt a structured approach to security management.</p>
+                <ul>
+                    <li>Core functions: Identify, Protect, Detect, Respond, Recover</li>
+                    <li>Integration with organizational processes</li>
+                    <li>Customizing the framework for different sectors</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a security plan based on the NIST CSF for a fictional company</li>
+                </ul>
+
+                <h4>12. Cyber Hygiene (Awareness)</h4>
+                <p>Create a security culture in the organization.</p>
+                <ul>
+                    <li>Best practices: Regular updates, strong passwords, backups</li>
+                    <li>Regular awareness training</li>
+                    <li>Practical simulations: Phishing, use of unauthorized devices</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Develop a cyber hygiene training plan for employees</li>
+                </ul>
+
+                <h4>13. Privacy: Key Regulations and Concepts</h4>
+                <p>Ensure regulatory compliance and protect personal data.</p>
+                <ul>
+                    <li>Regulations: GDPR, LGPD (Brazil's data protection law)</li>
+                    <li>Key concepts: Consent, data subject rights</li>
+                    <li>Anonymization and pseudonymization</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Map LGPD privacy requirements to a fictional data processing scenario</li>
+                </ul>
+
+                <h4>14. Cryptography Fundamentals</h4>
+                <p>Protect data using cryptographic algorithms.</p>
+                <ul>
+                    <li>Types of encryption: Symmetric, asymmetric</li>
+                    <li>Algorithms: AES, RSA, SHA</li>
+                    <li>Digital certificates and PKI (Public Key Infrastructure)</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a symmetric encryption algorithm in a fictional application</li>
+                </ul>
+
+                <h4>15. Authentication and Authorization</h4>
+                <p>Control access to systems and information securely.</p>
+                <ul>
+                    <li>Authentication methods: Passwords, biometrics, MFA (multi-factor authentication)</li>
+                    <li>Authorization models: RBAC (role-based access control), ABAC</li>
+                    <li>Session and token management</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Develop a basic authentication and authorization system for a fictional website</li>
+                </ul>
+
+                <h2 id="specializing-in-web-hacking">Specializing in Web Hacking</h2>
+                <h3 id="web-development">Web Development</h3>
+                <p>Web development is an essential skill for hackers, because it provides the fundamental knowledge of how websites and applications work, making it possible to identify vulnerabilities and exploit security flaws. Understanding technologies such as HTML, CSS, JavaScript and PHP makes it possible to grasp the structure, behavior and interaction between frontend and backend.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n">Complete, up-to-date HTML5 and CSS3 course (Module 1) - Curso em Vídeo (in Portuguese) </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlUpEXkY1AyVLQGcpSgVF8s">Complete, up-to-date HTML5 and CSS3 course (Module 2) - Curso em Vídeo (in Portuguese) </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dmcAviDwiGgHbeEJToxbOpZ">Complete, up-to-date HTML5 and CSS3 course (Module 3) - Curso em Vídeo (in Portuguese) </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dkcVCk2Bn_fdVQ81Fkrh6WT">Complete, up-to-date HTML5 and CSS3 course (Module 4) - Curso em Vídeo (in Portuguese) </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLx4x_zx8csUg_AxxbVWHEyAJ6cBdsYc0T">Complete, Professional JavaScript - CFBCursos (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PL0N5TAOhX5E9eJ9Ix6YUIgEw3lNmaIEE9">PHP 8 Course from Zero to Professional - UnSet (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLdsnXVqbHDUc7htGFobbZoNen3r_wm3ki">Programming for Beginners - Fabio Akita (in Portuguese)</a>
+                    </li>
+                </ul>
+                <h4>1. HTML Fundamentals</h4>
+                <p>Learn to structure web pages with HTML.</p>
+                <ul>
+                    <li>Basic elements: <code>&lt;!DOCTYPE&gt;</code>, <code>&lt;html&gt;</code>,
+                        <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>.
+                    </li>
+                    <li>Semantic structure: <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>,
+                        <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>.
+                    </li>
+                    <li>Forms: <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>,
+                        <code>&lt;textarea&gt;</code>.
+                    </li>
+                    <li>Links and navigation: <code>&lt;a&gt;</code>, anchors, <code>target</code>. </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a page with a title, paragraphs, images and links.</li>
+                    <li>Create a simple form with text fields, radio buttons and checkboxes.</li>
+                </ul>
+                <h4>2. CSS Fundamentals</h4>
+                <p>Style pages and improve the visual experience.</p>
+                <ul>
+                    <li>Basic selectors: class (<code>.class</code>), ID (<code>#id</code>), elements (<code>h1</code>, <code>p</code>).
+                    </li>
+                    <li>Essential properties: colors, margins, borders and fonts.</li>
+                    <li>Layouts: <code>display</code> (<code>block</code>, <code>inline</code>, <code>flex</code>,
+                        <code>grid</code>), positioning.
+                    </li>
+                    <li>Responsiveness: media queries, relative units (<code>em</code>, <code>%</code>,
+                        <code>vh</code>, <code>vw</code>).
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a website with a responsive layout using Flexbox.</li>
+                    <li>Style a form with borders, colors and spacing.</li>
+                </ul>
+                <h4>3. JavaScript Fundamentals</h4>
+                <p>Add interactivity and logic to the front end.</p>
+                <ul>
+                    <li>Variables, data types and operators.</li>
+                    <li>DOM manipulation: <code>document.getElementById</code>, <code>querySelector</code>. </li>
+                    <li>Events: clicks, keys, changes (<code>onclick</code>, <code>onchange</code>). </li>
+                    <li>Functions and basic loops.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a counter that goes up/down when buttons are clicked.</li>
+                    <li>Validate a form by checking required fields.</li>
+                </ul>
+                <h4>4. Advanced JavaScript</h4>
+                <p>Learn deeper concepts and modern practices.</p>
+                <ul>
+                    <li>Promises and async/await.</li>
+                    <li>APIs: Fetch, consuming REST APIs.</li>
+                    <li>Modularization: ES6 modules (<code>import</code>, <code>export</code>). </li>
+                    <li>Frameworks and libraries: introduction to React or Vue.js.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a search system that consumes data from an API.</li>
+                    <li>Create an image gallery component with React.</li>
+                </ul>
+                <h4>5. PHP Fundamentals</h4>
+                <p>Learn the server side for dynamic pages.</p>
+                <ul>
+                    <li>Basic PHP syntax and structure.</li>
+                    <li>Integration with HTML: <code>&lt;?php echo ?&gt;</code>. </li>
+                    <li>Variables, loops and functions.</li>
+                    <li>Form handling: <code>$_GET</code>, <code>$_POST</code>. </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a simple login form that displays the submitted data.</li>
+                    <li>Create a script that adds two numbers received via a form.</li>
+                </ul>
+                <h4>6. Integration and Deployment</h4>
+                <p>Publish and maintain web applications.</p>
+                <ul>
+                    <li>Set up a local environment (XAMPP, WAMP or Docker).</li>
+                    <li>Deploying to servers: FTP, cPanel or services such as Heroku.</li>
+                    <li>Security concepts: HTTPS, sanitization, validation.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Publish a site on GitHub Pages.</li>
+                    <li>Deploy a PHP application on the local server.</li>
+                </ul>
+                <h3 id="databases">Databases</h3>
+                <p>Databases play a crucial role in the infrastructure of practically every modern application, storing everything from user information to financial and operational data. For a hacker, understanding databases and the SQL language is an essential skill, since many critical vulnerabilities are directly related to the interaction between applications and their databases.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/watch?v=G7bMwefn8RQ">SQL Course - Dev Aprender | Jhonatan de Souza (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLxI8Can9yAHeHQr2McJ01e-ANyh3K0Lfq">Databases - Univesp (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/watch?v=Bfm3Ms2cTg0">Discussing Databases | From the Early Days to Big Data - Fábio Akita (in Portuguese)</a>
+                    </li>
+                </ul>
+                <h4>1. Database Fundamentals</h4>
+                <p>Understand the basic concepts and structure of a relational database.</p>
+                <ul>
+                    <li>Concepts: tables, rows, columns and keys.</li>
+                    <li>Data modeling: entities, attributes, relationships.</li>
+                    <li>Primary and foreign keys.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Model a simple database for a library with tables for books, authors and categories.</li>
+                    <li>Identify the primary and foreign keys in the model.</li>
+                </ul>
+                <h4>2. Basic SQL</h4>
+                <p>Learn the essential data manipulation commands.</p>
+                <ul>
+                    <li>Basic commands: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>,
+                        <code>DELETE</code>.
+                    </li>
+                    <li>Filters and conditions: <code>WHERE</code>, <code>AND</code>, <code>OR</code>. </li>
+                    <li>Sorting and limits: <code>ORDER BY</code>, <code>LIMIT</code>. </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a users table and add records using <code>INSERT</code>. </li>
+                    <li>Query users by age using <code>SELECT</code> and <code>WHERE</code>. </li>
+                </ul>
+                <h4>3. Functions and Aggregations</h4>
+                <p>Use functions to perform calculations and operations on datasets.</p>
+                <ul>
+                    <li>Aggregate functions: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code>,
+                        <code>MIN</code>.
+                    </li>
+                    <li>Grouping data: <code>GROUP BY</code>. </li>
+                    <li>Filtering groups: <code>HAVING</code>. </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Calculate the average product price in a sales table.</li>
+                    <li>Count the number of users per city using <code>GROUP BY</code>. </li>
+                </ul>
+                <h4>4. Joins and Relationships</h4>
+                <p>Learn to combine data from multiple tables.</p>
+                <ul>
+                    <li>Types of joins: <code>INNER JOIN</code>, <code>LEFT JOIN</code>, <code>RIGHT JOIN</code>,
+                        <code>FULL OUTER JOIN</code>.
+                    </li>
+                    <li>Relationships between tables: 1:1, 1:N, N:M.</li>
+                    <li>Join data from tables with foreign keys.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Perform a <code>JOIN</code> between orders and customers tables to display combined information. </li>
+                    <li>Create a query that lists products and their categories.</li>
+                </ul>
+                <h4>5. Subqueries and Advanced Operations</h4>
+                <p>Master subqueries and complex manipulations.</p>
+                <ul>
+                    <li>Subqueries in <code>SELECT</code>, <code>FROM</code> and <code>WHERE</code>. </li>
+                    <li>Operators: <code>IN</code>, <code>EXISTS</code>, <code>ANY</code>, <code>ALL</code>. </li>
+                    <li>Views: creating and using <code>VIEW</code>. </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Use a subquery to list customers with orders above a given amount.</li>
+                    <li>Create a <code>VIEW</code> to display sales data grouped by month. </li>
+                </ul>
+                <h4>6. Indexes and Optimization</h4>
+                <p>Learn to improve query performance.</p>
+                <ul>
+                    <li>Creating and using indexes.</li>
+                    <li>Understanding and interpreting execution plans.</li>
+                    <li>Query optimization and table normalization.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create indexes to improve the performance of a query on a table with many records.</li>
+                    <li>Analyze the execution plan of a complex query and optimize it.</li>
+                </ul>
+                <h4>7. Transactions and Concurrency Control</h4>
+                <p>Ensure data consistency and integrity.</p>
+                <ul>
+                    <li>Transaction commands: <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>. </li>
+                    <li>Concurrency control: locks, transaction isolation.</li>
+                    <li>ACID (Atomicity, Consistency, Isolation, Durability).</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement transactions to ensure consistency across multiple tables.</li>
+                    <li>Test different isolation levels and observe the effects.</li>
+                </ul>
+                <h4>8. Backup and Restore</h4>
+                <p>Learn to protect and restore data in failure scenarios.</p>
+                <ul>
+                    <li>Full and incremental database backups.</li>
+                    <li>Data restoration.</li>
+                    <li>Backup automation.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Perform a full backup of a database.</li>
+                    <li>Restore the database from a backup and check data consistency.</li>
+                </ul>
+                <h3 id="web-security">Web Security</h3>
+                <p>Web security is fundamental for ethical hackers, because it makes it possible to identify and mitigate vulnerabilities that could compromise sensitive data, systems and users. Understanding web security principles enables professionals to protect applications against real threats, such as injection attacks, XSS (cross-site scripting, which injects a script to run in someone else's browser) and API exploitation. This knowledge is also essential for building more robust systems, ensuring compliance with security standards and staying ahead of cybercriminals' strategies. </p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://portswigger.net/web-security/all-topics"> PortSwigger Academy</a>
+                    </li>
+                    <li>
+                        <a href="https://pentesterlab.com/">PentesterLab</a>
+                    </li>
+                    <li>
+                        <a href="https://www.hackthebox.com/">HackTheBox</a>
+                    </li>
+                    <li>
+                        <a href="https://tryhackme.com/">TryHackMe</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@HackingnaWeb/videos">Hacking na Web channel (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLidFt61KMVZZSrBV0QcDOyHkNF0o1PblQ">Secure Software Development Course - Safesrc (in Portuguese)</a>
+                    </li>
+                    <li>The Web Application Hacker's Handbook - Dafydd Stuttard, Marcus Pinto</li>
+                    <li>Hacking APIs: Breaking Web Application Programming Interfaces - Corey J Ball</li>
+                </ul>
+
+                <h4>1. Web Security Fundamentals</h4>
+                <p>Understand the basic concepts of web application security, protocols and essential security testing tools.</p>
+                <ul>
+                    <li>Web Requests
+                        <ul>
+                            <li>Learn how HTTP requests work and how web applications communicate with backends.</li>
+                        </ul>
+                    </li>
+                    <li>Introduction to Web Applications
+                        <ul>
+                            <li>Understand the fundamentals of web applications and how to analyze them from a security perspective.</li>
+                        </ul>
+                    </li>
+                    <li>Using Web Proxies
+                        <ul>
+                            <li>Explore essential tools such as Burp Suite and OWASP ZAP to intercept and modify HTTP/HTTPS requests.</li>
+                        </ul>
+                    </li>
+                    <li>Information Gathering - Web Edition
+                        <ul>
+                            <li>Study active and passive reconnaissance techniques, including DNS enumeration, header analysis and web technology fingerprinting.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Intercept and analyze HTTP requests using a proxy such as Burp Suite or OWASP ZAP.</li>
+                    <li>Fingerprint a web application, identifying the servers and technologies in use.</li>
+                </ul>
+                <h4>2. Web Application Reconnaissance </h4>
+                <p>The process of gathering information about web applications and their components to identify possible points of attack.</p>
+                <ul>
+                    <li>Passive and Active Information Gathering
+                        <p>Obtaining data about the target without direct interaction (passive) or with minimal interaction (active).
+                        </p>
+                    </li>
+                    <li>DNS Mapping
+                        <p>Identifying subdomains, DNS records and configurations for possible attack vectors.</p>
+                    </li>
+                    <li>Web Application Mapping
+                        <p>Identifying pages, endpoints and technologies used by the application.</p>
+                    </li>
+                    <li>API Mapping
+                        <p>Locating API endpoints and analyzing their documentation and behavior.</p>
+                    </li>
+                    <li>Frontend Code Analysis
+                        <p>Inspecting HTML, CSS and JavaScript code to find sensitive information or security flaws.</p>
+                    </li>
+                    <li>Social Engineering for Web Attacks
+                        <p>Using persuasion and manipulation techniques to obtain sensitive information from users or administrators.</p>
+                    </li>
+                    <li>Automated Scanning of Web Systems
+                        <p>Using tools such as Nmap, Nikto and Burp Suite to discover vulnerabilities in the application.
+                        </p>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Perform passive reconnaissance using tools such as OSINT Framework</li>
+                    <li>Run a DNS scan with the DNSRecon tool</li>
+                    <li>Map the endpoints of a fictional web application using Burp Suite</li>
+                </ul>
+
+                <h4>3. Server-Side Vulnerabilities</h4>
+                <p>Understand the main server-side vulnerabilities that can compromise applications and how to mitigate them.
+                </p>
+                <ul>
+                    <li>SQL Injection
+                        <ul>
+                            <li>Inserting malicious SQL commands into user input.</li>
+                        </ul>
+                    </li>
+                    <li>Command Injection
+                        <ul>
+                            <li>Executing commands on the server's operating system.</li>
+                        </ul>
+                    </li>
+                    <li>Insecure Direct Object References (IDOR)
+                        <ul>
+                            <li>Direct access to sensitive objects without permission checks.</li>
+                        </ul>
+                    </li>
+                    <li>Authentication and Session Management Issues
+                        <ul>
+                            <li>Problems in the implementation of authentication or session management.</li>
+                        </ul>
+                    </li>
+                    <li>Deserialization Vulnerabilities
+                        <ul>
+                            <li>Malicious input that, when deserialized, can execute unauthorized code.</li>
+                        </ul>
+                    </li>
+                    <li>Cross-Site Request Forgery (CSRF)
+                        <ul>
+                            <li>Forcing the victim's browser to perform authenticated actions without their consent.</li>
+                        </ul>
+                    </li>
+                    <li>Privilege Escalation
+                        <ul>
+                            <li>Gaining administrative access due to inadequate permission control.</li>
+                        </ul>
+                    </li>
+                    <li>File Upload Vulnerabilities
+                        <ul>
+                            <li>Uploading malicious files that can be executed on the server.</li>
+                        </ul>
+                    </li>
+                    <li>Server-Side Request Forgery (SSRF)
+                        <ul>
+                            <li>Forcing the server to make requests to unauthorized destinations.</li>
+                        </ul>
+                    </li>
+                    <li>Misconfiguration
+                        <ul>
+                            <li>Inadequate settings or insecure defaults.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate a SQL Injection attack in a safe environment, such as OWASP Juice Shop or DVWA.</li>
+                    <li>Exploit file inclusion vulnerabilities (LFI/RFI) using a controlled application such as DVWA.</li>
+                    <li>Analyze a CSRF case using tools such as OWASP ZAP to identify and mitigate the problem.</li>
+                    <li>Investigate Privilege Escalation scenarios on misconfigured servers.</li>
+                    <li>Identify possible SSRF points in APIs and carry out controlled exploitation tests.</li>
+                    <li>Test server configurations using tools such as Nmap and Nikto to find common configuration errors.</li>
+                </ul>
+
+                <h4>4. Client-Side Vulnerabilities</h4>
+                <p>These vulnerabilities occur on the client side, usually in the user's browser or device, and can compromise the security of the application and of user data.</p>
+                <ul>
+                    <li>Cross-Site Scripting (XSS)
+                        <ul>
+                            <li>Injection of malicious scripts that run in the victim's browser.</li>
+                        </ul>
+                    </li>
+                    <li>Local Storage/Session Storage Vulnerabilities
+                        <ul>
+                            <li>Sensitive data kept in local storage can be accessed by malicious scripts.</li>
+                        </ul>
+                    </li>
+                    <li>Man-in-the-Middle (MitM)
+                        <ul>
+                            <li>Data exchanged between client and server can be intercepted and manipulated.</li>
+                        </ul>
+                    </li>
+                    <li>Misconfigured Cross-Origin Resource Sharing (CORS)
+                        <ul>
+                            <li>Allowing untrusted origins to access protected resources.</li>
+                        </ul>
+                    </li>
+                    <li>Clickjacking
+                        <ul>
+                            <li>Tricks the user into clicking elements disguised as something else.</li>
+                        </ul>
+                    </li>
+                    <li>DOM Manipulation Attacks
+                        <ul>
+                            <li>Direct manipulation of the DOM to change the application's behavior.</li>
+                        </ul>
+                    </li>
+                    <li>Use of Insecure Resources
+                        <ul>
+                            <li>Including scripts or libraries from untrusted external sources.</li>
+                        </ul>
+                    </li>
+                    <li>Information Leakage in the Frontend
+                        <ul>
+                            <li>Confidential data exposed in source code or error messages.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate XSS attacks using tools such as OWASP Juice Shop or DVWA.</li>
+                    <li>Exploit misconfigured CORS and demonstrate how to protect APIs against unauthorized access.</li>
+                    <li>Set up Clickjacking scenarios and use HTTP headers (X-Frame-Options) for protection.</li>
+                    <li>Analyze local storage vulnerabilities in SPAs (Single Page Applications).</li>
+                </ul>
+                <h4>5. API Vulnerabilities</h4>
+                <p>These vulnerabilities occur in the design, development or implementation of APIs and can expose sensitive application data and functionality.</p>
+                <ul>
+                    <li>Excessive Data Exposure
+                        <p>APIs return more data than necessary, exposing sensitive information.</p>
+                    </li>
+                    <li>Broken Access Control
+                        <p>Failure to correctly validate permissions for accessing specific resources.</p>
+                    </li>
+                    <li>Lack of Rate Limiting
+                        <p>The absence of control over the number of requests allows attacks such as brute force or DoS.
+                        </p>
+                    </li>
+                    <li>Insecure Authentication
+                        <p>Lack of robust protection in login or token processes, making unauthorized access easier.</p>
+                    </li>
+                    <li>Code Injection
+                        <p>APIs vulnerable to injection, such as SQL Injection, XML Injection or Command Injection.</p>
+                    </li>
+                    <li>Insufficient Input Validation
+                        <p>Malformed data sent by the client causes unexpected behavior.</p>
+                    </li>
+                    <li>Misconfigured Cross-Origin Resource Sharing (CORS)
+                        <p>Allows requests from untrusted origins to protected APIs.</p>
+                    </li>
+                    <li>Lack of Encryption
+                        <p>Transmitting data in plain text, exposing sensitive information to interception attacks.
+                        </p>
+                    </li>
+                    <li>Improper Error Handling
+                        <p>Detailed error messages expose internal API information.</p>
+                    </li>
+                    <li>HTTP Method Abuse
+                        <p>Improper configuration of HTTP methods (e.g., GET, POST, DELETE) allows unauthorized actions.
+                        </p>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate a brute force attack on an API without rate limiting</li>
+                    <li>Analyze a fictional API and implement robust access controls</li>
+                </ul>
+
+                <br><br>
+
+                <h3 id="certifications">Certifications</h3>
+                <p>Certifications are essential for a web hacker, because they validate technical knowledge, methodologies and ethical practices, as well as providing a competitive edge in the market. </p>
+                <h4>Stand Out in the Market</h4>
+                <ul>
+                    <li>
+                        <a href="https://security.ine.com/certifications/ewpt-certification/">Web Application Penetration Tester (eWPT) - INE Security</a>
+                    </li>
+                    <li>
+                        <a href="https://security.ine.com/certifications/ewptx-certification/">Web Application Penetration Tester eXtreme (eWPTX) - INE Security</a>
+                    </li>
+                    <li>
+                        <a href="https://academy.hackthebox.com/preview/certifications/htb-certified-bug-bounty-hunter">Bug Bounty Hunting Certification (HTB CBBH) - HackTheBox Academy</a>
+                    </li>
+                    <li>
+                        <a
+                            href="https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-expert">Advanced Web Penetration Testing Certification (HTB CWEE) - HackTheBox Academy</a>
+                    </li>
+                    <li>
+                        <a href="https://portswigger.net/web-security/certification">Burp Suite Certified Practitioner (BSCP) - PortSwigger Academy</a>
+                    </li>
+                    <li>
+                        <a href="https://www.offsec.com/courses/web-200/">Foundational Web Application Assessments with Kali Linux (WEB-200) - OffSec</a>
+                    </li>
+                    <li>
+                        <a href="https://www.offsec.com/courses/web-300/">Advanced Web Attacks and Exploitation (WEB-300) - OffSec </a>
+                    </li>
+                    <li>
+                        <a href="https://www.apisecuniversity.com/courses/certified-api-security-analyst-exam">Certified API Security Analyst (CASA) - APIsec University </a>
+                    </li>
+                    <li>
+                        <a href="https://www.apisecuniversity.com/courses/api-security-certified-professional-exam">API Security Certified Professional (ASCP) - APIsec University </a>
+                    </li>
+                </ul>
+
+                <h2 id="specializing-in-infrastructure-hacking">Specializing in Infrastructure Hacking</h2>
+                <h3 id="active-directory">Active Directory</h3>
+                <p>Active Directory (AD) is a technology widely used by companies around the world to manage users, computers and resources within a corporate network. Created by Microsoft, it is the heart of most corporate Windows networks, serving as the central point for authentication and authorization. For hackers, understanding how AD works is essential, since it is one of the main targets in attacks on enterprise networks.
+                </p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.youtube.com/playlist?list=PLFajyb7NamFBVdBkYsdaaEMYqjLFxR70x">Active Directory Mini-Course - SysAdminBr (in Portuguese)</a>
+                    </li>
+                    <li>
+                        <a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-ad-ds/">Introduction to AD DS - Microsoft Learn</a>
+                    </li>
+                </ul>
+                <h4>1. Active Directory Fundamentals</h4>
+                <p>Understand the structure and basic concepts of Active Directory.</p>
+                <ul>
+                    <li>Domains, trees and forests.</li>
+                    <li>AD objects: users, groups, computers and organizational units (OUs).</li>
+                    <li>Authentication and authorization.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Set up a simple Active Directory domain in a virtual lab.</li>
+                    <li>Create and manage objects such as users and groups.</li>
+                </ul>
+                <h4>2. Group Policy Management (GPO)</h4>
+                <p>Understand and configure Group Policy Objects (GPOs) to manage settings and permissions.</p>
+                <ul>
+                    <li>User and computer settings.</li>
+                    <li>Applying policies based on OUs.</li>
+                    <li>Software restrictions and startup scripts.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create a GPO to enforce password policies in a domain.</li>
+                    <li>Configure a policy that restricts the use of certain applications.</li>
+                </ul>
+                <h4>3. Authentication Protocols</h4>
+                <p>Explore the protocols used by Active Directory for authentication.</p>
+                <ul>
+                    <li>NTLM (Windows NT LAN Manager).</li>
+                    <li>Kerberos.</li>
+                    <li>LDAP (Lightweight Directory Access Protocol).</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Configure a system for Kerberos authentication.</li>
+                    <li>Explore LDAP queries to obtain user information.</li>
+                </ul>
+                <h4>4. Reconnaissance and Mapping</h4>
+                <p>Learn to gather information and map Active Directory structures.</p>
+                <ul>
+                    <li>Mapping users, groups and permissions.</li>
+                    <li>Reconnaissance tools: BloodHound, ADExplorer.</li>
+                    <li>Identifying trust relationships between domains.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Use BloodHound to map a lab domain.</li>
+                    <li>Identify high-privilege accounts and privilege escalation paths.</li>
+                </ul>
+                <h4>5. Attacks on Active Directory</h4>
+                <p>Study exploitation techniques and compromise networks with AD.</p>
+                <ul>
+                    <li>Pass-the-Hash and Pass-the-Ticket.</li>
+                    <li>Kerberoasting and DCSync.</li>
+                    <li>Golden Ticket and Silver Ticket attacks.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Carry out a Pass-the-Hash attack in a controlled environment.</li>
+                    <li>Capture and crack hashes with Kerberoasting.</li>
+                </ul>
+                <h4>6. Persistence in Active Directory</h4>
+                <p>Learn methods used to maintain access in compromised networks.</p>
+                <ul>
+                    <li>Modifying user attributes (SIDHistory, AdminSDHolder).</li>
+                    <li>Creating backdoors with GPOs or hidden accounts.</li>
+                    <li>Manipulating SPNs (Service Principal Names).</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create an account with elevated privileges for persistence in a domain.</li>
+                    <li>Change user attributes to manipulate permissions.</li>
+                </ul>
+                <h4>7. Defending and Protecting Active Directory</h4>
+                <p>Implement security measures to protect Active Directory.</p>
+                <ul>
+                    <li>Hardening administrative accounts.</li>
+                    <li>Monitoring AD logs and events.</li>
+                    <li>Applying least privilege principles.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Set up monitoring of suspicious activity using tools such as Sysmon.</li>
+                    <li>Review and apply hardening to a domain configuration.</li>
+                </ul>
+                <h3 id="exploitation">Exploitation</h3>
+                <p>The offensive mindset goes beyond simply using tools; it is about thinking like an attacker, anticipating their methods, strategies and goals. This mindset is crucial for testing an organization's resilience in real situations, exploiting authentication flaws, misconfigured permissions or even human error. For example, Active Directory, widely used for identity management in companies, is a recurring target because of its complexity and its dependence on protocols such as Kerberos and NTLM, the Windows authentication protocols, which can be exploited through attacks such as Pass-the-Hash (authenticating with the password hash, without needing to know the password) or Golden Ticket (forging valid Kerberos tickets for any user after stealing the domain key).</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.hackthebox.com/">HackTheBox</a>
+                    </li>
+                    <li>
+                        <a href="https://tryhackme.com/">TryHackMe</a>
+                    </li>
+                    <li>
+                        <a href="https://picoctf.org/">PicoCTF</a>
+                    </li>
+                    <li>
+                        <a href="https://www.vulnhub.com/">VulnHub</a>
+                    </li>
+                    <li>
+                        <a href="https://www.offsec.com/metasploit-unleashed/">Metasploit Unleashed - OffSec</a>
+                    </li>
+                    <li>The Art of Network Penetration Testing: How to Take Over Any Company in the World - Royce Davis</li>
+                    <li>Advanced Penetration Testing: Hacking the World's Most Secure Networks - Wil Allsopp</li>
+                </ul>
+                <h4>1. Learning to Use PowerShell Offensively</h4>
+                <p>Use PowerShell to perform offensive actions in Active Directory-based networks.</p>
+                <ul>
+                    <li>Basic commands: <code>Get-ADUser</code>, <code>Get-ADComputer</code>, <code>Get-ACL</code></li>
+                    <li>Task automation: Creating offensive scripts</li>
+                    <li>Offensive tools: PowerView, PowerSploit</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Create scripts to enumerate users and groups in a fictional domain</li>
+                    <li>Simulate collecting permission information in a test environment</li>
+                </ul>
+
+                <h4>2. Enumerating Domains, Services and ACLs</h4>
+                <p>Identify useful information about the domain and exploit misconfigurations.</p>
+                <ul>
+                    <li>Enumerating users, computers and groups in the domain</li>
+                    <li>Identifying misconfigured permissions in ACLs (Access Control Lists)</li>
+                    <li>Tools: PowerView, SharpHound, ldapsearch</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Use PowerView to list users with administrative permissions</li>
+                    <li>Identify excessive permissions on groups or users using SharpHound</li>
+                </ul>
+
+                <h4>3. Learning and Using BloodHound</h4>
+                <p>Map relationships and identify attack paths in an Active Directory environment.</p>
+                <ul>
+                    <li>Installing and configuring BloodHound</li>
+                    <li>Collecting data with SharpHound for graph analysis</li>
+                    <li>Identifying Trust Relationships and privilege escalation paths</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Collect data with SharpHound and import it into BloodHound</li>
+                    <li>Map possible attack paths to an administrative account in a simulated environment</li>
+                </ul>
+
+                <h4>4. Performing Lateral Movement in the Domain</h4>
+                <p>Exploit machines and users in the same domain to expand control and reach critical resources.</p>
+                <ul>
+                    <li>Lateral movement methods: PsExec, WMIExec, SMBExec</li>
+                    <li>Exploiting in-memory credentials and active sessions</li>
+                    <li>Tools: CrackMapExec, Impacket</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Use WMIExec to access another machine in the domain</li>
+                    <li>Simulate using SMBExec to exploit shared resources in the domain</li>
+                    <li>Identify available credentials using CrackMapExec</li>
+                </ul>
+                <h4>5. Understanding the Kerberos Protocol and Its Tickets</h4>
+                <p>Understand how the Kerberos protocol works and its vulnerabilities.</p>
+                <ul>
+                    <li>Basic concepts: TGT (Ticket Granting Ticket) and TGS (Ticket Granting Service)</li>
+                    <li>How Kerberos-based authentication works</li>
+                    <li>Tools: Rubeus, Impacket</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Capture Kerberos tickets with Rubeus in a simulated environment</li>
+                    <li>Decode Kerberos tickets and analyze their contents</li>
+                </ul>
+
+                <h4>6. Using Mimikatz and Its Modules</h4>
+                <p>Use Mimikatz to capture credentials and exploit vulnerabilities in the domain.</p>
+                <ul>
+                    <li>Dumping credentials from memory</li>
+                    <li>Extracting hashes and Kerberos tickets</li>
+                    <li>Configuring and using advanced modules</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Dump credentials using Mimikatz</li>
+                    <li>Simulate extracting NTLM hashes and using them for authentication</li>
+                </ul>
+
+                <h4>7. Attacks on the Kerberos Protocol - Golden/Silver Ticket and Kerberoasting</h4>
+                <p>Exploit advanced vulnerabilities in the Kerberos protocol to compromise the domain.</p>
+                <ul>
+                    <li>Golden Ticket: Creating a forged TGT</li>
+                    <li>Silver Ticket: Creating a forged TGS</li>
+                    <li>Kerberoasting: Obtaining service hashes for offline cracking</li>
+                    <li>Tools: Rubeus, Mimikatz</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate a Kerberoasting attack and crack the collected hashes</li>
+                    <li>Generate a Golden Ticket to access administrative resources in the domain</li>
+                </ul>
+
+                <h4>8. Escalating Privileges Within the Domain and Across Forests</h4>
+                <p>Gain full control of the domain and exploit relationships between forests to escalate privileges.</p>
+                <ul>
+                    <li>Privilege escalation: Exploiting GPOs, ACLs and misconfigured permissions</li>
+                    <li>Exploiting trusts between forests to access other domains</li>
+                    <li>Tools: BloodHound, ADExplorer</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate privilege escalation by exploiting misconfigured permissions</li>
+                    <li>Use BloodHound to map trust relationships and exploit another domain</li>
+                </ul>
+                <h3 id="post-exploitation">Post-Exploitation</h3>
+                <p>Post-exploitation is a fundamental stage for a hacker, because this is when the true impact of an attack is maximized. After compromising a system, the hacker assesses the assets accessed, extracts valuable information, establishes persistence (a way to keep access even after a reboot or a password change) and plans future movements within the network. This process makes it possible to identify sensitive data, such as credentials and critical configurations, and to exploit trust relationships to extend the reach of the attack. Post-exploitation also offers insights into the infrastructure, helping expose flaws that can be fixed through offensive security exercises, such as penetration tests or Red Team simulations. This stage not only consolidates control but also turns the attack into a strategic vector, whether for learning or for offensive goals.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.hackthebox.com/">HackTheBox</a>
+                    </li>
+                    <li>
+                        <a href="https://tryhackme.com/">TryHackMe</a>
+                    </li>
+                    <li>
+                        <a href="https://picoctf.org/">PicoCTF</a>
+                    </li>
+                    <li>
+                        <a href="https://www.vulnhub.com/">VulnHub</a>
+                    </li>
+                    <li>The Art of Network Penetration Testing: How to Take Over Any Company in the World - Royce Davis</li>
+                    <li>Advanced Penetration Testing: Hacking the World's Most Secure Networks - Wil Allsopp</li>
+                </ul>
+                <h4>1. Pivoting</h4>
+                <p>Expand access to internal networks starting from a compromised machine.</p>
+                <ul>
+                    <li>Understand the concept of pivoting: using a compromised machine as an entry point to explore internal networks.</li>
+                    <li>Learn to configure routes and redirect traffic through the pivot host.</li>
+                    <li>Tools:
+                        <ul>
+                            <li>Metasploit Framework (Pivoting Module)</li>
+                            <li>ProxyChains</li>
+                            <li>Impacket</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Simulate a scenario where a compromised host is used to access an isolated subnet.</li>
+                </ul>
+
+                <h4>2. Tunneling</h4>
+                <p>Protect and redirect network traffic securely and invisibly.</p>
+                <ul>
+                    <li>Study the different tunneling methods:
+                        <ul>
+                            <li>SSH Tunneling (local, remote and reverse)</li>
+                            <li>Custom VPNs for attacks (e.g., SoftEther)</li>
+                            <li>HTTP and DNS tunneling</li>
+                        </ul>
+                    </li>
+                    <li>Tools:
+                        <ul>
+                            <li>Plink</li>
+                            <li>Chisel</li>
+                            <li>Iodine</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Implement a reverse tunnel with SSH to maintain persistent access to a network.</li>
+                </ul>
+
+                <h4>3. Port Forwarding</h4>
+                <p>Redirect local and remote ports to access services that cannot be reached directly.</p>
+                <ul>
+                    <li>Study the types of Port Forwarding:
+                        <ul>
+                            <li>Local, remote and dynamic</li>
+                        </ul>
+                    </li>
+                    <li>Learn to configure ports using SSH and custom tools.</li>
+                    <li>Tools:
+                        <ul>
+                            <li>SSH</li>
+                            <li>Socat</li>
+                            <li>Metasploit (PortFwd Module)</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Set up port forwarding to access a restricted service in an isolated environment.</li>
+                </ul>
+
+                <h4>4. Command and Control (C2)</h4>
+                <p>Establish a reliable communication channel with compromised machines.</p>
+                <ul>
+                    <li>Understand the fundamentals of C2:
+                        <ul>
+                            <li>One-way vs. two-way communication</li>
+                            <li>Obfuscation and persistence techniques</li>
+                        </ul>
+                    </li>
+                    <li>Explore common communication channels:
+                        <ul>
+                            <li>HTTP, HTTPS, DNS, WebSockets</li>
+                        </ul>
+                    </li>
+                    <li>Tools:
+                        <ul>
+                            <li>Cobalt Strike</li>
+                            <li>Covenant</li>
+                            <li>Metasploit Framework</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Set up a C2 server and control an agent deployed on a host.</li>
+                </ul>
+
+                <h4>5. C2 Frameworks</h4>
+                <p>Learn to use advanced frameworks for Command and Control (C2) management.</p>
+                <ul>
+                    <li>Study the most popular frameworks:
+                        <ul>
+                            <li>Cobalt Strike</li>
+                            <li>Sliver</li>
+                            <li>Empire</li>
+                        </ul>
+                    </li>
+                    <li>Customize settings to obfuscate traffic and avoid detection by EDR/AV.</li>
+                    <li>Practice creating custom payloads for different scenarios.</li>
+                </ul>
+                <p>Suggested exercises:</p>
+                <ul>
+                    <li>Set up a Cobalt Strike server and run a complete attack scenario (infiltration, persistence and exfiltration).</li>
+                </ul>
+                <h3 id="certifications-2">Certifications</h3>
+                <p>Certifications are fundamental for Infrastructure Hacking professionals, because they validate critical skills in exploiting networks, operating systems and corporate environments, while ensuring compliance with ethical and legal standards. </p>
+                <h4>Stand Out in the Market</h4>
+                <ul>
+                    <li>
+                        <a href="https://security.ine.com/certifications/ejpt-certification/">Junior Penetration Tester (eJPT) - INE Security</a>
+                    </li>
+                    <li>
+                        <a href="https://security.ine.com/certifications/ecppt-certification/">Certified Professional Penetration Tester (eCPPT) - INE Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.alteredsecurity.com/adlab">Certified Red Team Professional (CRTP) - Altered Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.alteredsecurity.com/redteamlab">Certified Red Team Expert (CRTE) - Altered Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.alteredsecurity.com/redteamlab">Certified Red Team Expert (CRTE) - Altered Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.alteredsecurity.com/gcb">Certified Red Team Master (CRTM) - Altered Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.alteredsecurity.com/gcb">Certified Penetration Testing Specialist (HTB CPTS) - HackTheBox Academy</a>
+                    </li>
+                    <li>
+                        <a
+                            href="https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert">Certified Active Directory Pentesting Expert (HTB CAPE) - HackTheBox Academy</a>
+                    </li>
+                    <li>
+                        <a href="https://training.zeropointsecurity.co.uk/courses/red-team-ops">Red Team Ops (CRTO) - ZeroPoint Security</a>
+                    </li>
+                    <li>
+                        <a href="https://training.zeropointsecurity.co.uk/courses/red-team-ops-ii">Red Team Ops II (CRTO II) - ZeroPoint Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.offsec.com/courses/pen-200/">Penetration Testing with Kali Linux (PEN-200) - OffSec</a>
+                    </li>
+                    <li>
+                        <a href="https://www.offsec.com/courses/pen-300/">Advanced Evasion Techniques and Breaching Defenses - OffSec</a>
+                    </li>
+
+                </ul>
+
+                <h2 id="specializing-in-mobile">Specializing in Mobile</h2>
+                <h3 id="android">Android</h3>
+                <p>Learning Android development is essential for anyone who wants to specialize in mobile hacking, because it offers a deep understanding of how the operating system and apps work. Knowing the Android architecture, the activity lifecycle, components such as Broadcast Receivers and Content Providers (which receive system events and expose data to other apps), and the security models, such as permissions and sandboxing, the isolation between apps, makes it possible to identify and exploit vulnerabilities effectively. In addition, mastering tools such as Android Debug Bridge (ADB) and being able to analyze files such as AndroidManifest.xml help find misconfigurations and entry points for attacks.
+                </p>
+                <ul>
+                    <h4>Resources</h4>
+                    <li>
+                        <a href="https://www.hackthebox.com/">Android App Development with Kotlin - Bruno Santos (in Portuguese)</a>
+                    </li>
+                    <li>Kotlin com Android: Crie aplicativos de maneira fácil e divertida - Kassiano Resende (in Portuguese)</li>
+                </ul>
+                <h4>1. Android Development Fundamentals</h4>
+                <p>Learn the basic concepts and essential tools to start developing Android apps.</p>
+                <ul>
+                    <li>Environment Setup
+                        <ul>
+                            <li>Install Android Studio.</li>
+                            <li>Set up an Android emulator or connect a real device via USB.</li>
+                            <li>Learn the structure of an Android project (folders <code>src</code>, <code>res</code>,
+                                <code>gradle</code>, etc.).
+                            </li>
+                        </ul>
+                    </li>
+                    <li>Basic Concepts
+                        <ul>
+                            <li>Lifecycle of <code>Activities</code> and <code>Fragments</code>.</li>
+                            <li>Creating XML layouts.</li>
+                            <li>Event handling (clicks, touches, etc.).</li>
+                        </ul>
+                    </li>
+                    <li>User Interface (UI/UX)
+                        <ul>
+                            <li>Basic components: <code>TextView</code>, <code>EditText</code>, <code>Button</code>,
+                                <code>ImageView</code>, etc.
+                            </li>
+                            <li>Layout management: <code>LinearLayout</code>, <code>ConstraintLayout</code>,
+                                <code>RelativeLayout</code>.
+                            </li>
+                            <li>Introduction to Material Design.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercise</p>
+                <ul>
+                    <li>Create a simple app with a home screen that has a button to open a new screen displaying custom text.</li>
+                </ul>
+
+                <h4>2. Intermediate Development</h4>
+                <p>Expand your knowledge to develop apps with more functionality.</p>
+                <ul>
+                    <li>Navigation
+                        <ul>
+                            <li>Using <code>Intent</code> for navigation between activities.</li>
+                            <li>Navigation with <code>Fragments</code> and <code>NavController</code>.</li>
+                        </ul>
+                    </li>
+                    <li>Data Management
+                        <ul>
+                            <li>Using SharedPreferences for simple storage.</li>
+                            <li>Local database with SQLite.</li>
+                            <li>Introduction to Room Database (Jetpack architecture).</li>
+                        </ul>
+                    </li>
+                    <li>Communicating with APIs
+                        <ul>
+                            <li>Understand HTTP and JSON.</li>
+                            <li>Tools: Retrofit and OkHttp for consuming REST APIs.</li>
+                            <li>Handling asynchronous calls with <code>Coroutines</code>.</li>
+                        </ul>
+                    </li>
+                    <li>Permissions
+                        <ul>
+                            <li>Managing permissions on Android (Runtime Permissions).</li>
+                            <li>Security practices for accessing the camera, location, etc.</li>
+                        </ul>
+                    </li>
+                    <li>Advanced Components
+                        <ul>
+                            <li>Using <code>RecyclerView</code> for dynamic lists.</li>
+                            <li>Customizing <code>Adapter</code> to manage list data.</li>
+                            <li>Basic notifications (push notifications).</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Suggested exercise</p>
+                <ul>
+                    <li>Create an app with multiple screens, using Fragments for dynamic navigation.</li>
+                </ul>
+                <ul>
+                    <li>Implement a to-do list using SharedPreferences to save data locally.</li>
+                </ul>
+
+                <h4>3. Advanced Development</h4>
+                <p>Develop robust, scalable apps.</p>
+                <ul>
+                    <li>App Architecture
+                        <ul>
+                            <li>Introduction to MVVM (Model-View-ViewModel).</li>
+                            <li>Using LiveData and ViewModel.</li>
+                            <li>Using Dagger or Hilt for dependency injection.</li>
+                        </ul>
+                    </li>
+                    <li>Data Storage
+                        <ul>
+                            <li>Advanced use of Room Database.</li>
+                            <li>Caching with DataStore.</li>
+                        </ul>
+                    </li>
+                    <li>Multithreading and Coroutines
+                        <ul>
+                            <li>Managing asynchronous tasks with <code>Coroutines</code>.</li>
+                            <li>Working with <code>WorkManager</code> for background tasks.</li>
+                        </ul>
+                    </li>
+                    <li>Advanced API Integration
+                        <ul>
+                            <li>Integrating third-party APIs such as Google Maps and Firebase.</li>
+                            <li>Using Retrofit with OAuth authentication.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercise
+                <ul>
+                    <li>Create an app that downloads images from the internet using Retrofit and Coroutines, displaying the download progress.</li>
+                </ul>
+                <ul>
+                    <li>Create an app that uses the MVVM pattern to manage a list of products in a catalog.</li>
+                </ul>
+
+                <h4>4. Exploring the Android Virtual Machine (AVM)</h4>
+                <p>Understand how the virtual machines that support Android work.</p>
+                <ul>
+                    <li>Dalvik Model
+                        <p>How Dalvik bytecode works and its characteristics.</p>
+                    </li>
+                    <li>ART (Android Runtime) Model
+                        <p>Advantages over Dalvik (Ahead-of-Time Compilation).</p>
+                    </li>
+                    <li>Structure of the JNI (Java Native Interface) Model
+                        <p>Integrating native code with Java applications.</p>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Compare the performance differences between Dalvik and ART on Android devices.</li>
+                    <li>Explore how JNI works in a simple project that integrates native code.</li>
+                </ul>
+
+                <h4>5. Android Security Model</h4>
+                <p>Understand how Android protects data and isolates processes.</p>
+                <ul>
+                    <li>UID (User ID)
+                        <p>System of permissions and isolation between users and applications.</p>
+                    </li>
+                    <li>Sandbox
+                        <p>Containing apps to prevent unauthorized access to data.</p>
+                    </li>
+                    <li>Security Practices
+                        <ul>
+                            <li>Digital signatures.</li>
+                            <li>Explicit permissions.</li>
+                            <li>Access controls.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Simulate misconfigured permissions in an app and test the sandbox isolation.</li>
+                    <li>Explore permission management through AndroidManifest.xml.</li>
+                </ul>
+
+                <h3 id="apk-reverse-engineering">APK Reverse Engineering</h3>
+                <p>Knowledge of APK reverse engineering is essential for a mobile hacker, because it provides a deep understanding of the logic and inner workings of Android apps. Tools such as APKTool, Dex2Jar and JD-GUI make it possible to decompile, analyze and modify applications, while solutions such as SMALI/BAKSMALI, which convert Android bytecode into readable assembly and back, offer detailed control over the generated code.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.mobilehackinglab.com/home">Mobile Hacking Lab</a>
+                    </li>
+                    <li>Android Hacker's Handbook - Various authors</li>
+                    <li>The Mobile Application Hacker's Handbook - Dominic Chell, Tyrone Erasmus, Shaun Colley, Ollie Whitehouse</li>
+                </ul>
+
+                <h4>1. APK Reverse Engineering Fundamentals</h4>
+                <p>Understand the structure of an APK and learn to use basic reverse engineering tools.</p>
+                <ul>
+                    <li>Structure of an APK
+                        <ul>
+                            <li>Get to know the main files: <code>AndroidManifest.xml</code>, <code>classes.dex</code>,
+                                <code>res/</code>, <code>META-INF/</code>.
+                            </li>
+                            <li>Tools to explore the structure: APKTool, unzip.</li>
+                        </ul>
+                    </li>
+                    <li>Decompiling and Recompiling
+                        <ul>
+                            <li>Use APKTool to decompile and recompile an APK.</li>
+                            <li>Become familiar with files in Smali format.</li>
+                        </ul>
+                    </li>
+                    <li>Dex2Jar/Enjarify
+                        <ul>
+                            <li>Convert <code>DEX</code> files to JAR format.</li>
+                            <li>Explore the code with tools such as JD-GUI.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Download a public APK, decompile it with APKTool, inspect the files and recompile it.</li>
+                </ul>
+
+                <h4>2. Modifying and Signing Apps</h4>
+                <p>Learn to change the behavior of apps and sign modified APKs.</p>
+                <ul>
+                    <li>Modifying an App
+                        <ul>
+                            <li>Edit the Smali file or XML resources.</li>
+                            <li>Add or remove permissions in <code>AndroidManifest.xml</code>.</li>
+                        </ul>
+                    </li>
+                    <li>Recompiling and Signing
+                        <ul>
+                            <li>Use <code>apksigner</code> to sign the modified app with a self-signed certificate.</li>
+                            <li>Make sure the APK can be installed on devices.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Change a string visible in the app, recompile and sign the APK with <code>apksigner</code>.
+                    </li>
+                </ul>
+
+                <h4>3. Bypassing Security Controls</h4>
+                <p>Identify and bypass protection mechanisms in apps.</p>
+                <ul>
+                    <li>Security Bypass
+                        <ul>
+                            <li>Techniques for bypassing signature checks.</li>
+                            <li>Change environment checks (e.g., root detection, emulators).</li>
+                        </ul>
+                    </li>
+                    <li>Advanced Tools
+                        <ul>
+                            <li>QARK: Automated security analysis.</li>
+                            <li>MobSF: Identifying vulnerabilities in APKs.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Use MobSF to analyze an APK and identify known vulnerabilities.</li>
+                </ul>
+
+                <h4>4. Advanced Analysis and Debugging</h4>
+                <p>Debug and inspect the behavior of an app at runtime.</p>
+                <ul>
+                    <li>SMALI/BAKSMALI
+                        <ul>
+                            <li>Understand the generated Smali code.</li>
+                            <li>Modify the behavior of critical methods.</li>
+                        </ul>
+                    </li>
+                    <li>Debugging with JD-GUI
+                        <ul>
+                            <li>Analyze classes converted to Java.</li>
+                            <li>Identify sensitive logic and entry points.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Use JD-GUI to locate authentication logic and change it to modify its behavior.</li>
+                </ul>
+
+                <h4>5. Automation and Consolidation</h4>
+                <p>Automate analyses and consolidate your skills.</p>
+                <ul>
+                    <li>Automation with Tools
+                        <ul>
+                            <li>Set up analysis pipelines with QARK and MobSF.</li>
+                            <li>Generate detailed security reports.</li>
+                        </ul>
+                    </li>
+                    <li>Consolidation
+                        <ul>
+                            <li>Analyze and modify an APK from start to finish, applying all the previous steps.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Create a complete analysis workflow: decompiling, modifying, recompiling, signing and bypassing security.</li>
+                </ul>
+
+                <h3 id="hooking">Hooking</h3>
+                <p>Knowledge of hooking is essential for a mobile hacker, because it makes it possible to intercept, analyze and modify the behavior of Android apps at runtime. This skill helps identify exploitable vulnerabilities, such as authentication manipulation, bypassing security checks and access to protected data in private variables.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.mobilehackinglab.com/home">Mobile Hacking Lab</a>
+                    </li>
+                    <li>Android Hacker's Handbook - Various authors</li>
+                    <li>The Mobile Application Hacker's Handbook - Dominic Chell, Tyrone Erasmus, Shaun Colley, Ollie Whitehouse</li>
+                </ul>
+                <h4>1. Hooking Fundamentals</h4>
+                <p>Understand the concept of hooking and how it is used to monitor and modify app behavior.</p>
+                <ul>
+                    <li>Introduction to Hooking
+                        <ul>
+                            <li>What hooking is and how it works on Android systems.</li>
+                            <li>Differences between static and dynamic hooking.</li>
+                        </ul>
+                    </li>
+                    <li>Hooking Tools
+                        <ul>
+                            <li>Introduction to frameworks such as Xposed, Frida and Substrate.</li>
+                            <li>Installing and configuring the hooking environment.</li>
+                        </ul>
+                    </li>
+                    <li>Environment Setup
+                        <ul>
+                            <li>Set up a rooted Android device or an emulator for testing.</li>
+                            <li>Install and test the Xposed framework or tools such as Frida.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Install the Xposed Framework and configure a basic module to intercept API calls in a sample app.</li>
+                </ul>
+
+                <h4>2. Enumerating Classes and Methods</h4>
+                <p>Identify the classes and methods used by an app to understand its internal logic.</p>
+                <ul>
+                    <li>Exploring Classes
+                        <ul>
+                            <li>Enumerate app classes using Frida or similar tools.</li>
+                            <li>Identify relevant methods and variables for analysis.</li>
+                        </ul>
+                    </li>
+                    <li>Code Analysis
+                        <ul>
+                            <li>Use JD-GUI or JADX to analyze classes from decompiled apps.</li>
+                            <li>Map classes of interest for interception.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Enumerate all the classes and methods of an app using Frida scripts and identify important entry points.</li>
+                </ul>
+
+                <h4>3. Hooking Classes and Methods</h4>
+                <p>Intercept and modify the behavior of methods at runtime.</p>
+                <ul>
+                    <li>Basic Hooking
+                        <ul>
+                            <li>Intercept specific methods to monitor calls and parameters.</li>
+                            <li>Manipulate method return values during execution.</li>
+                        </ul>
+                    </li>
+                    <li>Advanced Hooking
+                        <ul>
+                            <li>Change authentication logic or bypass security checks.</li>
+                            <li>Modify internal data flows at runtime.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Create a Frida script that intercepts an authentication method in an app and modifies the return value to always allow access.</li>
+                </ul>
+
+                <h4>4. Modifying Variables</h4>
+                <p>Change the value of public and private variables at runtime.</p>
+                <ul>
+                    <li>Modifying Public Variables
+                        <ul>
+                            <li>Identify public variables and test direct changes.</li>
+                            <li>Monitor the impact of these changes on the app's behavior.</li>
+                        </ul>
+                    </li>
+                    <li>Modifying Private Variables
+                        <ul>
+                            <li>Use Frida to access protected private variables.</li>
+                            <li>Change critical data such as authentication tokens or internal values.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Create a script that locates and modifies a public variable in a sample app, changing its value.</li>
+                </ul>
+
+                <h4>5. Consolidation and Automation</h4>
+                <p>Automate hooking processes and apply what you have learned in real projects.</p>
+                <ul>
+                    <li>Automation with Tools
+                        <ul>
+                            <li>Write reusable scripts for analyzing and manipulating apps.</li>
+                            <li>Create an analysis pipeline that combines Frida, JADX and MobSF.</li>
+                        </ul>
+                    </li>
+                    <li>Consolidation
+                        <ul>
+                            <li>Carry out a complete hooking project, including enumeration, interception and modification of classes, methods and variables.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Develop a complete workflow to intercept and modify an app's behavior, including an analysis of the impact of the changes.</li>
+                </ul>
+
+                <h3 id="detecting-app-protections">Detecting App Protections</h3>
+                <p>Knowledge of detecting and bypassing app protections is fundamental for a mobile hacker, because many modern apps implement advanced mechanisms to prevent analysis and manipulation. Techniques such as detecting root, emulators and tools like Frida, as well as blocking screenshots, are designed to make exploitation harder.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <ul>
+                        <li>
+                            <a href="https://www.mobilehackinglab.com/home">Mobile Hacking Lab</a>
+                        </li>
+                        <li>Android Hacker's Handbook - Various authors</li>
+                        <li>The Mobile Application Hacker's Handbook - Dominic Chell, Tyrone Erasmus, Shaun Colley, Ollie Whitehouse</li>
+                    </ul>
+                </ul>
+                <h4>1. Understanding App Protections</h4>
+                <p>Understand the common protection techniques used by apps to prevent manipulation or execution in insecure environments.</p>
+                <ul>
+                    <li>Environment Detection
+                        <ul>
+                            <li>Identify how apps detect emulators.</li>
+                            <li>Analyze root and Frida detection techniques.</li>
+                        </ul>
+                    </li>
+                    <li>Protection Mechanisms
+                        <ul>
+                            <li>Study methods for preventing screenshots.</li>
+                            <li>Understand how obfuscated code makes reverse engineering harder.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Use tools such as Frida and Magisk to identify and map root and emulator checks in a sample app.</li>
+                </ul>
+
+                <h4>2. Detecting Protections</h4>
+                <p>Learn to identify and understand the protections implemented in an app.</p>
+                <ul>
+                    <li>Static Analysis
+                        <ul>
+                            <li>Decompile apps to inspect detection methods.</li>
+                            <li>Use JADX or JD-GUI to locate functions related to root, Frida and emulators.</li>
+                        </ul>
+                    </li>
+                    <li>Dynamic Analysis
+                        <ul>
+                            <li>Use Frida to intercept methods during execution.</li>
+                            <li>Monitor API calls related to environment checks.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Create a Frida script that identifies API calls used for root and emulator detection.</li>
+                </ul>
+
+                <h4>3. Bypassing Protections</h4>
+                <p>Bypass the detected protections to allow analysis and manipulation of the app.</p>
+                <ul>
+                    <li>Root Detection Bypass
+                        <ul>
+                            <li>Use tools such as Magisk Hide to avoid root detection.</li>
+                            <li>Create Frida scripts to disable root detection methods.</li>
+                        </ul>
+                    </li>
+                    <li>Emulator Detection Bypass
+                        <ul>
+                            <li>Modify emulator identifiers to simulate a real device.</li>
+                            <li>Use Xposed or Frida to intercept environment checks.</li>
+                        </ul>
+                    </li>
+                    <li>Bypassing Additional Protections
+                        <ul>
+                            <li>Disable Frida checks.</li>
+                            <li>Allow screenshots in protected apps.</li>
+                            <li>Decode or deobfuscate code for analysis.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Develop a script to bypass root and emulator detection, testing it on a protected app.</li>
+                </ul>
+
+                <h4>4. Manipulation and Consolidation</h4>
+                <p>Automate the detection and bypass process, consolidating what you have learned.</p>
+                <ul>
+                    <li>Automation with Tools
+                        <ul>
+                            <li>Create custom Frida scripts to detect and bypass protections.</li>
+                            <li>Use MobSF for combined static and dynamic analysis.</li>
+                        </ul>
+                    </li>
+                    <li>Consolidation
+                        <ul>
+                            <li>Carry out a complete project: identify, map and bypass all of an app's protections.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Create a complete analysis and bypass workflow, covering root, emulator, Frida and screenshot protections.</li>
+                </ul>
+
+                <h3 id="vulnerabilities-in-android-applications">Vulnerabilities in Android Applications</h3>
+                <p>Knowledge of vulnerabilities in Android applications is crucial for a mobile hacker, because it makes it possible to identify and exploit flaws that can compromise sensitive data and app security. Understanding the OWASP Mobile Top 10, the list of the ten most common flaws in mobile apps, and flaws such as SQL Injection, insecure data storage and Content Provider abuse gives the hacker a solid basis for detecting and exploiting vulnerabilities in poorly designed apps.</p>
+                <h4>Resources</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.mobilehackinglab.com/home">Mobile Hacking Lab</a>
+                    </li>
+                    <li>Android Hacker's Handbook - Various authors</li>
+                    <li>The Mobile Application Hacker's Handbook - Dominic Chell, Tyrone Erasmus, Shaun Colley, Ollie Whitehouse</li>
+                </ul>
+                <h4>1. Mobile Security Fundamentals</h4>
+                <p>Understand the basic concepts of vulnerabilities in Android applications and the importance of security in mobile development.</p>
+                <ul>
+                    <li>OWASP Mobile Top 10 Overview
+                        <ul>
+                            <li>Study the 10 main vulnerabilities listed in the OWASP Mobile Top 10.</li>
+                            <li>Understand how they affect the security of Android apps.</li>
+                        </ul>
+                    </li>
+                    <li>Introduction to the Data Life Cycle
+                        <ul>
+                            <li>Analyze how data is handled in Android apps.</li>
+                            <li>Identify points where leaks or abuse can occur.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Choose a public app and map possible vulnerabilities related to the OWASP Mobile Top 10.</li>
+                </ul>
+
+                <h4>2. Exploiting Storage Vulnerabilities</h4>
+                <p>Identify and exploit flaws related to insecure data storage.</p>
+                <ul>
+                    <li>Insecure Logging
+                        <ul>
+                            <li>Analyze logs generated by apps in search of sensitive information.</li>
+                            <li>Use tools such as ADB to extract logs.</li>
+                        </ul>
+                    </li>
+                    <li>Insecure Data Storage
+                        <ul>
+                            <li>Identify flaws in the use of SharedPreferences, local databases and files.</li>
+                            <li>Analyze inadequate permissions on directories or files.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Create a vulnerable app that stores login data in plain text and try to exploit this flaw.</li>
+                </ul>
+
+                <h4>3. Classic Attacks on Android Apps</h4>
+                <p>Explore common attacks, such as SQL Injection and Content Provider exploitation.</p>
+                <ul>
+                    <li>SQL Injection
+                        <ul>
+                            <li>Identify and exploit flaws in non-parameterized SQL queries.</li>
+                            <li>Test basic payloads to exploit injections.</li>
+                        </ul>
+                    </li>
+                    <li>Content Provider Exploitation
+                        <ul>
+                            <li>Understand how Content Providers share data between apps.</li>
+                            <li>Identify misconfigured permissions to exploit data.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Test a vulnerable app with SQL Injection on a local SQLite database.</li>
+                </ul>
+
+                <h4>4. Library Abuse and Data Capture</h4>
+                <p>Identify flaws related to the use of native libraries and the capture of sensitive information.</p>
+                <ul>
+                    <li>Native Library Abuse
+                        <ul>
+                            <li>Identify vulnerabilities in external libraries integrated into the app.</li>
+                            <li>Understand how exploits can be applied to abuse native functions.</li>
+                        </ul>
+                    </li>
+                    <li>Exploiting Data via Screenshots
+                        <ul>
+                            <li>Test whether sensitive information is displayed and captured in screenshots.</li>
+                            <li>Analyze how to improve protection against screen capture.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Use screen capture tools on a vulnerable app and check for sensitive data leaks.</li>
+                </ul>
+
+                <h4>5. Access Controls and Information Leakage</h4>
+                <p>Explore authentication and access control flaws that can expose critical information.</p>
+                <ul>
+                    <li>Abusing Access Control Flaws
+                        <ul>
+                            <li>Identify unprotected endpoints.</li>
+                            <li>Test privilege escalation scenarios.</li>
+                        </ul>
+                    </li>
+                    <li>Information Leakage via Screenshots
+                        <ul>
+                            <li>Identify where confidential data may be visually exposed.</li>
+                            <li>Test prevention methods, such as disabling screenshots on sensitive screens.</li>
+                        </ul>
+                    </li>
+                </ul>
+                Suggested exercises:
+                <ul>
+                    <li>Simulate privilege escalation by exploiting misconfigured permissions in an app.</li>
+                </ul>
+
+                <h3 id="certifications-3">Certifications</h3>
+                <p>Certifications are essential for a mobile hacker, because they validate technical skills in analyzing, exploiting and defending mobile systems, as well as providing an ethical framework for professional practice.
+                </p>
+                <h4>Stand Out in the Market</h4>
+                <ul>
+                    <li>
+                        <a href="https://security.ine.com/certifications/emapt-certification/">Mobile Application Penetration Tester (eMAPT) - INE Security</a>
+                    </li>
+                    <li>
+                        <a href="https://www.giac.org/certifications/mobile-device-security-analyst-gmob/">GIAC Mobile Device Security Analyst (GMOB) - GIAC Certifications</a>
+                    </li>
+                </ul>
+                <h2 id="conclusion">Conclusion</h2>
+                <p>The journey to becoming a well-rounded hacking professional involves building a solid foundation, specializing in strategic areas and constantly improving your skills. Starting with fundamentals such as computer organization, networks, operating systems and programming, the hacker builds the essential knowledge to understand systems in depth. Specializing in Web Hacking, Infrastructure Hacking and Mobile Hacking complements that foundation, covering everything from vulnerabilities in web applications and infrastructure to advanced exploitation of mobile devices. Certifications in each of these areas are an important milestone, validating skills and expanding opportunities in the market. By integrating this knowledge and experience, the professional not only gains the ability to exploit systems and identify vulnerabilities but also contributes to cybersecurity, making the digital environment more resilient against modern threats.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 20∞</p>
+    </footer>
+    <script src="../../../assets/js/article-toc.js" defer></script>
+</body>
+
+</html>

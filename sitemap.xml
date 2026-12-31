@@ -121,6 +121,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/secplus-review.html"/>
   </url>
   <url>
+    <loc>https://brennocm.com/articles/en-us/tips/hacking.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/hacking.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/hacking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/tips/hacking.html"/>
+  </url>
+  <url>
+    <loc>https://brennocm.com/articles/en-us/tips/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/tips/privacy.html"/>
+  </url>
+  <url>
     <loc>https://brennocm.com/articles/en-us/tips/redteam-roadmap.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/redteam-roadmap.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/redteam-roadmap.html"/>
@@ -506,9 +518,15 @@
   </url>
   <url>
     <loc>https://brennocm.com/articles/pt-br/tips/hacking.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/hacking.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/hacking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/tips/hacking.html"/>
   </url>
   <url>
     <loc>https://brennocm.com/articles/pt-br/tips/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brennocm.com/articles/en-us/tips/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brennocm.com/articles/pt-br/tips/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brennocm.com/articles/en-us/tips/privacy.html"/>
   </url>
   <url>
     <loc>https://brennocm.com/articles/pt-br/tips/redteam-roadmap.html</loc>
